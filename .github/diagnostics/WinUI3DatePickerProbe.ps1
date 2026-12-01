@@ -34,41 +34,6 @@ if ($Mode -eq 'Prepare') {
 '@
     }
 
-    $navigation = 'src\Legerity.WinUI\NavigationView.cs'
-    foreach ($part in 'MenuItemsHost', 'SettingsItem', 'PaneRoot') {
-        Replace-Once $navigation "this.FindElement(WindowsByExtras.AutomationId(`"$part`"))" "this.FindProbePart(`"$part`")"
-    }
-    Replace-Once $navigation '    public virtual bool VerifyPaneOpen(int expectedCompactPaneWidth)' @'
-    private AppiumElement FindProbePart(string id)
-    {
-        var parent = this.Element;
-        Console.WriteLine($"NavigationView native search: part={id}, parentWidth={parent.Rect.Width}");
-        var result = parent.FindElement(MobileBy.AccessibilityId(id));
-        Console.WriteLine($"NavigationView native found: part={id}, width={result.Rect.Width}, displayed={result.Displayed}");
-        return result;
-    }
-
-    public virtual bool VerifyPaneOpen(int expectedCompactPaneWidth)
-'@
-
-    Replace-Once 'src\Legerity.Windows\Elements\Core\Pivot.cs' @'
-        AppiumElement item = this.Items.FirstOrDefault(element => element.VerifyNameOrAutomationIdEquals(name)) ?? throw new NoSuchElementException($"Unable to find element using {name}");
-'@ @'
-        var items = this.Items;
-        foreach (var candidate in items)
-        {
-            var observed = candidate.GetAttribute("Name") ?? string.Empty;
-            var codePoints = new List<string>();
-            foreach (var rune in observed.EnumerateRunes())
-            {
-                codePoints.Add($"{rune.Value:X}");
-            }
-
-            Console.WriteLine($"Pivot item: Name='{observed}', codePoints={string.Join(",", codePoints)}, Id={candidate.GetAttribute("AutomationId")}, class={candidate.GetAttribute("ClassName")}");
-        }
-
-        AppiumElement item = items.FirstOrDefault(element => element.VerifyNameOrAutomationIdEquals(name)) ?? throw new NoSuchElementException($"Unable to find element using {name}");
-'@
     return
 }
 
@@ -87,11 +52,8 @@ $dotnet = (Get-Command dotnet).Source
 $driverDir = Join-Path $env:RUNNER_TEMP 'daterun-driver'
 $fixtureFilter = 'FullyQualifiedName~Microsoft.WinUI3ControlsGallery'
 $batches = @(
-    @{ Suite = 'Windows'; Name = 'time-password'; Classes = 'TimePicker PasswordBox'; Limit = 150; Expected = 2 },
-    @{ Suite = 'Windows'; Name = 'flip-slider'; Classes = 'FlipView Slider'; Limit = 180; Expected = 10 },
-    @{ Suite = 'Windows'; Name = 'extensions-pivot'; Classes = 'WindowsElementExtensions Pivot'; Limit = 135; Expected = 5 },
-    @{ Suite = 'WinUI'; Name = 'rating'; Classes = 'RatingControl'; Limit = 100; Expected = 3 },
-    @{ Suite = 'WinUI'; Name = 'navigation'; Classes = 'NavigationView'; Limit = 215; Expected = 8 }
+    @{ Suite = 'Windows'; Name = 'time-password'; Classes = 'TimePicker PasswordBox'; Limit = 100; Expected = 2 },
+    @{ Suite = 'Windows'; Name = 'extensions-pivot'; Classes = 'WindowsElementExtensions Pivot'; Limit = 105; Expected = 5 }
 )
 New-Item $evidence -ItemType Directory | Out-Null
 
@@ -207,7 +169,7 @@ try {
     & $PSCommandPath -Mode Prepare -Workspace $Workspace
     & $dotnet publish (Join-Path $Workspace 'tools\Legerity.WindowsDriver\Legerity.WindowsDriver.csproj') `
         --configuration Release --runtime win-x64 --self-contained -p:PublishSingleFile=true --output $driverDir
-    foreach ($suite in 'Windows', 'WinUI') {
+    foreach ($suite in @($batches.Suite | Sort-Object -Unique)) {
         $project = Get-TestProject $suite
         & $dotnet build $project --configuration Release
     }
