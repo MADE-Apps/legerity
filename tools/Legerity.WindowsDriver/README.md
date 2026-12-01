@@ -1,10 +1,10 @@
 # Legerity Windows Driver
 
-A W3C WebDriver compliant server for Windows desktop application UI testing, built as a modern replacement for WinAppDriver.
+A WebDriver server for Windows desktop UI testing with Legerity or Appium's `WindowsDriver`.
 
 ## Features
 
-- **W3C WebDriver protocol** - Full compliance with the W3C WebDriver specification
+- **W3C WebDriver protocol** - Native Windows commands; no browser DOM or JavaScript execution
 - **Windows UI Automation** - Uses UIA3 via FlaUI for reliable element interaction
 - **Session management** - Launch and manage Windows application sessions
 - **Element finding** - Supports AutomationId, Name, ClassName, XPath, and TagName locator strategies
@@ -49,8 +49,8 @@ The server starts on `http://localhost:4723` by default and accepts standard W3C
 ## Supported Endpoints
 
 ### Session
-- `POST /session` - Create session (launch application)
-- `DELETE /session/{id}` - Quit session
+- `POST /session` - Launch an application or attach by hexadecimal `appTopLevelWindow`
+- `DELETE /session/{id}` - Quit session; attached applications are left running
 
 ### Element Finding
 - `POST /session/{id}/element` - Find element
@@ -70,6 +70,8 @@ The server starts on `http://localhost:4723` by default and accepts standard W3C
 - `GET /session/{id}/element/{eid}/enabled` - Is element enabled
 - `GET /session/{id}/element/{eid}/selected` - Is element selected
 - `GET /session/{id}/element/{eid}/rect` - Get element rect
+- `POST /session/{id}/actions` - Move, press, or release a single mouse pointer
+- `DELETE /session/{id}/actions` - Release held mouse buttons
 
 ### Window
 - `GET /session/{id}/window` - Get current window handle

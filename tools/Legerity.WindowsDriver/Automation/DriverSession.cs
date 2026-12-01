@@ -1,7 +1,6 @@
 namespace Legerity.WindowsDriver.Automation;
 
 using System.Diagnostics;
-using System.Text.Json;
 using System.Xml;
 using FlaUI.Core;
 using FlaUI.Core.AutomationElements;
@@ -17,12 +16,14 @@ public sealed class DriverSession : IDisposable
     private readonly Dictionary<string, AutomationElement> _knownElements = new();
     private int _elementCounter;
     private bool _disposed;
+    private bool _ownsApplication;
 
     public string Id { get; }
     public Application? Application { get; private set; }
     public AutomationElement? RootElement { get; private set; }
     public TimeSpan ImplicitWait { get; set; } = TimeSpan.Zero;
     public Dictionary<string, object> Capabilities { get; }
+    internal PointerActions Pointer { get; } = new();
 
     public DriverSession(string id, Dictionary<string, object> capabilities)
     {
@@ -43,7 +44,7 @@ public sealed class DriverSession : IDisposable
             if (appPath.Contains('!'))
             {
                 // UWP/MSIX PackageFamilyName!AppId format
-                Application = Application.LaunchStoreApp(appPath);
+                Application = LaunchStoreApp(appPath, appArguments);
             }
             else if (appPath.Equals("Root", StringComparison.OrdinalIgnoreCase))
             {
@@ -62,6 +63,8 @@ public sealed class DriverSession : IDisposable
 
                 Application = Application.Launch(processStartInfo);
             }
+
+            _ownsApplication = true;
 
             // Wait for main window
             var retry = Application.WaitWhileMainHandleIsMissing(TimeSpan.FromSeconds(30));
@@ -82,16 +85,47 @@ public sealed class DriverSession : IDisposable
         }
     }
 
-    public void AttachToApp(int processId)
+    private static Application LaunchStoreApp(string appId, string? arguments)
+    {
+        const int viewExiting = unchecked((int)0x8000001B);
+        const int activationInProgress = unchecked((int)0x80040905);
+        var retryTime = Stopwatch.StartNew();
+        while (true)
+        {
+            try
+            {
+                return Application.LaunchStoreApp(appId, arguments);
+            }
+            catch (Exception ex) when (retryTime.Elapsed < TimeSpan.FromSeconds(5) &&
+                ex.HResult is viewExiting or activationInProgress)
+            {
+                // A just-closed Store app can still be deactivating when the next session starts.
+                Thread.Sleep(125);
+            }
+        }
+    }
+
+    internal void AttachToWindow(IntPtr handle)
     {
         try
         {
-            Application = Application.Attach(processId);
-            RootElement = Application.GetMainWindow(_automation);
+            var window = _automation.FromHandle(handle);
+            if (window.Properties.NativeWindowHandle.ValueOrDefault != handle ||
+                window.Properties.ProcessId.ValueOrDefault == 0)
+            {
+                throw new WebDriverException(WebDriverErrors.SessionNotCreated, $"No window with handle {handle:X}.");
+            }
+
+            Application = Application.Attach(window.Properties.ProcessId.Value);
+            RootElement = window.AsWindow();
+        }
+        catch (WebDriverException)
+        {
+            throw;
         }
         catch (Exception ex)
         {
-            throw new WebDriverException(WebDriverErrors.SessionNotCreated, $"Failed to attach to process {processId}: {ex.Message}");
+            throw new WebDriverException(WebDriverErrors.SessionNotCreated, $"Failed to attach to window {handle:X}: {ex.Message}");
         }
     }
 
@@ -510,10 +544,14 @@ public sealed class DriverSession : IDisposable
 
         _disposed = true;
         _knownElements.Clear();
+        Pointer.Release();
 
         try
         {
-            Application?.Close();
+            if (_ownsApplication)
+            {
+                Application?.Close();
+            }
         }
         catch
         {

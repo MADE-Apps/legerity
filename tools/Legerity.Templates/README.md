@@ -4,6 +4,9 @@
 
 A `dotnet new` template pack for creating Legerity UI test projects with NUnit. Includes project templates for Android, iOS, Web, Windows, and cross-platform applications, each pre-configured with a `LegerityTestClass` base, sample tests, and a page object model folder structure.
 
+The v1 templates generate .NET 10 projects that require Legerity 1.x, Appium 9.0.0, and Selenium 4.54.0.
+For mobile tests, set `DriverUri` to the Appium server's address, using `/wd/hub` only if you configured that base path explicitly.
+
 ## Installation
 
 ```bash

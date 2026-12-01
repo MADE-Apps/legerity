@@ -5,9 +5,9 @@ title: Windows Driver
 
 # Windows Driver
 
-`Legerity.WindowsDriver` is a W3C WebDriver-compliant HTTP server for Windows desktop UI testing. Built with ASP.NET Core and [FlaUI](https://github.com/FlaUI/FlaUI) (UIA3), it is the driver used for running UI tests against Windows applications with Legerity.
+`Legerity.WindowsDriver` is an HTTP server that uses the W3C WebDriver protocol for native Windows desktop UI testing. It uses ASP.NET Core and [FlaUI](https://github.com/FlaUI/FlaUI) (UIA3).
 
-It implements the W3C WebDriver protocol, so it works with Selenium, Appium, and Legerity without any changes to your test code.
+Use Legerity or Appium's `WindowsDriver` for native controls. Browser-only features such as JavaScript execution and DOM APIs are not supported; for example, Selenium's generic `RemoteWebDriver` uses a browser script for `WebElement.Displayed`, while Appium's Windows client uses the native element endpoint.
 
 ## Installation
 
@@ -62,8 +62,8 @@ new WindowsAppManagerOptions
 ### Session management
 
 - Create sessions (launch applications by AUMID or executable path)
-- Attach to running applications
-- Delete sessions (close applications)
+- Attach to an exact existing window with `appium:appTopLevelWindow` (a hexadecimal HWND)
+- Delete sessions (applications launched by the driver are closed; attached applications are left running)
 
 ### Element finding
 
@@ -73,7 +73,7 @@ new WindowsAppManagerOptions
 | `Name` | The element's name/label. |
 | `ClassName` | The UI control type (e.g., `Button`, `TextBox`). |
 | `XPath` | XPath queries over the UI Automation tree. |
-| `TagName` | Alias for ClassName. |
+| `TagName` | The localized UI Automation control type. |
 
 ### Element interaction
 
@@ -84,6 +84,7 @@ new WindowsAppManagerOptions
 - **Attributes** - Read UI Automation properties (Name, AutomationId, Value.Value, etc.).
 - **Displayed/Enabled/Selected** - Check element state.
 - **Rect** - Get element bounding rectangle.
+- **Pointer actions** - Move, press, and release one mouse pointer, including click-and-hold. Touch, pen, and multi-source sequences are not supported.
 
 ### Window management
 
@@ -91,7 +92,7 @@ new WindowsAppManagerOptions
 - **Switch window** - Switch between application windows.
 - **Maximize** - Maximize the window.
 - **Close** - Close the current window.
-- **Window rect** - Get/set window position and size.
+- **Window rect** - Get window position and size.
 
 ### Other capabilities
 
@@ -118,39 +119,35 @@ public abstract class BaseTestClass : LegerityTestClass
 }
 ```
 
-## Using with raw Selenium
+## Using with the Appium .NET client
 
-The driver works with any W3C WebDriver client:
+For native Windows tests without Legerity:
 
 ```csharp
-var options = new AppiumOptions();
-options.PlatformName = "Windows";
-options.App = "Microsoft.WindowsCalculator_8wekyb3d8bbwe!App";
+var options = new AppiumOptions
+{
+    PlatformName = "Windows",
+    App = "Microsoft.WindowsCalculator_8wekyb3d8bbwe!App",
+};
 
-var driver = new WindowsDriver(new Uri("http://localhost:4723"), options);
+using var driver = new WindowsDriver(new Uri("http://localhost:4723"), options);
 var result = driver.FindElement(By.Name("Display is 0"));
 ```
 
 ## Running in CI
 
-For CI pipelines on Windows agents:
+Use an interactive Windows agent with the application under test installed. Download or publish the driver executable and add its directory to `PATH`:
 
 ```yaml
 # GitHub Actions example
 steps:
-  - name: Install Windows Driver
-    run: dotnet tool install --global Legerity.WindowsDriver
-
-  - name: Start Windows Driver
+  - name: Publish Windows Driver
     run: |
-      Start-Process Legerity.WindowsDriver -ArgumentList "--port 4723" -WindowStyle Hidden
-      Start-Sleep -Seconds 3
+      dotnet publish tools/Legerity.WindowsDriver/Legerity.WindowsDriver.csproj -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o driver
+      (Resolve-Path driver).Path >> $env:GITHUB_PATH
 
   - name: Run tests
-    run: dotnet test
-
-  - name: Stop Windows Driver
-    run: Stop-Process -Name "Legerity.WindowsDriver" -ErrorAction SilentlyContinue
+    run: dotnet test tests/Legerity.Windows.Tests --configuration Release
 ```
 
 ## Best practices

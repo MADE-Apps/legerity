@@ -1,5 +1,6 @@
 namespace Legerity.WindowsDriver.Models;
 
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 public class WebDriverResponse
@@ -67,6 +68,14 @@ public class SendKeysRequest
     [JsonPropertyName("value")]
     public string[]? Value { get; set; }
 }
+
+internal record PointerActionsRequest(PointerSource?[]? Actions);
+
+internal record PointerSource(string? Type, PointerParameters? Parameters, PointerAction?[]? Actions);
+
+internal record PointerParameters(string? PointerType);
+
+internal record PointerAction(string? Type, int? X, int? Y, int? Button, int? Duration, JsonElement Origin);
 
 public class SwitchWindowRequest
 {

@@ -71,7 +71,7 @@ public abstract class BaseTestClass : LegerityTestClass
         this.StopApps();
     }
 
-    private static DriverOptions ConfigureChromeOptions()
+    private static ChromeOptions ConfigureChromeOptions()
     {
         var options = new ChromeOptions();
 

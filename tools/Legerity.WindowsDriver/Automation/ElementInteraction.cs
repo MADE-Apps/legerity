@@ -2,6 +2,7 @@ namespace Legerity.WindowsDriver.Automation;
 
 using FlaUI.Core.AutomationElements;
 using FlaUI.Core.Definitions;
+using FlaUI.Core.Input;
 using FlaUI.Core.WindowsAPI;
 using Legerity.WindowsDriver.Exceptions;
 using Legerity.WindowsDriver.Models;
@@ -61,27 +62,44 @@ public static class ElementInteraction
 
     public static void SendKeys(AutomationElement element, string text)
     {
+        var modifiers = new List<VirtualKeyShort>();
         try
         {
-            var containsSpecialKeys = text.Any(c => c >= '\uE000' && c <= '\uE050');
-
-            if (!containsSpecialKeys && element.Patterns.Value.IsSupported)
+            if (!IsEnabled(element))
             {
-                element.Patterns.Value.Pattern.SetValue(text);
-                return;
+                throw new WebDriverException(WebDriverErrors.ElementNotInteractable, "Cannot type into a disabled element.", 400);
             }
 
             element.Focus();
 
             foreach (var ch in text)
             {
-                if (TryMapSpecialKey(ch, out var vk))
+                if (ch == '\uE000')
                 {
-                    FlaUI.Core.Input.Keyboard.Type(vk);
+                    ReleaseModifiers();
+                }
+                else if (TryMapSpecialKey(ch, out var vk))
+                {
+                    if (vk is VirtualKeyShort.SHIFT or VirtualKeyShort.CONTROL or VirtualKeyShort.ALT)
+                    {
+                        if (modifiers.Remove(vk))
+                        {
+                            Keyboard.Release(vk);
+                        }
+                        else
+                        {
+                            Keyboard.Press(vk);
+                            modifiers.Add(vk);
+                        }
+                    }
+                    else
+                    {
+                        Keyboard.Type(vk);
+                    }
                 }
                 else
                 {
-                    FlaUI.Core.Input.Keyboard.Type(ch.ToString());
+                    Keyboard.Type(ch.ToString());
                 }
             }
         }
@@ -93,6 +111,20 @@ public static class ElementInteraction
         {
             throw new WebDriverException(WebDriverErrors.ElementNotInteractable,
                 $"Failed to send keys to element: {ex.Message}", 400);
+        }
+        finally
+        {
+            ReleaseModifiers();
+        }
+
+        void ReleaseModifiers()
+        {
+            for (var i = modifiers.Count - 1; i >= 0; i--)
+            {
+                Keyboard.Release(modifiers[i]);
+            }
+
+            modifiers.Clear();
         }
     }
 

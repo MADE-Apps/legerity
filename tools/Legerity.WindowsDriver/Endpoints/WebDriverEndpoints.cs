@@ -1,5 +1,6 @@
 namespace Legerity.WindowsDriver.Endpoints;
 
+using System.Globalization;
 using System.Text.Json;
 using Legerity.WindowsDriver.Automation;
 using Legerity.WindowsDriver.Exceptions;
@@ -55,8 +56,18 @@ public static class WebDriverEndpoints
 
                 if (!string.IsNullOrEmpty(appTopLevelWindow))
                 {
-                    var handle = Convert.ToInt32(appTopLevelWindow, 16);
-                    session.AttachToApp(handle);
+                    var hex = appTopLevelWindow.AsSpan();
+                    if (hex.StartsWith("0x", StringComparison.OrdinalIgnoreCase))
+                    {
+                        hex = hex[2..];
+                    }
+
+                    if (!long.TryParse(hex, NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out var handle) || handle == 0)
+                    {
+                        throw new WebDriverException(WebDriverErrors.InvalidArgument, "appTopLevelWindow must be a nonzero hexadecimal window handle.", 400);
+                    }
+
+                    session.AttachToWindow(new IntPtr(handle));
                 }
                 else
                 {
@@ -295,6 +306,20 @@ public static class WebDriverEndpoints
 
     private static void MapMiscEndpoints(WebApplication app, SessionManager sessionManager)
     {
+        app.MapPost("/session/{sessionId}/actions", async (string sessionId, HttpContext context) =>
+        {
+            var session = sessionManager.GetSession(sessionId);
+            var request = await ReadBody<PointerActionsRequest>(context);
+            await session.Pointer.PerformAsync(session, request, context.RequestAborted);
+            return Results.Json(new WebDriverResponse());
+        });
+
+        app.MapDelete("/session/{sessionId}/actions", (string sessionId) =>
+        {
+            sessionManager.GetSession(sessionId).Pointer.Release();
+            return Results.Json(new WebDriverResponse());
+        });
+
         // Get page source
         app.MapGet("/session/{sessionId}/source", (string sessionId) =>
         {

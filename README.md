@@ -79,7 +79,7 @@ Legerity is publicly available via NuGet. Each available package is detailed bel
 | ------ | ------ |
 | Page Object Generator | `dotnet tool install -g Legerity.PageObjectGenerator` |
 | Project Templates | `dotnet new install Legerity.Templates` |
-| Windows Driver | [Legerity.WindowsDriver](https://www.nuget.org/packages/Legerity.WindowsDriver/) |
+| Windows Driver | [Windows x64 and ARM64 downloads](https://github.com/MADE-Apps/legerity/releases) |
 
 ## Support Legerity 💗
 
