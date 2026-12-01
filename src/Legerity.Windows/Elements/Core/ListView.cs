@@ -64,9 +64,11 @@ public class ListView : WindowsElementWrapper
     /// <exception cref="StaleElementReferenceException">Thrown when an element is no longer valid in the document DOM.</exception>
     public virtual void ClickItem(string name)
     {
+        var element = this.Element;
         this.VerifyElementsShown(this.listViewItemLocator, TimeSpan.FromSeconds(2));
-        AppiumElement item = this.Items.FirstOrDefault(element => element.VerifyNameOrAutomationIdEquals(name)) ?? throw new NoSuchElementException($"Unable to find element using {name}");
+        AppiumElement item = this.Items.FirstOrDefault(candidate => candidate.VerifyNameOrAutomationIdEquals(name)) ?? throw new NoSuchElementException($"Unable to find element using {name}");
         item.Click();
+        GC.KeepAlive(element);
     }
 
     /// <summary>
@@ -79,9 +81,11 @@ public class ListView : WindowsElementWrapper
     /// <exception cref="StaleElementReferenceException">Thrown when an element is no longer valid in the document DOM.</exception>
     public virtual void ClickItemByPartialName(string partialName)
     {
+        var element = this.Element;
         this.VerifyElementsShown(this.listViewItemLocator, TimeSpan.FromSeconds(2));
         AppiumElement item =
-            this.Items.FirstOrDefault(element => element.VerifyNameOrAutomationIdContains(partialName)) ?? throw new NoSuchElementException($"Unable to find element using {partialName}");
+            this.Items.FirstOrDefault(candidate => candidate.VerifyNameOrAutomationIdContains(partialName)) ?? throw new NoSuchElementException($"Unable to find element using {partialName}");
         item.Click();
+        GC.KeepAlive(element);
     }
 }
