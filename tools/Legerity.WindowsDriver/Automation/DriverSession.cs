@@ -66,6 +66,12 @@ public sealed class DriverSession : IDisposable
 
             _ownsApplication = true;
 
+            if (Application.IsStoreApp)
+            {
+                RootElement = WaitForStoreWindow(Application);
+                return;
+            }
+
             // Wait for main window
             var retry = Application.WaitWhileMainHandleIsMissing(TimeSpan.FromSeconds(30));
             if (!retry)
@@ -97,13 +103,46 @@ public sealed class DriverSession : IDisposable
             {
                 return Application.LaunchStoreApp(appId, arguments);
             }
-            catch (Exception ex) when (retryTime.Elapsed < TimeSpan.FromSeconds(5) &&
+            catch (Exception ex) when (retryTime.Elapsed < TimeSpan.FromSeconds(15) &&
                 ex.HResult is viewExiting or activationInterrupted or activationInProgress)
             {
                 // A just-closed Store app can still be deactivating when the next session starts.
                 Thread.Sleep(125);
             }
         }
+    }
+
+    private Window WaitForStoreWindow(Application application)
+    {
+        var timeout = Stopwatch.StartNew();
+        var sameProcess = _automation.ConditionFactory.ByProcessId(application.ProcessId);
+        do
+        {
+            // A UWP app's controls and native popups live under its broker-owned frame.
+            var frames = _automation.GetDesktop().FindAllChildren(cf => cf.ByClassName("ApplicationFrameWindow"));
+            foreach (var frame in frames)
+            {
+                if (frame.FindFirstDescendant(sameProcess) != null)
+                {
+                    return frame.AsWindow();
+                }
+            }
+
+            var mainHandle = application.MainWindowHandle;
+            if (mainHandle != IntPtr.Zero)
+            {
+                var main = _automation.FromHandle(mainHandle);
+                if (main.Properties.ClassName.ValueOrDefault != "Windows.UI.Core.CoreWindow")
+                {
+                    return main.AsWindow();
+                }
+            }
+
+            Thread.Sleep(125);
+        }
+        while (timeout.Elapsed < TimeSpan.FromSeconds(30));
+
+        throw new WebDriverException(WebDriverErrors.SessionNotCreated, "Application main window did not appear within 30 seconds.");
     }
 
     internal void AttachToWindow(IntPtr handle)
@@ -117,7 +156,10 @@ public sealed class DriverSession : IDisposable
                 throw new WebDriverException(WebDriverErrors.SessionNotCreated, $"No window with handle {handle:X}.");
             }
 
-            Application = Application.Attach(window.Properties.ProcessId.Value);
+            var applicationWindow = window.Properties.ClassName.ValueOrDefault == "ApplicationFrameWindow"
+                ? window.FindFirstDescendant(cf => cf.ByClassName("Windows.UI.Core.CoreWindow")) ?? window
+                : window;
+            Application = Application.Attach(applicationWindow.Properties.ProcessId.Value);
             RootElement = window.AsWindow();
         }
         catch (WebDriverException)
@@ -446,7 +488,10 @@ public sealed class DriverSession : IDisposable
         try
         {
             var windows = Application.GetAllTopLevelWindows(_automation);
-            return windows.Select(w => w.Properties.NativeWindowHandle.Value.ToString("X")).ToArray();
+            return windows.Select(w => w.Properties.NativeWindowHandle.Value.ToString("X"))
+                .Append(GetWindowHandle())
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToArray();
         }
         catch
         {
@@ -469,6 +514,11 @@ public sealed class DriverSession : IDisposable
         catch
         {
             throw new WebDriverException(WebDriverErrors.InvalidArgument, $"Invalid window handle: {handle}", 400);
+        }
+
+        if (RootElement?.Properties.NativeWindowHandle.ValueOrDefault == targetHandle)
+        {
+            return;
         }
 
         var windows = Application.GetAllTopLevelWindows(_automation);
@@ -551,7 +601,15 @@ public sealed class DriverSession : IDisposable
         {
             if (_ownsApplication)
             {
-                Application?.Close();
+                if (Application is { IsStoreApp: true } && RootElement is Window window &&
+                    window.Properties.ClassName.ValueOrDefault == "ApplicationFrameWindow")
+                {
+                    window.Close();
+                }
+                else
+                {
+                    Application?.Close();
+                }
             }
         }
         catch
