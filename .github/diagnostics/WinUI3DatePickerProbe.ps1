@@ -63,6 +63,7 @@ $driverDir = Join-Path $env:RUNNER_TEMP 'flipview-probe-driver'
 $fixtureFilter = 'FullyQualifiedName~Microsoft.WinUI3ControlsGallery'
 $batches = @(
     @{ Suite = 'Windows'; Name = 'flipview-native'; Classes = 'FlipViewProbe'; Limit = 130; Expected = 2 }
+    @{ Suite = 'Windows'; Name = 'flipview-retained'; Classes = 'FlipView'; Limit = 165; Expected = 5 }
 )
 New-Item $evidence -ItemType Directory | Out-Null
 

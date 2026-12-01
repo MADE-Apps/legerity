@@ -1,4 +1,5 @@
 using Legerity.Windows.Tests.Pages;
+using Legerity.Windows.Extensions;
 using OpenQA.Selenium.Appium;
 using Shouldly;
 
@@ -20,6 +21,9 @@ internal sealed class FlipViewProbeTests(AppManagerOptions options) : BaseTestCl
         flipView.SelectedItem.GetAttribute("Name").ShouldBe("Cliff");
         if (action == "Invoke")
         {
+            flipView.SelectNext();
+            flipView.WaitUntil(item => item.SelectedIndex == 1, ImplicitWait);
+            Observe("invoke-start");
             var button = root.FindElement(MobileBy.AccessibilityId("NextButtonHorizontal"));
             button.GetAttribute("FlipViewProbeInvokeSupported").ShouldBe("true");
             button.Click();
@@ -30,10 +34,11 @@ internal sealed class FlipViewProbeTests(AppManagerOptions options) : BaseTestCl
         }
 
         Observe("after");
-        Thread.Sleep(TimeSpan.FromSeconds(2));
+        flipView.WaitUntil(item => item.SelectedIndex == (action == "Invoke" ? 2 : 1), ImplicitWait);
         Observe("settled");
         var fresh = page.XamlFlipView;
         TestContext.Out.WriteLine($"{action} fresh wrapper: {fresh.SelectedItem?.GetAttribute("Name")} index={fresh.SelectedIndex}");
+        fresh.SelectedItem.GetAttribute("Name").ShouldBe(action == "Invoke" ? "Rainier" : "Grapes");
         GC.KeepAlive(root);
         GC.KeepAlive(fresh);
 
