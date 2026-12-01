@@ -175,6 +175,8 @@ Legerity v1 does not ship `Legerity.MADE` (MADE.NET), `Legerity.Telerik.Uwp` (Te
 
 **Move the tests to v1.** Remove the retired NuGet reference, add `Legerity.Windows`, and use the built-in wrappers for standard child controls where they fit. For behaviors specific to a third-party control, implement a wrapper in your test project following the [element wrappers guide](xref:core-element-wrappers). Derive it from `WindowsElementWrapper`, accept `AppiumElement` in its constructor, and use the control's automation IDs and exposed attributes rather than relying on its old wrapper's private locators. For example, a test-local wrapper for a MADE.NET drop-down, Telerik numeric input, or Toolkit expander can delegate standard operations to the relevant child wrappers. Re-run the affected tests against your actual control version before switching the suite to v1.
 
+If you access `CalendarDatePicker.CalendarViewFlyout` directly, keep the same wrapper for `Click()` and the flyout lookup. The wrapper identifies the calendar that became visible after that click, so it does not select an unrelated calendar with the same automation ID. Use `SetDate()` when you only need to choose a date.
+
 ## 10. Verify your tests compile and pass
 
 After making these changes, build and run your tests:

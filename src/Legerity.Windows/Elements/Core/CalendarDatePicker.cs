@@ -15,7 +15,7 @@ namespace Legerity.Windows.Elements.Core;
 public class CalendarDatePicker : WindowsElementWrapper
 {
     private readonly By calendarViewLocator = MobileBy.AccessibilityId("CalendarView");
-    private HashSet<AppiumElement>? visibleCalendarsBeforeClick;
+    private AppiumElement[]? visibleCalendarsBeforeClick;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="CalendarDatePicker"/> class.
@@ -42,7 +42,7 @@ public class CalendarDatePicker : WindowsElementWrapper
     {
         var element = this.Element;
         this.visibleCalendarsBeforeClick = null;
-        var before = this.GetVisibleCalendars(this.Driver).ToHashSet();
+        var before = this.GetVisibleCalendars(this.Driver).ToArray();
         base.Click();
         this.visibleCalendarsBeforeClick = before;
         GC.KeepAlive(element);
@@ -99,7 +99,10 @@ public class CalendarDatePicker : WindowsElementWrapper
         {
             return wait.Until(_ =>
             {
-                var candidates = this.GetVisibleCalendars(driver).Except(before).Take(2).ToArray();
+                var candidates = this.GetVisibleCalendars(driver)
+                    .Where(calendar => !before.Any(existing => existing.Equals(calendar)))
+                    .Take(2)
+                    .ToArray();
                 if (candidates.Length > 1)
                 {
                     throw new InvalidElementStateException("Multiple calendars appeared after opening this CalendarDatePicker.");
