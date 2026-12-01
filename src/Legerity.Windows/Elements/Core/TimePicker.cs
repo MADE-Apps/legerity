@@ -46,13 +46,11 @@ public class TimePicker : WindowsElementWrapper
     /// <exception cref="NoSuchElementException">Thrown when no element matches the expected locator.</exception>
     public virtual void SetTime(TimeSpan time)
     {
-        // Taps the time picker to show the popup.
-        this.Click();
+        this.Element.FindElement(MobileBy.AccessibilityId("FlyoutButton")).Click();
 
-        // Finds the popup and changes the time.
-        AppiumElement popup = this.Driver.FindElement(WindowsByExtras.AutomationId("TimePickerFlyoutPresenter"));
-        popup.FindElement(WindowsByExtras.AutomationId("HourLoopingSelector")).FindElement(By.Name(time.ToString("%h"))).Click();
-        popup.FindElement(WindowsByExtras.AutomationId("MinuteLoopingSelector")).FindElement(By.Name(time.ToString("mm"))).Click();
-        popup.FindElement(WindowsByExtras.AutomationId("AcceptButton")).Click();
+        AppiumElement popup = this.Driver.FindElement(MobileBy.AccessibilityId("TimePickerFlyoutPresenter"));
+        popup.FindElement(MobileBy.AccessibilityId("HourLoopingSelector")).FindElement(By.Name(time.ToString("%h"))).Click();
+        popup.FindElement(MobileBy.AccessibilityId("MinuteLoopingSelector")).FindElement(By.Name(time.ToString("mm"))).Click();
+        popup.FindElement(MobileBy.AccessibilityId("AcceptButton")).Click();
     }
 }

@@ -29,10 +29,11 @@ public class PasswordBox : TextBox
     public virtual ToggleButton RevealButton => this.FindElement(WindowsByExtras.AutomationId("RevealButton"));
 
     /// <summary>
-    /// Gets the password text value in the password box.
+    /// Gets the password box text as exposed by the automation provider.
     /// </summary>
     /// <remarks>
-    /// To get the password text value, the password box must be revealed using the <see cref="RevealPassword"/> method. Otherwise, the text value will be hidden characters.
+    /// <see cref="RevealPassword"/> changes the visual display. The Windows UI Automation provider
+    /// can continue to return masked characters even while the reveal button is held.
     /// </remarks>
     /// <exception cref="StaleElementReferenceException">Thrown when an element is no longer valid in the document DOM.</exception>
     public virtual string Password => this.Text;
@@ -52,7 +53,7 @@ public class PasswordBox : TextBox
     }
 
     /// <summary>
-    /// Reveals the password text in the password box.
+    /// Holds the reveal button to show the password visually without changing automation access.
     /// </summary>
     /// <exception cref="NoSuchElementException">Thrown when no element matches the expected locator.</exception>
     public virtual void RevealPassword()

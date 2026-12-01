@@ -19,12 +19,27 @@ internal class PasswordBoxTests : BaseTestClass
         WebDriver app = this.StartApp();
         PasswordBoxPage passwordBoxPage = new HomePage(app).NavigateTo<PasswordBoxPage>("PasswordBox");
 
-        // Act
-        passwordBoxPage.SetPassword("password");
-        passwordBoxPage.PasswordBox.RevealPassword();
+        const string input = "sample-value";
+        var passwordBox = passwordBoxPage.PasswordBox;
 
-        // Assert
-        passwordBoxPage.PasswordBox.Password.ShouldBe("password");
-        passwordBoxPage.PasswordBox.HidePassword();
+        passwordBox.SetText(input);
+        AssertMasked(passwordBox.Password);
+        passwordBox.RevealPassword();
+        try
+        {
+            AssertMasked(passwordBox.Password);
+        }
+        finally
+        {
+            passwordBox.HidePassword();
+        }
+
+        AssertMasked(passwordBox.Password);
+
+        static void AssertMasked(string value)
+        {
+            value.Length.ShouldBe(input.Length);
+            value.All(character => character == value[0]).ShouldBeTrue();
+        }
     }
 }

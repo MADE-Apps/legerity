@@ -1,6 +1,7 @@
 
 using Legerity.Windows.Elements.Core;
 using OpenQA.Selenium;
+using OpenQA.Selenium.Appium;
 
 namespace Legerity.Windows.Tests.Pages;
 
@@ -10,7 +11,7 @@ internal class SliderPage : BaseNavigationPage
     {
     }
 
-    public Slider SimpleSlider => this.FindElement(By.Name("simple slider"));
+    public Slider SimpleSlider => this.FindElement(MobileBy.AccessibilityId("Slider1"));
 
     public Slider RangeStepSlider => this.FindElement(WindowsByExtras.AutomationId("Slider2"));
 

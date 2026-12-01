@@ -22,7 +22,7 @@ internal class WindowsElementExtensionsTests : BaseTestClass
         WindowsDriver app = this.StartWindowsApp();
 
         // Act
-        var element = app.FindElementByAutomationId("headerImage");
+        var element = app.FindElementByAutomationId(GetHomeLocators(app).ImageId);
 
         // Assert
         element.ShouldNotBeNull();
@@ -33,10 +33,11 @@ internal class WindowsElementExtensionsTests : BaseTestClass
     {
         // Arrange
         WindowsDriver app = this.StartWindowsApp();
-        AppiumElement itemGridView = app.FindElement(WindowsByExtras.AutomationId("ItemGridView"));
+        var locators = GetHomeLocators(app);
+        AppiumElement itemGridView = app.FindElement(WindowsByExtras.AutomationId(locators.GridId));
 
         // Act
-        AppiumElement element = itemGridView.FindElementByAutomationId("headerImage");
+        AppiumElement element = itemGridView.FindElementByAutomationId(locators.ImageId);
 
         // Assert
         element.ShouldNotBeNull();
@@ -47,12 +48,20 @@ internal class WindowsElementExtensionsTests : BaseTestClass
     {
         // Arrange
         WindowsDriver app = this.StartWindowsApp();
-        GridView itemGridView = app.FindElement(WindowsByExtras.AutomationId("ItemGridView"));
+        GridView itemGridView = app.FindElement(WindowsByExtras.AutomationId(GetHomeLocators(app).GridId));
 
         // Act
         var success = itemGridView.TryWaitUntil(gridView => gridView.IsVisible);
 
         // Assert
         success.ShouldBeTrue();
+    }
+
+    private static (string GridId, string ImageId) GetHomeLocators(WindowsDriver app)
+    {
+        const string updatedGrid = "RecentlyAddedAndUpdatedGridView";
+        return app.FindElements(MobileBy.AccessibilityId(updatedGrid)).Count > 0
+            ? (updatedGrid, "gridImage")
+            : ("ItemGridView", "headerImage");
     }
 }

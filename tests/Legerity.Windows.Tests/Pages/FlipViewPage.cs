@@ -11,7 +11,8 @@ internal class FlipViewPage : BaseNavigationPage
     {
     }
 
-    public FlipView XamlFlipView => this.FindElements(this.flipViewLocator).LastOrDefault();
+    // Both Gallery versions declare the horizontal image example before the vertical one.
+    public FlipView XamlFlipView => this.FindElement(this.flipViewLocator);
 
     public FlipViewPage SelectXamlFlipViewItem(string name)
     {
