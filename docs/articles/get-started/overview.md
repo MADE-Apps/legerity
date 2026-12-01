@@ -47,8 +47,8 @@ There are also three developer tools:
 ## Supported platforms
 
 - **.NET 10.0** (required, .NET Standard 2.0 support was dropped in v1.0)
-- **Selenium 4.35+** (via Appium 8.x)
-- **Appium 8.x** for mobile and Windows
+- **Selenium 4.54.0** or later
+- **Appium 9.0.0** for mobile and Windows
 - **Browsers:** Chrome, Firefox, Safari, Edge
 
 ## Next steps

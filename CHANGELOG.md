@@ -9,18 +9,18 @@
 - **Dropped .NET Standard 2.0 support.** All libraries now target **.NET 10.0** exclusively. Consumers on .NET Framework or older .NET Core versions will need to upgrade.
 - Test projects, samples, and tools updated from .NET 6.0 to .NET 10.0.
 
-#### Appium 8.x Migration
+#### Appium 9 Migration
 
-- **Upgraded Appium.WebDriver from 4.4.5 to 8.x.** This is a major breaking change affecting all element types and driver references.
+- **Upgraded Appium.WebDriver from 4.4.5 to 9.0.0.** Appium 9 strong-name signs its assembly. Rebuild any custom integrations against the updated client rather than reusing binaries built against earlier Appium versions.
 - **`AppiumWebElement` replaced by `AppiumElement`.** All element wrappers, constructors, and implicit operators now use `AppiumElement` from `OpenQA.Selenium.Appium`.
-- **Platform-specific element types removed.** `WindowsElement`, `AndroidElement`, and `IOSElement` no longer exist in Appium 8.x. All platform wrappers now use `AppiumElement` as their base element type.
+- **Platform-specific element types removed.** `WindowsElement`, `AndroidElement`, and `IOSElement` have been replaced by `AppiumElement` in platform wrappers.
 - **Generic driver types removed.** `WindowsDriver<WindowsElement>`, `AndroidDriver<AndroidElement>`, and `IOSDriver<IOSElement>` are now simply `WindowsDriver`, `AndroidDriver`, and `IOSDriver`.
 - **`AddAdditionalCapability` replaced.** Use `AppiumOptions` properties (`PlatformName`, `DeviceName`, `PlatformVersion`, `App`, `AutomationName`) or `AddAdditionalAppiumOption()` for vendor-specific capabilities.
 - **`MobileCapabilityType` enum removed.** Capability constants are no longer used; capabilities are set via typed properties on `AppiumOptions`.
 
 #### Selenium 4.x Migration
 
-- **Upgraded Selenium.WebDriver from 3.x to 4.35** (transitive via Appium 8.x).
+- **Upgraded Selenium.WebDriver from 3.x to 4.54.0** as a direct minimum dependency.
 - **`RemoteWebDriver` replaced by `WebDriver`.** All driver references, properties, and method signatures now use `OpenQA.Selenium.WebDriver` as the common base type. This includes `AppManager.App`, `BasePage.App`, and `LegerityTestClass.App`.
 - **`RemoteWebElement` replaced by `WebElement`.** All element references now use `OpenQA.Selenium.WebElement`. Implicit operators on element wrappers accept `WebElement` instead of `RemoteWebElement`.
 - **`FindElementByXPath()`, `FindElementById()`, `FindElementByName()` removed.** Use `FindElement(By.XPath(...))`, `FindElement(By.Id(...))`, `FindElement(By.Name(...))` instead.

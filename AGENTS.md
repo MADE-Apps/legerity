@@ -94,6 +94,6 @@ NuGet packages are published to nuget.org using the `NUGET_API_KEY` secret. The 
 
 ## Dependencies to Understand
 
-- **Appium.WebDriver 8.2.0** - The primary driver abstraction. All element interactions flow through Appium's `AppiumElement` type.
-- **Selenium.WebDriver** - Transitive via Appium. `Legerity.Web` elements work with Selenium's `IWebDriver` and `IWebElement`.
+- **Appium.WebDriver 9.0.0** - The Appium client used for Windows, Android, and iOS. Its platform wrappers use `AppiumElement`.
+- **Selenium.WebDriver 4.54.0** - An explicit minimum dependency so restore does not fall back to Appium's older minimum. `Legerity.Web` elements work with Selenium's `IWebDriver` and `IWebElement`.
 - **SourceLink** - Enabled for all packages to support source-level debugging from NuGet.

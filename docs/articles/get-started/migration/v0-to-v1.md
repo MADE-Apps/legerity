@@ -5,7 +5,7 @@ title: "Migration guide: v0.x to v1.0"
 
 # Migrating from v0.x to v1.0
 
-Legerity v1.0 upgrades the entire dependency stack (Appium 8.x, Selenium 4.x, .NET 10.0) and introduces breaking changes across the API surface. This guide walks through every change you need to make, with before/after code examples.
+Legerity v1.0 upgrades the dependency stack to Appium 9.0.0, Selenium 4.54.0, and .NET 10.0. Update any direct references to older client packages and rebuild custom integrations: Appium 9 uses a strong-named assembly.
 
 The migration is mechanical. Most changes are find-and-replace operations on type names, and the compiler will catch anything you miss.
 
@@ -62,7 +62,7 @@ IOSDriver app = ...;
 
 ## 4. Replace element types
 
-Appium 8 replaces `AppiumWebElement` with `AppiumElement` and removes platform-specific element types entirely:
+The updated Appium client replaces `AppiumWebElement` and the platform-specific element types with `AppiumElement`:
 
 ```csharp
 // Before
