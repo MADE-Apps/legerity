@@ -32,16 +32,61 @@ if ($Mode -eq 'Prepare') {
             LaunchDriver = string.IsNullOrEmpty(Environment.GetEnvironmentVariable("LEGERITY_WINUI3_DATE_PROBE_AUMID")),
 '@
     Replace-Once 'src\Legerity.Windows\Elements\Core\DatePicker.cs' @'
+        WindowsElementWrapper popup = this.Driver.FindElement(WindowsByExtras.AutomationId("DatePickerFlyoutPresenter"));
+
+        if (selectedDay != date.ToString("%d"))
+        {
+            popup.FindElement(WindowsByExtras.AutomationId("DayLoopingSelector")).FindElement(By.Name(date.ToString("%d"))).Click();
+        }
+
+        if (selectedMonth != date.ToString("MMMM"))
+        {
+            popup.FindElement(WindowsByExtras.AutomationId("MonthLoopingSelector")).FindElement(By.Name(date.ToString("MMMM"))).Click();
+        }
+
+        if (selectedYear != date.ToString("yyyy"))
+        {
+            popup.FindElement(WindowsByExtras.AutomationId("YearLoopingSelector")).FindElement(By.Name(date.ToString("yyyy"))).Click();
+        }
+
         popup.FindElement(WindowsByExtras.AutomationId("AcceptButton")).Click();
 '@ @'
-        if (Environment.GetEnvironmentVariable("LEGERITY_WINUI3_DATE_PROBE_NATIVE_ACCEPT") == "1")
+        var route = Environment.GetEnvironmentVariable("LEGERITY_WINUI3_DATE_PROBE_ROUTE");
+        WindowsElementWrapper popup = this.Driver.FindElement(route == "parts"
+            ? MobileBy.AccessibilityId("DatePickerFlyoutPresenter")
+            : WindowsByExtras.AutomationId("DatePickerFlyoutPresenter"));
+
+        AppiumElement FindPart(string id) => route == "parts" || (route == "accept" && id == "AcceptButton")
+            ? popup.Element.FindElementByAutomationId(id)
+            : popup.FindElement(WindowsByExtras.AutomationId(id));
+
+        if (selectedDay != date.ToString("%d"))
         {
-            popup.Element.FindElementByAutomationId("AcceptButton").Click();
+            FindPart("DayLoopingSelector").FindElement(By.Name(date.ToString("%d"))).Click();
         }
-        else
+
+        if (selectedMonth != date.ToString("MMMM"))
         {
-            popup.FindElement(WindowsByExtras.AutomationId("AcceptButton")).Click();
+            FindPart("MonthLoopingSelector").FindElement(By.Name(date.ToString("MMMM"))).Click();
         }
+
+        if (selectedYear != date.ToString("yyyy"))
+        {
+            FindPart("YearLoopingSelector").FindElement(By.Name(date.ToString("yyyy"))).Click();
+        }
+
+        FindPart("AcceptButton").Click();
+'@
+    Replace-Once 'tools\Legerity.WindowsDriver\Endpoints\WebDriverEndpoints.cs' @'
+            var element = session.FindElement(req.Using, req.Value);
+            var elementId = session.RegisterElement(element);
+'@ @'
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            Console.WriteLine($"DatePickerTrace {context.TraceIdentifier} 0ms root {req.Using} {req.Value} provider-find:start");
+            var element = session.FindElement(req.Using, req.Value);
+            Console.WriteLine($"DatePickerTrace {context.TraceIdentifier} {watch.ElapsedMilliseconds}ms root {req.Using} {req.Value} register:start");
+            var elementId = session.RegisterElement(element);
+            Console.WriteLine($"DatePickerTrace {context.TraceIdentifier} {watch.ElapsedMilliseconds}ms root {req.Using} {req.Value} register:done");
 '@
     Replace-Once 'tools\Legerity.WindowsDriver\Endpoints\WebDriverEndpoints.cs' @'
             var parent = session.GetElement(elementId);
@@ -208,15 +253,14 @@ try {
         --configuration Release --runtime win-x64 --self-contained -p:PublishSingleFile=true --output $driverDir
     & $dotnet build $project --configuration Release
     $oneCase = "$fixtureFilter&Name=ShouldSelectDateWithFormat"
-    $baseline = Invoke-DateCase 'baseline-xpath' $oneCase 1 175
-    if ($baseline -eq 0) { throw 'The timed baseline passed on the source fixture; the reported issue was not reproduced.' }
-    if (!(Select-String -LiteralPath (Join-Path $evidence 'baseline-xpath.driver.log') -Pattern 'AcceptButton.* provider-find:start' -Quiet)) {
-        throw 'The baseline did not reach AcceptButton; the trace identifies a different earlier boundary.'
-    }
+    Write-Host 'Using the original 120.382s XPath baseline from run 46685389726.'
+    $env:LEGERITY_WINUI3_DATE_PROBE_ROUTE = 'accept'
+    $native = Invoke-DateCase 'native-accept-only' $oneCase 1 175
+    Write-Host "Native accept-only counterfactual exited with $native (see trace)."
+    $env:LEGERITY_WINUI3_DATE_PROBE_ROUTE = 'parts'
+    $parts = Invoke-DateCase 'native-template-parts' $oneCase 1 55
+    if ($parts -ne 0) { throw "The native template-part route did not finish and pass inside the original guard (exit $parts)." }
 
-    $env:LEGERITY_WINUI3_DATE_PROBE_NATIVE_ACCEPT = '1'
-    $native = Invoke-DateCase 'native-accessibility-id' $oneCase 1 175
-    if ($native -ne 0) { throw "The single native-ID counterfactual did not pass (exit $native)." }
     $env:LEGERITY_WINUI3_DATE_PROBE_CHILD = '1'
     $child = Invoke-DateCase 'native-child-evidence' $oneCase 1 65
     Remove-Item Env:\LEGERITY_WINUI3_DATE_PROBE_CHILD
