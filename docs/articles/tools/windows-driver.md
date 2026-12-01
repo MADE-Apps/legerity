@@ -152,6 +152,13 @@ steps:
     run: dotnet test tests/Legerity.Windows.Tests --configuration Release
 ```
 
+The full repository Windows and WinUI suites use both [WinUI 2 Gallery](https://apps.microsoft.com/detail/9msvh128x2zt) and [WinUI 3 Gallery](https://apps.microsoft.com/detail/9p3jfpwwdzrc). Install both packages for the account running the tests, then run each suite sequentially on a dedicated, unlocked Windows test VM or desktop; the suites send real keyboard and mouse input. The hosted driver smoke uses a separate WinForms fixture and is not a substitute for these suites.
+
+```powershell
+dotnet test tests/Legerity.Windows.Tests --configuration Release --logger 'trx;LogFileName=windows-gallery.trx'
+dotnet test tests/Legerity.WinUI.Tests --configuration Release --logger 'trx;LogFileName=winui-gallery.trx'
+```
+
 ## Best practices
 
 - **Use `LaunchDriver` for automatic lifecycle management.** Set `LaunchDriver = true` on your `WindowsAppManagerOptions` and Legerity will start the driver on `StartApp()` and stop it on `StopApp()`. This is the recommended approach for both local development and CI.
