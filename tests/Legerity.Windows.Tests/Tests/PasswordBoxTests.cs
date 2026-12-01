@@ -30,6 +30,7 @@ internal class PasswordBoxTests : BaseTestClass
         try
         {
             AssertMasked(passwordBox.Password);
+            AssertMasked(passwordBox.Element.GetAttribute("Value.Value"));
         }
         finally
         {

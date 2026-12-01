@@ -221,7 +221,7 @@ public static class ElementInteraction
         // Try Value pattern first (text boxes)
         if (element.Patterns.Value.IsSupported)
         {
-            return element.Patterns.Value.Pattern.Value.Value ?? string.Empty;
+            return GetAutomationValue(element) ?? string.Empty;
         }
 
         // Then try Name property
@@ -252,9 +252,7 @@ public static class ElementInteraction
             "frameworkid" => element.Properties.FrameworkId.ValueOrDefault,
             "ispassword" => element.Properties.IsPassword.ValueOrDefault.ToString().ToLowerInvariant(),
             "israngevaluepatternavailable" => element.Patterns.RangeValue.IsSupported.ToString().ToLowerInvariant(),
-            "value" or "value.value" => element.Patterns.Value.IsSupported
-                ? element.Patterns.Value.Pattern.Value.ValueOrDefault
-                : null,
+            "value" or "value.value" => GetAutomationValue(element),
             "isreadonly" or "value.isreadonly" => element.Patterns.Value.IsSupported
                 ? element.Patterns.Value.Pattern.IsReadOnly.ValueOrDefault.ToString().ToLowerInvariant()
                 : null,
@@ -314,6 +312,26 @@ public static class ElementInteraction
     {
         // Properties are the same as attributes in the UIA context
         return GetAttribute(element, propertyName);
+    }
+
+    private static string? GetAutomationValue(AutomationElement element)
+    {
+        if (!element.Patterns.Value.IsSupported)
+        {
+            return null;
+        }
+
+        var value = element.Patterns.Value.Pattern.Value.ValueOrDefault;
+        if (string.IsNullOrEmpty(value))
+        {
+            return value;
+        }
+
+        var className = element.Properties.ClassName.ValueOrDefault;
+        return element.Properties.IsPassword.ValueOrDefault ||
+            className == "PasswordBox" || className?.EndsWith(".PasswordBox", StringComparison.Ordinal) == true
+            ? new string('#', value.Length)
+            : value;
     }
 
     public static bool IsDisplayed(AutomationElement element)

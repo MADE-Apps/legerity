@@ -32,8 +32,8 @@ public class PasswordBox : TextBox
     /// Gets the password box text as exposed by the automation provider.
     /// </summary>
     /// <remarks>
-    /// <see cref="RevealPassword"/> changes the visual display. The Windows UI Automation provider
-    /// can continue to return masked characters even while the reveal button is held.
+    /// <see cref="RevealPassword"/> changes the visual display. Legerity Windows Driver keeps
+    /// the automation value masked even while the reveal button is held.
     /// </remarks>
     /// <exception cref="StaleElementReferenceException">Thrown when an element is no longer valid in the document DOM.</exception>
     public virtual string Password => this.Text;
