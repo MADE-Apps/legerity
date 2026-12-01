@@ -36,6 +36,7 @@ internal class SimulatorSmokeTests
                 ("derivedDataPath", RequiredEnvironmentVariable("LEGERITY_IOS_WDA_DERIVED_DATA")),
                 ("wdaStartupRetries", 1),
                 ("wdaLaunchTimeout", 180_000),
+                ("settings[keyboardWaitTimeout]", 10.0),
                 ("showXcodeLog", true)
             ],
         });

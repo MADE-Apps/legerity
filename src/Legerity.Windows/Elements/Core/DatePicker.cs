@@ -7,6 +7,7 @@ using Legerity.Extensions;
 using Legerity.Windows.Extensions;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Appium;
+using OpenQA.Selenium.Support.UI;
 
 namespace Legerity.Windows.Elements.Core;
 /// <summary>
@@ -58,6 +59,7 @@ public class DatePicker : WindowsElementWrapper
     /// <exception cref="InvalidElementStateException">Thrown when an element is not enabled.</exception>
     /// <exception cref="StaleElementReferenceException">Thrown when an element is no longer valid in the document DOM.</exception>
     /// <exception cref="NoSuchElementException">Thrown when no element matches the expected locator.</exception>
+    /// <exception cref="WebDriverTimeoutException">Thrown when a date component does not settle on the requested value.</exception>
     public virtual void SetDate(DateTime date)
     {
         var element = this.Element;
@@ -75,23 +77,30 @@ public class DatePicker : WindowsElementWrapper
         this.Click();
 
         // Native accessibility IDs avoid serializing the flyout's looping selectors for XPath.
-        var popup = this.Driver.FindElement(MobileBy.AccessibilityId("DatePickerFlyoutPresenter"));
+        var driver = this.Driver;
+        var popup = driver.FindElement(MobileBy.AccessibilityId("DatePickerFlyoutPresenter"));
 
         AppiumElement FindPart(string id) => popup.FindElement(MobileBy.AccessibilityId(id));
-
-        if (selectedDay != date.ToString("%d"))
+        void SelectPart(string id, string value)
         {
-            FindPart("DayLoopingSelector").FindElement(By.Name(date.ToString("%d"))).Click();
-        }
-
-        if (selectedMonth != date.ToString("MMMM"))
-        {
-            FindPart("MonthLoopingSelector").FindElement(By.Name(date.ToString("MMMM"))).Click();
+            var item = FindPart(id).FindElement(By.Name(value));
+            item.Click();
+            new WebDriverWait(driver, TimeSpan.FromSeconds(3)).Until(_ => item.Selected);
         }
 
         if (selectedYear != date.ToString("yyyy"))
         {
-            FindPart("YearLoopingSelector").FindElement(By.Name(date.ToString("yyyy"))).Click();
+            SelectPart("YearLoopingSelector", date.ToString("yyyy"));
+        }
+
+        if (selectedMonth != date.ToString("MMMM"))
+        {
+            SelectPart("MonthLoopingSelector", date.ToString("MMMM"));
+        }
+
+        if (selectedDay != date.ToString("%d"))
+        {
+            SelectPart("DayLoopingSelector", date.ToString("%d"));
         }
 
         FindPart("AcceptButton").Click();

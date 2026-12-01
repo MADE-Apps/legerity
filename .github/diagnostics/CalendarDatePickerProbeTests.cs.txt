@@ -14,9 +14,13 @@ internal sealed class CalendarDatePickerProbeTests(AppManagerOptions options) : 
         var app = this.StartApp();
         var page = new HomePage(app).NavigateTo<CalendarDatePickerPage>("CalendarDatePicker");
         var id = MobileBy.AccessibilityId("CalendarView");
-        var inline = app.FindElement(id);
-        inline.GetAttribute("Name").ShouldBe("Inline calendar");
-        TestContext.Out.WriteLine($"Before click: {inline.GetAttribute("CalendarProbeAncestry")}");
+        var before = app.FindElements(id);
+        foreach (var calendar in before)
+        {
+            TestContext.Out.WriteLine($"Before click: {calendar.GetAttribute("CalendarProbeAncestry")}; displayed={calendar.Displayed}; runtime={calendar.GetAttribute("RuntimeId")}");
+        }
+        before.Count.ShouldBe(1);
+        var inline = before[0];
         var picker = page.CalendarDatePicker;
         var root = picker.Element;
         picker.Click();
