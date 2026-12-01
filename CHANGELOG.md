@@ -94,7 +94,7 @@ page.FindElement(By.TagName("form")
 
 #### Thread-Safe Driver Lifecycle
 
-- **`AppManager.App`** is scoped to the current execution context. Call `AppManager.BeginAppScope()` in the outer test flow when driver setup occurs in an awaited helper.
+- **`AppManager.App`** is scoped to the current execution context. Pass the driver explicitly across separate setup, test, and teardown callbacks; `AppManager.BeginAppScope()` is for awaited helpers within a single callback.
 - **`AppManager.Apps`** tracks running drivers through a concurrent dictionary.
 - **`AppManager.StopApp()`** now uses `TryRemove` for idempotent cleanup. Only the first caller to remove a driver will call `Quit()`, preventing `ObjectDisposedException` when multiple threads attempt cleanup.
 - **`LegerityTestClass.App`** uses the same ambient driver as parameterless page objects. Explicit launch options no longer overwrite the defaults on a fixture shared by parallel tests.

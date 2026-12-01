@@ -2,6 +2,7 @@
 // See the LICENSE file in the project root for more information.
 
 using System.Text;
+using Legerity.Windows.Helpers;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Appium.Windows;
 using OpenQA.Selenium.Interactions;
@@ -20,6 +21,7 @@ internal class WindowsDriverSmokeTests : BaseTestClass
         Add-Type -AssemblyName System.Windows.Forms
         $form = New-Object System.Windows.Forms.Form
         $form.Text = 'Legerity Windows Driver smoke test'
+        $form.StartPosition = [System.Windows.Forms.FormStartPosition]::CenterScreen
         $form.TopMost = $true
         $form.Add_Shown({ $form.Activate() })
         $field = New-Object System.Windows.Forms.TextBox
@@ -98,7 +100,8 @@ internal class WindowsDriverSmokeTests : BaseTestClass
             if (!string.IsNullOrEmpty(trace))
             {
                 new Actions(windows).MoveToElement(commit).Perform();
-                NativeInputProbe.WriteSnapshot("before mouse down", handle);
+                NativeInputProbe.WriteSnapshot("before mouse down", handle).ShouldBeTrue(
+                    "The cursor must hit the fixture and no unrelated window may hold mouse capture.");
                 new Actions(windows).ClickAndHold().Perform();
             }
             else
@@ -172,4 +175,33 @@ internal class WindowsDriverSmokeTests : BaseTestClass
         LaunchDriver = true,
         ImplicitWait = ImplicitWait,
     };
+
+    [Test]
+    public async Task ShouldAcceptANewSessionAfterTheLastSessionHasBeenIdle()
+    {
+        const int port = 4738;
+        const string endpoint = "http://127.0.0.1:4738";
+        LegerityWindowsDriverHelper.Run(port);
+        WebDriver? first = null;
+        WebDriver? second = null;
+        try
+        {
+            var options = DesktopOptions(endpoint);
+            options.LaunchDriver = false;
+            first = this.StartApp(options);
+            this.StopApp(first);
+            await Task.Delay(TimeSpan.FromSeconds(11));
+            second = this.StartApp(options);
+            second.CurrentWindowHandle.ShouldNotBeNullOrEmpty();
+        }
+        finally
+        {
+            this.StopApp(first);
+            this.StopApp(second, true);
+            if (second is null)
+            {
+                LegerityWindowsDriverHelper.Stop();
+            }
+        }
+    }
 }

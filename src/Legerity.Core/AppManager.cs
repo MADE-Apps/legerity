@@ -140,7 +140,7 @@ public static class AppManager
     {
         WebDriver app = null;
         LegerityWindowsDriverHelper.Host? windowsHost = null;
-        var usesAppiumHost = false;
+        AppiumServerHelper.Host? appiumHost = null;
         AppiumOptions? appiumOptions = null;
 
         if (opts is AppiumManagerOptions appiumOpts)
@@ -217,15 +217,9 @@ public static class AppManager
 
                 case AndroidAppManagerOptions androidOpts:
                 {
-                    if (androidOpts.LaunchAppiumServer)
-                    {
-                        AppiumServerHelper.Run();
-                        usesAppiumHost = true;
-                    }
-
-                    app = new AndroidDriver(
-                        new Uri(androidOpts.DriverUri),
-                        appiumOptions);
+                    var uri = new Uri(androidOpts.DriverUri);
+                    appiumHost = AppiumServerHelper.Acquire(uri, androidOpts.LaunchAppiumServer);
+                    app = new AndroidDriver(uri, appiumOptions);
 
                     VerifyAppDriver(app, androidOpts);
                     break;
@@ -233,13 +227,9 @@ public static class AppManager
 
                 case IOSAppManagerOptions iosOpts:
                 {
-                    if (iosOpts.LaunchAppiumServer)
-                    {
-                        AppiumServerHelper.Run();
-                        usesAppiumHost = true;
-                    }
-
-                    app = new IOSDriver(new Uri(iosOpts.DriverUri), appiumOptions);
+                    var uri = new Uri(iosOpts.DriverUri);
+                    appiumHost = AppiumServerHelper.Acquire(uri, iosOpts.LaunchAppiumServer);
+                    app = new IOSDriver(uri, appiumOptions);
 
                     VerifyAppDriver(app, iosOpts);
                     break;
@@ -254,12 +244,16 @@ public static class AppManager
         {
             if (app != null)
             {
-                StartedAppsMap.TryAdd(app, new DriverHost(windowsHost, usesAppiumHost));
+                StartedAppsMap.TryAdd(app, new DriverHost(windowsHost, appiumHost));
                 StopApp(app, true);
             }
             else if (windowsHost != null)
             {
                 LegerityWindowsDriverHelper.Release(windowsHost, true);
+            }
+            else if (appiumHost != null)
+            {
+                AppiumServerHelper.Release(appiumHost, true);
             }
 
             if (ex is LegerityException)
@@ -270,7 +264,7 @@ public static class AppManager
             throw new DriverLoadFailedException(opts, ex);
         }
 
-        StartedAppsMap.TryAdd(app, new DriverHost(windowsHost, usesAppiumHost));
+        StartedAppsMap.TryAdd(app, new DriverHost(windowsHost, appiumHost));
         try
         {
             if (waitUntil != null)
@@ -341,9 +335,9 @@ public static class AppManager
             LegerityWindowsDriverHelper.Release(host.Windows, stopServer);
         }
 
-        if (stopServer && host.UsesAppium && !StartedAppsMap.Values.Any(driver => driver.UsesAppium))
+        if (host.Appium != null)
         {
-            AppiumServerHelper.Stop();
+            AppiumServerHelper.Release(host.Appium, stopServer);
         }
     }
 
@@ -358,7 +352,7 @@ public static class AppManager
         }
     }
 
-    private sealed record DriverHost(LegerityWindowsDriverHelper.Host? Windows, bool UsesAppium);
+    private sealed record DriverHost(LegerityWindowsDriverHelper.Host? Windows, AppiumServerHelper.Host? Appium);
 
     private sealed class AppScope(AppScope? previous) : IDisposable
     {

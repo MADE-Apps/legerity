@@ -65,6 +65,8 @@ new WindowsAppManagerOptions
 - Attach to an exact existing window with `appium:appTopLevelWindow` (a hexadecimal HWND)
 - Delete sessions (applications launched by the driver are closed; attached applications are left running)
 
+Deleting the last session does not stop the server. Stop a manually launched server with Ctrl+C. When Legerity owns the server, a stop request waits for the last session to finish, or the owning test process cleans it up on exit.
+
 ### Element finding
 
 | Strategy | Description |

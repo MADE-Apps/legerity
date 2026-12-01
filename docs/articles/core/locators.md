@@ -142,11 +142,11 @@ The fluent API is syntactic sugar over `ByAll` and `ByNested`. These are equival
 ```csharp
 // Manual construction
 page.FindElement(new ByAll(By.TagName("button"), ByExtras.Text("Accept")));
-page.FindElements(new ByNested(By.TagName("form"), By.XPath("//input[@type='radio']")));
+page.FindElements(new ByNested(By.TagName("form"), By.XPath(".//input[@type='radio']")));
 
 // Fluent shortcuts
 page.FindElement(By.TagName("button").WithText("Accept"));
-page.FindElements(By.TagName("form").ThenFind(By.XPath("//input[@type='radio']")));
+page.FindElements(By.TagName("form").ThenFind(By.XPath(".//input[@type='radio']")));
 
 // Fluent builder
 page.FindElement(By.TagName("form")
@@ -154,6 +154,8 @@ page.FindElement(By.TagName("form")
 ```
 
 Use whichever style is clearest for your query. The fluent API shines for multi-constraint queries that would be verbose with manual construction.
+
+Use `.//` for descendant XPath within a parent element. Legerity passes caller-supplied XPath through; a leading `//` is document-wide in Selenium and is not constrained by `ThenFind`.
 
 ## Platform-specific locators
 

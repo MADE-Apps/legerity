@@ -46,7 +46,9 @@ WebDriver app = AppManager.StartApp(options);
 IWebElement element = app.FindElement(By.Id("myElement"));
 ```
 
-For an awaited setup helper, use `using var scope = AppManager.BeginAppScope();` in the outer test flow before calling the helper. Drivers returned explicitly still work without an ambient scope. Passing options to `LegerityTestClass.StartApp(options)` now affects only that launch, not the fixture's default `Options`.
+If your test framework invokes async setup, test, and teardown as separate callbacks, retain the returned `WebDriver` in per-test state. Pass it to page constructors and call `StopApp(driver)` in teardown; don't rely on an ambient `App` set by the setup callback. For NUnit fixtures that run tests concurrently, use an instance per test case before storing a driver in a fixture field.
+
+`AppManager.BeginAppScope()` is for awaited helpers **within the same callback**. Create it in the outer method before awaiting. Passing options to `LegerityTestClass.StartApp(options)` affects only that launch and does not change the fixture defaults.
 
 For platform-specific drivers, the generic type parameters are gone:
 

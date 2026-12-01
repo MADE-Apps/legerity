@@ -202,8 +202,10 @@ jobs:
       run: dotnet build $env:SOLUTION --configuration $env:BUILD_CONFIG --no-restore -p:Version=$env:BUILD_VERSION
 
     - name: Publish to NuGet.org
+      env:
+        NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
       run: |
-        Get-ChildItem . -Recurse -Filter *.nupkg | ForEach-Object {
-          dotnet nuget push $_.FullName --source 'https://api.nuget.org/v3/index.json' --api-key '${{ secrets.NUGET_API_KEY }}' --skip-duplicate
-        }
+        $packages = @(Get-ChildItem . -Recurse -Filter *.nupkg -File)
+        if ($packages.Count -eq 0) { throw 'No NuGet packages were built.' }
+        .\build\PublishNuGetPackages.ps1 -PackagePaths $packages.FullName -ApiKey $env:NUGET_API_KEY
       shell: pwsh

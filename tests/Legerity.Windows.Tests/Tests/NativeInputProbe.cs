@@ -2,14 +2,16 @@
 // See the LICENSE file in the project root for more information.
 
 using System.Runtime.InteropServices;
+using System.Globalization;
 using System.Text;
 
 namespace Legerity.Windows.Tests.Tests;
 
 internal static class NativeInputProbe
 {
-    public static void WriteSnapshot(string phase, string expectedHandle)
+    public static bool WriteSnapshot(string phase, string expectedHandle)
     {
+        var fixture = (nint)long.Parse(expectedHandle, NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture);
         var foreground = GetForegroundWindow();
         var foregroundThread = GetWindowThreadProcessId(foreground, out var foregroundPid);
         var info = new GuiThreadInfo { Size = Marshal.SizeOf<GuiThreadInfo>() };
@@ -26,7 +28,9 @@ internal static class NativeInputProbe
                 $"hit=0x{hit:X}, hitRoot=0x{root:X}, fixture=0x{expectedHandle}, foreground=0x{foreground:X}, " +
                 $"foregroundPid={foregroundPid}, guiAvailable={guiAvailable}, active=0x{info.Active:X}, " +
                 $"focus=0x{info.Focus:X}, capture=0x{info.Capture:X}, swapped={GetSystemMetrics(23)}, " +
-                $"threadDesktop={GetDesktopName(threadDesktop)}, inputDesktop={GetDesktopName(inputDesktop)}");
+                $"threadDesktop={GetDesktopName(threadDesktop)}, inputDesktop={GetDesktopName(inputDesktop)}, " +
+                $"hitTitle='{GetWindowTitle(root)}', foregroundTitle='{GetWindowTitle(foreground)}'");
+            return root == fixture && (info.Capture == 0 || GetAncestor(info.Capture, 2) == fixture);
         }
         finally
         {
@@ -35,6 +39,13 @@ internal static class NativeInputProbe
                 CloseDesktop(inputDesktop);
             }
         }
+    }
+
+    private static string GetWindowTitle(nint window)
+    {
+        var title = new StringBuilder(128);
+        _ = GetWindowText(window, title, title.Capacity);
+        return title.ToString();
     }
 
     private static string GetDesktopName(nint desktop)
@@ -72,6 +83,9 @@ internal static class NativeInputProbe
 
     [DllImport("user32.dll")]
     private static extern nint GetForegroundWindow();
+
+    [DllImport("user32.dll", EntryPoint = "GetWindowTextW", CharSet = CharSet.Unicode)]
+    private static extern int GetWindowText(nint window, StringBuilder title, int capacity);
 
     [DllImport("user32.dll")]
     private static extern uint GetWindowThreadProcessId(nint window, out uint process);

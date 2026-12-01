@@ -70,7 +70,7 @@ var options = new AndroidAppManagerOptions
 - `AppActivity` - The main activity to launch.
 - `AppPath` - Path to the APK file (alternative to `AppId`).
 - `DeviceName`, `DeviceId`, `OSVersion` - Target device configuration.
-- `LaunchAppiumServer` - Whether to start an Appium server automatically.
+- `LaunchAppiumServer` - Whether to start an Appium server automatically. Use a localhost IPv4 HTTP URI. Sessions connecting to the same owned endpoint share the server even when this option is `false`; an ordinary stop request waits for the last session or pending connection.
 
 ### iOS
 

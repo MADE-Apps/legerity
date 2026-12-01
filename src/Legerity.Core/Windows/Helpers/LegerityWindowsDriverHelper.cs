@@ -15,6 +15,11 @@ public static class LegerityWindowsDriverHelper
     private static readonly object HostLock = new();
     private static readonly Dictionary<int, Host> Hosts = new();
 
+    static LegerityWindowsDriverHelper()
+    {
+        AppDomain.CurrentDomain.ProcessExit += (_, _) => Stop();
+    }
+
     /// <summary>
     /// Gets or sets the path to the Legerity Windows Driver executable.
     /// <para>
