@@ -11,8 +11,7 @@ namespace Legerity.Web.Tests.Tests;
 [Parallelizable(ParallelScope.All)]
 internal class CheckBoxTests : W3SchoolsBaseTestClass
 {
-    private const string WebApplication =
-        "https://www.w3schools.com/tags/tryit.asp?filename=tryhtml5_input_type_checkbox";
+    private static readonly string WebApplication = LocalWebFixture.Url;
 
     public CheckBoxTests(AppManagerOptions options)
         : base(options)

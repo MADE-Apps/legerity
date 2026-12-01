@@ -8,7 +8,7 @@ namespace Legerity.Web.Tests.Tests;
 [Parallelizable(ParallelScope.All)]
 internal class ImageTests : W3SchoolsBaseTestClass
 {
-    private const string WebApplication = "https://www.w3schools.com/tags/tryit.asp?filename=tryhtml_image_test";
+    private static readonly string WebApplication = LocalWebFixture.Url;
 
     public ImageTests(AppManagerOptions options)
         : base(options)

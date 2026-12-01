@@ -16,7 +16,7 @@ public static class WebByExtras
     /// <returns>A <see cref="By"/> object the driver can use to find elements.</returns>
     public static By InputType(string inputType)
     {
-        return By.XPath($"//input[@type='{inputType}']");
+        return By.XPath($".//input[@type='{inputType}']");
     }
 
     /// <summary>
@@ -61,6 +61,6 @@ public static class WebByExtras
     /// <returns>A <see cref="By"/> object the driver can use to find elements.</returns>
     public static By TableDataRow()
     {
-        return By.XPath("//tr[td]");
+        return By.XPath(".//tr[td]");
     }
 }

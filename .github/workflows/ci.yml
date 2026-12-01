@@ -41,6 +41,7 @@ jobs:
     env:
       BUILD_CONFIG: 'Release'
       SOLUTION: 'src/Legerity.sln'
+      CHROME_TEST_VERSION: '148.0.7778.167'
 
     steps:
     - uses: actions/checkout@v6
@@ -65,6 +66,22 @@ jobs:
 
     - name: Build
       run: dotnet build $env:SOLUTION --configuration $env:BUILD_CONFIG --no-restore -p:Version=$env:BUILD_VERSION
+
+    - name: Set up Chrome for browser tests
+      run: |
+        $archive = Join-Path $env:RUNNER_TEMP 'chrome-test.zip'
+        curl.exe --fail --silent --show-error --retry 2 -o $archive "https://storage.googleapis.com/chrome-for-testing-public/$env:CHROME_TEST_VERSION/win64/chrome-win64.zip"
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        Expand-Archive -LiteralPath $archive -DestinationPath $env:RUNNER_TEMP
+        $chrome = Join-Path $env:RUNNER_TEMP 'chrome-win64\chrome.exe'
+        if (-not (Test-Path -LiteralPath $chrome)) { throw 'Chrome for Testing was not extracted.' }
+        "LEGERITY_CHROME_BINARY=$chrome" >> $env:GITHUB_ENV
+
+    - name: Test Core with Selenium
+      run: dotnet test tests/Legerity.Core.Tests --configuration $env:BUILD_CONFIG --no-build --no-restore
+
+    - name: Test Web with Selenium
+      run: dotnet test tests/Legerity.Web.Tests --configuration $env:BUILD_CONFIG --no-build --no-restore -- NUnit.NumberOfTestWorkers=2
 
   publish:
     needs: build

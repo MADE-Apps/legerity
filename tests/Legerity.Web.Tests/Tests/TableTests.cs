@@ -9,7 +9,7 @@ namespace Legerity.Web.Tests.Tests;
 [Parallelizable(ParallelScope.All)]
 internal class TableTests : W3SchoolsBaseTestClass
 {
-    private const string WebApplication = "https://www.w3schools.com/html/tryit.asp?filename=tryhtml_table_intro";
+    private static readonly string WebApplication = LocalWebFixture.Url;
 
     public TableTests(AppManagerOptions options)
         : base(options)

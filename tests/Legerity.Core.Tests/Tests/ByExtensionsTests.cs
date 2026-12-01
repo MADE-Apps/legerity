@@ -17,14 +17,10 @@ internal class ByExtensionsTests : BaseTestClass
     public void ShouldFindElementWithText()
     {
         // Arrange
-        WebDriver app = this.StartW3SchoolsRadioApp();
-
-        W3SchoolsPage page = new W3SchoolsPage(app)
-            .AcceptCookies<W3SchoolsPage>()
-            .SwitchToContentFrame<W3SchoolsPage>();
+        RadioFormPage page = this.StartRadioForm();
 
         // Act
-        WebElement element = page.FindElement(By.TagName("p").WithPartialText("Please select"));
+        WebElement element = page.FindElement(By.TagName("p").WithText("Please select your favorite Web language:"));
 
         // Assert
         element.ShouldNotBeNull();
@@ -35,11 +31,7 @@ internal class ByExtensionsTests : BaseTestClass
     public void ShouldFindElementsWithPartialText()
     {
         // Arrange
-        WebDriver app = this.StartW3SchoolsRadioApp();
-
-        W3SchoolsPage page = new W3SchoolsPage(app)
-            .AcceptCookies<W3SchoolsPage>()
-            .SwitchToContentFrame<W3SchoolsPage>();
+        RadioFormPage page = this.StartRadioForm();
 
         // Act
         ReadOnlyCollection<WebElement> elements =
@@ -54,11 +46,7 @@ internal class ByExtensionsTests : BaseTestClass
     public void ShouldFindNestedElementWithThenFind()
     {
         // Arrange
-        WebDriver app = this.StartW3SchoolsRadioApp();
-
-        W3SchoolsPage page = new W3SchoolsPage(app)
-            .AcceptCookies<W3SchoolsPage>()
-            .SwitchToContentFrame<W3SchoolsPage>();
+        RadioFormPage page = this.StartRadioForm();
 
         // Act
         ReadOnlyCollection<WebElement> elements =
@@ -73,11 +61,7 @@ internal class ByExtensionsTests : BaseTestClass
     public void ShouldFindElementWithAttribute()
     {
         // Arrange
-        WebDriver app = this.StartW3SchoolsRadioApp();
-
-        W3SchoolsPage page = new W3SchoolsPage(app)
-            .AcceptCookies<W3SchoolsPage>()
-            .SwitchToContentFrame<W3SchoolsPage>();
+        RadioFormPage page = this.StartRadioForm();
 
         // Act
         WebElement element = page.FindElement(By.TagName("input").WithAttribute("type", "radio"));
@@ -90,11 +74,7 @@ internal class ByExtensionsTests : BaseTestClass
     public void ShouldFindElementWithAndChaining()
     {
         // Arrange
-        WebDriver app = this.StartW3SchoolsRadioApp();
-
-        W3SchoolsPage page = new W3SchoolsPage(app)
-            .AcceptCookies<W3SchoolsPage>()
-            .SwitchToContentFrame<W3SchoolsPage>();
+        RadioFormPage page = this.StartRadioForm();
 
         // Act - find a paragraph that also contains specific text
         WebElement element = page.FindElement(By.TagName("p").And(ByExtras.PartialText("Please select")));
@@ -108,11 +88,7 @@ internal class ByExtensionsTests : BaseTestClass
     public void ShouldFindElementWithThatBuilder()
     {
         // Arrange
-        WebDriver app = this.StartW3SchoolsRadioApp();
-
-        W3SchoolsPage page = new W3SchoolsPage(app)
-            .AcceptCookies<W3SchoolsPage>()
-            .SwitchToContentFrame<W3SchoolsPage>();
+        RadioFormPage page = this.StartRadioForm();
 
         // Act
         WebElement element = page.FindElement(
@@ -127,11 +103,7 @@ internal class ByExtensionsTests : BaseTestClass
     public void ShouldFindElementWithThatBuilderMultipleConstraints()
     {
         // Arrange
-        WebDriver app = this.StartW3SchoolsRadioApp();
-
-        W3SchoolsPage page = new W3SchoolsPage(app)
-            .AcceptCookies<W3SchoolsPage>()
-            .SwitchToContentFrame<W3SchoolsPage>();
+        RadioFormPage page = this.StartRadioForm();
 
         // Act - find input that has type=radio AND name=fav_language
         WebElement element = page.FindElement(
@@ -147,11 +119,7 @@ internal class ByExtensionsTests : BaseTestClass
     public void ShouldFindElementWithThenFindBuilder()
     {
         // Arrange
-        WebDriver app = this.StartW3SchoolsRadioApp();
-
-        W3SchoolsPage page = new W3SchoolsPage(app)
-            .AcceptCookies<W3SchoolsPage>()
-            .SwitchToContentFrame<W3SchoolsPage>();
+        RadioFormPage page = this.StartRadioForm();
 
         // Act - find input elements within form using builder
         ReadOnlyCollection<WebElement> elements = page.FindElements(
@@ -166,11 +134,7 @@ internal class ByExtensionsTests : BaseTestClass
     public void ShouldFindElementWithThenFindBuilderAndConstraints()
     {
         // Arrange
-        WebDriver app = this.StartW3SchoolsRadioApp();
-
-        W3SchoolsPage page = new W3SchoolsPage(app)
-            .AcceptCookies<W3SchoolsPage>()
-            .SwitchToContentFrame<W3SchoolsPage>();
+        RadioFormPage page = this.StartRadioForm();
 
         // Act - find radio inputs within form using builder
         WebElement element = page.FindElement(
@@ -180,10 +144,5 @@ internal class ByExtensionsTests : BaseTestClass
 
         // Assert
         element.ShouldNotBeNull();
-    }
-
-    private WebDriver StartW3SchoolsRadioApp()
-    {
-        return this.StartApp(CreateChromeOptions("https://www.w3schools.com/tags/tryit.asp?filename=tryhtml5_input_type_radio"));
     }
 }

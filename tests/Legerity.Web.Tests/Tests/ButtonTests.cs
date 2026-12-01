@@ -3,6 +3,7 @@
 
 using Legerity.Web.Tests.Pages;
 using OpenQA.Selenium;
+using Shouldly;
 
 namespace Legerity.Web.Tests.Tests;
 
@@ -10,7 +11,7 @@ namespace Legerity.Web.Tests.Tests;
 [Parallelizable(ParallelScope.All)]
 internal class ButtonTests : W3SchoolsBaseTestClass
 {
-    private const string WebApplication = "https://www.w3schools.com/tags/tryit.asp?filename=tryhtml_button_test";
+    private static readonly string WebApplication = LocalWebFixture.Url;
 
     public ButtonTests(AppManagerOptions options)
         : base(options)
@@ -40,7 +41,10 @@ internal class ButtonTests : W3SchoolsBaseTestClass
             .AcceptCookies<ButtonPage>()
             .SwitchToContentFrame<ButtonPage>();
 
-        // Act & Assert
+        // Act
         buttonPage.ClickButton();
+
+        // Assert
+        app.FindElement(By.TagName("button")).Text.ShouldBe("Clicked!");
     }
 }

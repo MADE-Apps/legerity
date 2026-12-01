@@ -9,7 +9,7 @@ namespace Legerity.Web.Tests.Tests;
 [Parallelizable(ParallelScope.All)]
 internal class WebElementWrapperTests : W3SchoolsBaseTestClass
 {
-    private const string WebApplication = "https://www.w3schools.com/html/tryit.asp?filename=tryhtml_input_text";
+    private static readonly string WebApplication = LocalWebFixture.Url;
 
     public WebElementWrapperTests(AppManagerOptions options)
         : base(options)

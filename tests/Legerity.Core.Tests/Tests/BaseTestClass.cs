@@ -2,6 +2,7 @@
 // See the LICENSE file in the project root for more information.
 
 using System.Diagnostics.CodeAnalysis;
+using Legerity.Core.Tests.Pages;
 using OpenQA.Selenium.Chrome;
 
 [assembly: LevelOfParallelism(5)]
@@ -35,24 +36,30 @@ public abstract class BaseTestClass : LegerityTestClass
     public static TimeSpan ImplicitWait => TimeSpan.FromSeconds(5);
 
     /// <summary>
-    /// Creates a <see cref="WebAppManagerOptions"/> configured for Chrome with the specified URL.
+    /// Creates a <see cref="WebAppManagerOptions"/> configured for headless Chrome with the local radio form.
     /// </summary>
-    /// <param name="url">The URL to navigate to.</param>
     /// <returns>A configured <see cref="WebAppManagerOptions"/>.</returns>
-    protected static WebAppManagerOptions CreateChromeOptions(string url)
+    protected static WebAppManagerOptions CreateChromeOptions()
     {
         var chromeOptions = new ChromeOptions();
         chromeOptions.AddArgument("--headless=new");
+        var binaryPath = Environment.GetEnvironmentVariable("LEGERITY_CHROME_BINARY");
+        if (!string.IsNullOrEmpty(binaryPath))
+        {
+            chromeOptions.BinaryLocation = binaryPath;
+        }
 
         return new WebAppManagerOptions(
             WebAppDriverType.Chrome,
-            Path.Combine(Environment.CurrentDirectory))
+            AppContext.BaseDirectory)
         {
-            Url = url,
+            Url = RadioFormPage.Url,
             ImplicitWait = ImplicitWait,
             DriverOptions = chromeOptions
         };
     }
+
+    private protected RadioFormPage StartRadioForm() => new(this.StartApp(CreateChromeOptions()));
 
     /// <summary>
     /// Sets up any required dependencies for a test before each test is run.

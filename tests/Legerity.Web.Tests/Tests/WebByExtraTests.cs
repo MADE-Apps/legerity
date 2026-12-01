@@ -20,7 +20,7 @@ internal class WebByExtraTests : W3SchoolsBaseTestClass
             Path.Combine(Environment.CurrentDirectory))
         {
             Maximize = true,
-            Url = "https://www.w3schools.com/tags/tryit.asp?filename=tryhtml5_input_type_radio",
+            Url = LocalWebFixture.Url,
             ImplicitWait = ImplicitWait,
             DriverOptions = ConfigureChromeOptions()
         });

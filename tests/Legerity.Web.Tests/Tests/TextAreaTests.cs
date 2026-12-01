@@ -8,7 +8,7 @@ namespace Legerity.Web.Tests.Tests;
 [Parallelizable(ParallelScope.All)]
 internal class TextAreaTests : W3SchoolsBaseTestClass
 {
-    private const string WebApplication = "https://www.w3schools.com/tags/tryit.asp?filename=tryhtml_textarea";
+    private static readonly string WebApplication = LocalWebFixture.Url;
 
     public TextAreaTests(AppManagerOptions options)
         : base(options)

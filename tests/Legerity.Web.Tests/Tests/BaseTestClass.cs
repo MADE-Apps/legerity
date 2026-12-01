@@ -66,6 +66,12 @@ public abstract class BaseTestClass : LegerityTestClass
     {
         var options = new ChromeOptions();
         options.AddArgument("--headless=new");
+        var binaryPath = Environment.GetEnvironmentVariable("LEGERITY_CHROME_BINARY");
+        if (!string.IsNullOrEmpty(binaryPath))
+        {
+            options.BinaryLocation = binaryPath;
+        }
+
         return options;
     }
 }

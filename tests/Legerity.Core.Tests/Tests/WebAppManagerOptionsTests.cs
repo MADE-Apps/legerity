@@ -3,7 +3,6 @@
 
 using System.Drawing;
 using OpenQA.Selenium;
-using OpenQA.Selenium.Chrome;
 using Shouldly;
 
 namespace Legerity.Core.Tests.Tests;
@@ -16,15 +15,8 @@ internal class WebAppManagerOptionsTests : BaseTestClass
     public void ShouldLaunchBrowserAtDesiredSize()
     {
         // Arrange
-        var options = new WebAppManagerOptions(
-            WebAppDriverType.Chrome,
-            Path.Combine(Environment.CurrentDirectory))
-        {
-            DesiredSize = new Size(1280, 800),
-            Url = "https://www.w3schools.com/tags/tryit.asp?filename=tryhtml5_input_type_radio",
-            ImplicitWait = ImplicitWait,
-            DriverOptions = new ChromeOptions()
-        };
+        var options = CreateChromeOptions();
+        options.DesiredSize = new Size(1100, 700);
 
         // Act
         WebDriver app = this.StartApp(options);

@@ -17,13 +17,7 @@ internal class ByNestedTests : BaseTestClass
     public void ShouldFindElementByNested()
     {
         // Arrange
-        var options = CreateChromeOptions("https://www.w3schools.com/tags/tryit.asp?filename=tryhtml5_input_type_radio");
-
-        WebDriver app = this.StartApp(options);
-
-        W3SchoolsPage page = new W3SchoolsPage(app)
-            .AcceptCookies<W3SchoolsPage>()
-            .SwitchToContentFrame<W3SchoolsPage>();
+        RadioFormPage page = this.StartRadioForm();
 
         // Act
         WebElement element = page.FindElement(new ByNested(By.TagName("form"), By.TagName("input")));
@@ -37,13 +31,7 @@ internal class ByNestedTests : BaseTestClass
     public void ShouldFindElementsByNested()
     {
         // Arrange
-        var options = CreateChromeOptions("https://www.w3schools.com/tags/tryit.asp?filename=tryhtml5_input_type_radio");
-
-        WebDriver app = this.StartApp(options);
-
-        W3SchoolsPage page = new W3SchoolsPage(app)
-            .AcceptCookies<W3SchoolsPage>()
-            .SwitchToContentFrame<W3SchoolsPage>();
+        RadioFormPage page = this.StartRadioForm();
 
         // Act
         ReadOnlyCollection<WebElement> elements =
@@ -57,13 +45,7 @@ internal class ByNestedTests : BaseTestClass
     [Test]
     public void ShouldThrowNoSuchElementExceptionIfFindElementReturnsNoResult()
     {
-        var options = CreateChromeOptions("https://www.w3schools.com/tags/tryit.asp?filename=tryhtml5_input_type_radio");
-
-        WebDriver app = this.StartApp(options);
-
-        W3SchoolsPage page = new W3SchoolsPage(app)
-            .AcceptCookies<W3SchoolsPage>()
-            .SwitchToContentFrame<W3SchoolsPage>();
+        RadioFormPage page = this.StartRadioForm();
 
         // Act & Assert
         Should.Throw<NoSuchElementException>(
@@ -74,13 +56,7 @@ internal class ByNestedTests : BaseTestClass
     public void ShouldReturnEmptyCollectionIfFindElementsReturnsNoResult()
     {
         // Arrange
-        var options = CreateChromeOptions("https://www.w3schools.com/tags/tryit.asp?filename=tryhtml5_input_type_radio");
-
-        WebDriver app = this.StartApp(options);
-
-        W3SchoolsPage page = new W3SchoolsPage(app)
-            .AcceptCookies<W3SchoolsPage>()
-            .SwitchToContentFrame<W3SchoolsPage>();
+        RadioFormPage page = this.StartRadioForm();
 
         // Act
         ReadOnlyCollection<WebElement> elements =

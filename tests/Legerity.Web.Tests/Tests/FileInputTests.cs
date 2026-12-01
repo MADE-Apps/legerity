@@ -8,7 +8,7 @@ namespace Legerity.Web.Tests.Tests;
 [Parallelizable(ParallelScope.All)]
 internal class FileInputTests : W3SchoolsBaseTestClass
 {
-    private const string WebApplication = "https://www.w3schools.com/tags/tryit.asp?filename=tryhtml5_input_type_file";
+    private static readonly string WebApplication = LocalWebFixture.Url;
 
     public FileInputTests(AppManagerOptions options)
         : base(options)

@@ -8,7 +8,7 @@ namespace Legerity.Web.Tests.Tests;
 [Parallelizable(ParallelScope.All)]
 internal class ListTests : W3SchoolsBaseTestClass
 {
-    private const string WebApplication = "https://www.w3schools.com/tags/tryit.asp?filename=tryhtml_lists";
+    private static readonly string WebApplication = LocalWebFixture.Url;
 
     public ListTests(AppManagerOptions options)
         : base(options)

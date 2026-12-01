@@ -11,7 +11,7 @@ namespace Legerity.Web.Tests.Tests;
 [Parallelizable(ParallelScope.All)]
 internal class DateInputTests : W3SchoolsBaseTestClass
 {
-    private const string WebApplication = "https://www.w3schools.com/tags/tryit.asp?filename=tryhtml5_input_type_date";
+    private static readonly string WebApplication = LocalWebFixture.Url;
 
     public DateInputTests(AppManagerOptions options)
         : base(options)

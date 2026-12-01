@@ -17,13 +17,7 @@ internal class WaitUntilElementIsNotVisibleTests : BaseTestClass
     public void ShouldWaitUntilElementIsNotVisible()
     {
         // Arrange
-        var options = CreateChromeOptions("https://www.w3schools.com/tags/tryit.asp?filename=tryhtml5_input_type_radio");
-
-        WebDriver app = this.StartApp(options);
-
-        new W3SchoolsPage(app)
-            .AcceptCookies<W3SchoolsPage>()
-            .SwitchToContentFrame<W3SchoolsPage>();
+        WebDriver app = this.StartApp(CreateChromeOptions());
 
         // Act & Assert
         app.WaitUntil(WaitUntilConditions.ElementIsNotVisible(By.TagName("select")), ImplicitWait);
@@ -33,13 +27,7 @@ internal class WaitUntilElementIsNotVisibleTests : BaseTestClass
     public void ShouldWaitUntilElementIsNotVisibleInElement()
     {
         // Arrange
-        var options = CreateChromeOptions("https://www.w3schools.com/tags/tryit.asp?filename=tryhtml5_input_type_radio");
-
-        WebDriver app = this.StartApp(options);
-
-        W3SchoolsPage page = new W3SchoolsPage(app)
-            .AcceptCookies<W3SchoolsPage>()
-            .SwitchToContentFrame<W3SchoolsPage>();
+        RadioFormPage page = this.StartRadioForm();
 
         WebElement element = page.FindElement(By.TagName("form"));
 
@@ -52,13 +40,7 @@ internal class WaitUntilElementIsNotVisibleTests : BaseTestClass
     public void ShouldWaitUntilElementIsNotVisibleInElementWrapper()
     {
         // Arrange
-        var options = CreateChromeOptions("https://www.w3schools.com/tags/tryit.asp?filename=tryhtml5_input_type_radio");
-
-        WebDriver app = this.StartApp(options);
-
-        W3SchoolsPage page = new W3SchoolsPage(app)
-            .AcceptCookies<W3SchoolsPage>()
-            .SwitchToContentFrame<W3SchoolsPage>();
+        RadioFormPage page = this.StartRadioForm();
 
         Form form = page.FindElement(By.TagName("form"));
 
@@ -71,15 +53,9 @@ internal class WaitUntilElementIsNotVisibleTests : BaseTestClass
     public void ShouldWaitUntilElementIsNotVisibleInPageObject()
     {
         // Arrange
-        var options = CreateChromeOptions("https://www.w3schools.com/tags/tryit.asp?filename=tryhtml5_input_type_radio");
-
-        WebDriver app = this.StartApp(options);
-
-        W3SchoolsPage page = new W3SchoolsPage(app)
-            .AcceptCookies<W3SchoolsPage>()
-            .SwitchToContentFrame<W3SchoolsPage>();
+        RadioFormPage page = this.StartRadioForm();
 
         // Act & Assert
-        page.WaitUntil(WaitUntilConditions.ElementIsNotVisibleInPage<W3SchoolsPage>(By.TagName("select")), ImplicitWait);
+        page.WaitUntil(WaitUntilConditions.ElementIsNotVisibleInPage<RadioFormPage>(By.TagName("select")), ImplicitWait);
     }
 }
