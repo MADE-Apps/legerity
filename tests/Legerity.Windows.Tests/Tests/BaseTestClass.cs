@@ -39,13 +39,13 @@ public abstract class BaseTestClass : LegerityTestClass
     /// </summary>
     protected static IEnumerable<AppManagerOptions> PlatformOptions => new List<AppManagerOptions>
     {
-        new WindowsAppManagerOptions(WinUI3Application)
+        new WindowsAppManagerOptions(Environment.GetEnvironmentVariable("LEGERITY_WINUI3_AUMID") ?? WinUI3Application)
         {
             DriverUri = "http://127.0.0.1:4723",
             LaunchDriver = true,
             ImplicitWait = ImplicitWait,
         },
-        new WindowsAppManagerOptions(UWPApplication)
+        new WindowsAppManagerOptions(Environment.GetEnvironmentVariable("LEGERITY_WINUI2_AUMID") ?? UWPApplication)
         {
             DriverUri = "http://127.0.0.1:4723",
             LaunchDriver = true,

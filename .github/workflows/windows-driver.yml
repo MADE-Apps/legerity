@@ -150,7 +150,7 @@ jobs:
   gallery-tests:
     if: github.event_name == 'pull_request'
     needs: smoke
-    runs-on: windows-11-arm
+    runs-on: windows-2025
     timeout-minutes: 50
     steps:
     - uses: actions/checkout@v6
@@ -164,53 +164,14 @@ jobs:
         name: windows-driver
         path: artifacts
 
-    - name: Install official WinUI 2 and WinUI 3 Gallery fixtures
-      run: |
-        $installer = Get-AppxPackage Microsoft.DesktopAppInstaller
-        if (-not $installer) {
-          $setup = Join-Path $env:RUNNER_TEMP 'app-installer'
-          New-Item -ItemType Directory -Force $setup | Out-Null
-          $base = 'https://github.com/microsoft/winget-cli/releases/download/v1.29.380'
-          $assetDigests = @{
-            'DesktopAppInstaller_Dependencies.zip' = 'ba875afe9d190f61218985ac0292a99d1db710bf93e13c68944ca9d89f0d82d1'
-            'Microsoft.DesktopAppInstaller_8wekyb3d8bbwe.msixbundle' = '65dea9c01ce08ee7b763366b27c0e651f97db857c11ca9b9c301826c10092f2e'
-          }
-          foreach ($asset in $assetDigests.GetEnumerator()) {
-            $file = Join-Path $setup $asset.Key
-            Invoke-WebRequest "$base/$($asset.Key)" -OutFile $file
-            if ((Get-FileHash $file -Algorithm SHA256).Hash -ne $asset.Value) {
-              throw "Microsoft App Installer asset checksum mismatch: $($asset.Key)."
-            }
-          }
-          Expand-Archive -LiteralPath (Join-Path $setup 'DesktopAppInstaller_Dependencies.zip') -DestinationPath $setup
-          $dependencies = @(Get-ChildItem (Join-Path $setup 'arm64') -File | Where-Object Extension -In '.appx','.msix')
-          if ($dependencies.Count -eq 0) { throw 'No official ARM64 App Installer dependencies found.' }
-          Add-AppxPackage -Path (Join-Path $setup 'Microsoft.DesktopAppInstaller_8wekyb3d8bbwe.msixbundle') -DependencyPath $dependencies.FullName
-          $installer = Get-AppxPackage Microsoft.DesktopAppInstaller
-        }
-        $winget = Join-Path $installer.InstallLocation 'winget.exe'
-        foreach ($app in @(
-          @{ Name = 'Microsoft.XAMLControlsGallery'; Id = '9MSVH128X2ZT' },
-          @{ Name = 'Microsoft.WinUI3ControlsGallery'; Id = '9P3JFPWWDZRC' }
-        )) {
-          if (-not (Get-AppxPackage -Name $app.Name)) {
-            & $winget install --id $app.Id --exact --source msstore --silent --disable-interactivity --accept-package-agreements --accept-source-agreements
-            if ($LASTEXITCODE -ne 0) { throw "Microsoft Store install failed for $($app.Name) (exit $LASTEXITCODE)." }
-          }
-          $package = Get-AppxPackage -Name $app.Name
-          if (-not $package) {
-            # Store acquisition can stage an app before this runner account has a registration.
-            Add-AppxPackage -RegisterByFamilyName -MainPackage "$($app.Name)_8wekyb3d8bbwe"
-            $package = Get-AppxPackage -Name $app.Name
-          }
-          if (-not $package) { throw "Gallery package is not registered: $($app.Name)." }
-          $package | Select-Object Name,Version,Architecture,PackageFamilyName | Format-List
-        }
+    - name: Build and sideload upstream Gallery fixtures
+      timeout-minutes: 12
+      run: .\tests\Legerity.Windows.Tests\Fixtures\InstallGallerySource.ps1
 
     - name: Build native suites
       id: prepare
       run: |
-        $archive = Get-ChildItem artifacts -Filter '*-win-arm64.zip' -File
+        $archive = Get-ChildItem artifacts -Filter '*-win-x64.zip' -File
         Expand-Archive -LiteralPath $archive.FullName -DestinationPath driver
         (Resolve-Path driver).Path >> $env:GITHUB_PATH
         dotnet build tests/Legerity.Windows.Tests --configuration Release

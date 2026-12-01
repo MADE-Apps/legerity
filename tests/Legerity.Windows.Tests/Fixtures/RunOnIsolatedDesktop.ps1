@@ -6,8 +6,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ARCH -ne 'ARM64') {
-    throw 'The isolated input desktop is only for the dedicated hosted Windows ARM64 job.'
+if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_OS -ne 'Windows') {
+    throw 'The isolated input desktop is only for a dedicated hosted Windows job.'
 }
 
 Add-Type -TypeDefinition @'
