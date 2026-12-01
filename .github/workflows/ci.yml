@@ -85,7 +85,7 @@ jobs:
 
   ios-smoke:
     runs-on: macos-26
-    timeout-minutes: 20
+    timeout-minutes: 24
 
     steps:
     - uses: actions/checkout@v6
@@ -148,7 +148,7 @@ jobs:
         echo "LEGERITY_IOS_WDA_DERIVED_DATA=$derived" >> "$GITHUB_ENV"
 
     - name: Test native iOS interaction using Appium .NET
-      timeout-minutes: 6
+      timeout-minutes: 8
       run: |
         "$RUNNER_TEMP/legerity-appium-cli/node_modules/.bin/appium" --address 127.0.0.1 --port 4723 > "$RUNNER_TEMP/appium-ios.log" 2>&1 &
         server=$!

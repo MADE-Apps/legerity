@@ -32,6 +32,7 @@ internal class SimulatorSmokeTests
             AdditionalOptions =
             [
                 ("usePrebuiltWDA", true),
+                ("isHeadless", true),
                 ("derivedDataPath", RequiredEnvironmentVariable("LEGERITY_IOS_WDA_DERIVED_DATA")),
                 ("wdaStartupRetries", 1),
                 ("wdaLaunchTimeout", 180_000),
