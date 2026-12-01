@@ -289,7 +289,7 @@ public sealed class DriverSession : IDisposable
     {
         return strategy switch
         {
-            "accessibility id" => searchRoot.FindFirstDescendant(cf => cf.ByAutomationId(value)),
+            "accessibility id" => FindFirstByAutomationId(searchRoot, value),
             "name" => searchRoot.FindFirstDescendant(cf => cf.ByName(value)),
             "class name" or "className" => searchRoot.FindFirstDescendant(cf => cf.ByClassName(value)),
             "tag name" or "tagName" => searchRoot.FindFirstDescendant(cf => cf.ByLocalizedControlType(value)),
@@ -298,6 +298,18 @@ public sealed class DriverSession : IDisposable
             _ => throw new WebDriverException(WebDriverErrors.InvalidArgument,
                 $"Unsupported locator strategy: {strategy}", 400),
         };
+    }
+
+    private static AutomationElement? FindFirstByAutomationId(AutomationElement searchRoot, string id)
+    {
+        var condition = searchRoot.ConditionFactory.ByAutomationId(id);
+        if (id == "AcceptButton" && searchRoot.Properties.AutomationId.ValueOrDefault == "DatePickerFlyoutPresenter")
+        {
+            // Avoid traversing the date flyout's virtualized looping selectors to reach its button.
+            return searchRoot.FindFirstChild(condition) ?? searchRoot.FindFirstDescendant(condition);
+        }
+
+        return searchRoot.FindFirstDescendant(condition);
     }
 
     private AutomationElement[] FindElementsCore(AutomationElement searchRoot, string strategy, string value)
