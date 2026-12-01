@@ -33,6 +33,42 @@ if ($Mode -eq 'Prepare') {
             LaunchDriver = string.IsNullOrEmpty(Environment.GetEnvironmentVariable("LEGERITY_WINUI3_DATE_PROBE_AUMID")),
 '@
     }
+
+    $navigation = 'src\Legerity.WinUI\NavigationView.cs'
+    foreach ($part in 'MenuItemsHost', 'SettingsItem', 'PaneRoot') {
+        Replace-Once $navigation "this.FindElement(WindowsByExtras.AutomationId(`"$part`"))" "this.FindProbePart(`"$part`")"
+    }
+    Replace-Once $navigation '    public virtual bool VerifyPaneOpen(int expectedCompactPaneWidth)' @'
+    private AppiumElement FindProbePart(string id)
+    {
+        var parent = this.Element;
+        Console.WriteLine($"NavigationView native search: part={id}, parentWidth={parent.Rect.Width}");
+        var result = parent.FindElement(MobileBy.AccessibilityId(id));
+        Console.WriteLine($"NavigationView native found: part={id}, width={result.Rect.Width}, displayed={result.Displayed}");
+        return result;
+    }
+
+    public virtual bool VerifyPaneOpen(int expectedCompactPaneWidth)
+'@
+
+    Replace-Once 'src\Legerity.Windows\Elements\Core\Pivot.cs' @'
+        AppiumElement item = this.Items.FirstOrDefault(element => element.VerifyNameOrAutomationIdEquals(name)) ?? throw new NoSuchElementException($"Unable to find element using {name}");
+'@ @'
+        var items = this.Items;
+        foreach (var candidate in items)
+        {
+            var observed = candidate.GetAttribute("Name") ?? string.Empty;
+            var codePoints = new List<string>();
+            foreach (var rune in observed.EnumerateRunes())
+            {
+                codePoints.Add($"{rune.Value:X}");
+            }
+
+            Console.WriteLine($"Pivot item: Name='{observed}', codePoints={string.Join(",", codePoints)}, Id={candidate.GetAttribute("AutomationId")}, class={candidate.GetAttribute("ClassName")}");
+        }
+
+        AppiumElement item = items.FirstOrDefault(element => element.VerifyNameOrAutomationIdEquals(name)) ?? throw new NoSuchElementException($"Unable to find element using {name}");
+'@
     return
 }
 
@@ -51,13 +87,11 @@ $dotnet = (Get-Command dotnet).Source
 $driverDir = Join-Path $env:RUNNER_TEMP 'daterun-driver'
 $fixtureFilter = 'FullyQualifiedName~Microsoft.WinUI3ControlsGallery'
 $batches = @(
-    @{ Suite = 'Windows'; Name = 'dates'; Classes = 'CalendarDatePicker CalendarView DatePicker'; Limit = 340 },
-    @{ Suite = 'Windows'; Name = 'shell'; Classes = 'AppBarButton AppBarToggleButton AutoSuggestBox Button CommandBar WindowsElementExtensions'; Limit = 340 },
-    @{ Suite = 'Windows'; Name = 'selection'; Classes = 'CheckBox ComboBox FlipView GridView ListBox RadioButton'; Limit = 350 },
-    @{ Suite = 'Windows'; Name = 'editors'; Classes = 'HyperlinkButton InkToolbar PasswordBox Pivot TextBlock TextBox TimePicker ToggleSwitch'; Limit = 420 },
-    @{ Suite = 'Windows'; Name = 'progress'; Classes = 'ProgressBar ProgressRing Slider'; Limit = 260 },
-    @{ Suite = 'WinUI'; Name = 'layout'; Classes = 'InfoBar MenuBar NavigationView TabView'; Limit = 330 },
-    @{ Suite = 'WinUI'; Name = 'range'; Classes = 'NumberBox RatingControl'; Limit = 200 }
+    @{ Suite = 'Windows'; Name = 'time-password'; Classes = 'TimePicker PasswordBox'; Limit = 150; Expected = 2 },
+    @{ Suite = 'Windows'; Name = 'flip-slider'; Classes = 'FlipView Slider'; Limit = 180; Expected = 10 },
+    @{ Suite = 'Windows'; Name = 'extensions-pivot'; Classes = 'WindowsElementExtensions Pivot'; Limit = 135; Expected = 5 },
+    @{ Suite = 'WinUI'; Name = 'rating'; Classes = 'RatingControl'; Limit = 100; Expected = 3 },
+    @{ Suite = 'WinUI'; Name = 'navigation'; Classes = 'NavigationView'; Limit = 215; Expected = 8 }
 )
 New-Item $evidence -ItemType Directory | Out-Null
 
@@ -173,23 +207,16 @@ try {
     & $PSCommandPath -Mode Prepare -Workspace $Workspace
     & $dotnet publish (Join-Path $Workspace 'tools\Legerity.WindowsDriver\Legerity.WindowsDriver.csproj') `
         --configuration Release --runtime win-x64 --self-contained -p:PublishSingleFile=true --output $driverDir
-    $totals = @{ Windows = 76; WinUI = 26 }
     foreach ($suite in 'Windows', 'WinUI') {
         $project = Get-TestProject $suite
         & $dotnet build $project --configuration Release
-        $total = Get-TestCount $project $fixtureFilter "$suite-all.discovery.log"
-        if ($total -ne $totals[$suite]) { throw "Unexpected number of $suite WinUI 3 fixture cases: $total." }
     }
     foreach ($batch in $batches) {
         $cases = ($batch.Classes.Split(' ') | ForEach-Object { "FullyQualifiedName~.Tests.${_}Tests" }) -join '|'
         $batch.Filter = "($cases)&$fixtureFilter"
         $batch.Label = "$($batch.Suite)-$($batch.Name)"
         $batch.Count = Get-TestCount (Get-TestProject $batch.Suite) $batch.Filter "$($batch.Label).discovery.log"
-        if ($batch.Count -le 0) { throw "No tests discovered for $($batch.Label)." }
-    }
-    foreach ($suite in 'Windows', 'WinUI') {
-        $count = ($batches | Where-Object Suite -EQ $suite | ForEach-Object Count | Measure-Object -Sum).Sum
-        if ($count -ne $totals[$suite]) { throw "Coverage mismatch for ${suite}: batches discover $count cases." }
+        if ($batch.Count -ne $batch.Expected) { throw "Unexpected $($batch.Label) discovery: $($batch.Count)." }
     }
 
     $summary = @()
@@ -206,7 +233,7 @@ try {
             Total = $counters.total
             Passed = $counters.passed
             Failed = $counters.failed
-            Skipped = $counters.notExecuted
+            Skipped = @($result.TestRun.Results.UnitTestResult | Where-Object outcome -EQ 'NotExecuted').Count
             Exit = $exitCode
         }
         $summary | Export-Csv -NoTypeInformation -LiteralPath (Join-Path $evidence 'summary.csv')
