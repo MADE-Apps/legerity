@@ -5,6 +5,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Update="Fixtures\MouseTrace.cs.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\Legerity.Core\Legerity.Core.csproj" />
     <ProjectReference Include="..\..\src\Legerity.Windows\Legerity.Windows.csproj" />
     <ProjectReference Include="..\..\src\Legerity.WinUI\Legerity.WinUI.csproj" />

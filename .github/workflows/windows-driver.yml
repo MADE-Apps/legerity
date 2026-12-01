@@ -134,6 +134,8 @@ jobs:
         (Resolve-Path driver).Path >> $env:GITHUB_PATH
 
     - name: Test native driver launch, UI Automation and attach
+      env:
+        LEGERITY_NATIVE_INPUT_TRACE_FILE: ${{ matrix.rid == 'win-arm64' && format('{0}/legerity-mouse.log', runner.temp) || '' }}
       run: dotnet test tests/Legerity.Windows.Tests --configuration Release --filter FullyQualifiedName~WindowsDriverSmokeTests
 
   release:

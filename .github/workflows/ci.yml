@@ -86,8 +86,6 @@ jobs:
   ios-smoke:
     runs-on: macos-26
     timeout-minutes: 20
-    env:
-      APPIUM_HOME: ${{ runner.temp }}/legerity-appium
 
     steps:
     - uses: actions/checkout@v6
@@ -102,9 +100,12 @@ jobs:
         package-manager-cache: false
 
     - name: Install compatible Appium and XCUITest
+      env:
+        APPIUM_HOME: ${{ runner.temp }}/legerity-appium
       run: |
         npm install --prefix "$RUNNER_TEMP/legerity-appium-cli" --no-audit --no-fund appium@4.0.2
         "$RUNNER_TEMP/legerity-appium-cli/node_modules/.bin/appium" driver install xcuitest@13.8.5
+        echo "APPIUM_HOME=$APPIUM_HOME" >> "$GITHUB_ENV"
 
     - name: Boot iPhone simulator and build the fixture
       run: |

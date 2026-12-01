@@ -32,6 +32,13 @@ internal class WindowsDriverSmokeTests : BaseTestClass
         $button.Add_MouseDown({ $field.Text = 'Pressed' })
         $button.Add_Click({ $field.Text = 'Clicked' })
         $form.Controls.Add($button)
+        if ($env:LEGERITY_NATIVE_INPUT_TRACE_FILE) {
+            Add-Type -ReferencedAssemblies System.Windows.Forms,System -TypeDefinition (
+                Get-Content -Raw -LiteralPath $env:LEGERITY_NATIVE_INPUT_TRACE_SOURCE)
+            $formTrace = [MouseTrace]::new($form, $env:LEGERITY_NATIVE_INPUT_TRACE_FILE)
+            $buttonTrace = [MouseTrace]::new($button, $env:LEGERITY_NATIVE_INPUT_TRACE_FILE)
+            $fieldTrace = [MouseTrace]::new($field, $env:LEGERITY_NATIVE_INPUT_TRACE_FILE)
+        }
         [System.Windows.Forms.Application]::Run($form)
         """;
 
@@ -40,6 +47,13 @@ internal class WindowsDriverSmokeTests : BaseTestClass
     {
         var executable = Path.Combine(Environment.SystemDirectory, @"WindowsPowerShell\v1.0\powershell.exe");
         var command = Convert.ToBase64String(Encoding.Unicode.GetBytes(Fixture));
+        var trace = Environment.GetEnvironmentVariable("LEGERITY_NATIVE_INPUT_TRACE_FILE");
+        if (!string.IsNullOrEmpty(trace))
+        {
+            Environment.SetEnvironmentVariable("LEGERITY_NATIVE_INPUT_TRACE_SOURCE",
+                Path.Combine(AppContext.BaseDirectory, "Fixtures", "MouseTrace.cs.txt"));
+        }
+
         var launched = this.StartApp(new WindowsAppManagerOptions(executable,
             ("appArguments", $"-NoProfile -STA -EncodedCommand {command}"))
         {
@@ -81,7 +95,17 @@ internal class WindowsDriverSmokeTests : BaseTestClass
             launched.FindElement(input).Text.ShouldBe("Native UIA");
             var commit = launched.FindElement(By.Name("Commit"));
             var inputWait = new WebDriverWait(windows, TimeSpan.FromSeconds(8));
-            new Actions(windows).ClickAndHold(commit).Perform();
+            if (!string.IsNullOrEmpty(trace))
+            {
+                new Actions(windows).MoveToElement(commit).Perform();
+                NativeInputProbe.WriteSnapshot("before mouse down", handle);
+                new Actions(windows).ClickAndHold().Perform();
+            }
+            else
+            {
+                new Actions(windows).ClickAndHold(commit).Perform();
+            }
+
             try
             {
                 inputWait.Message = "The native button never received mouse down.";
@@ -89,6 +113,11 @@ internal class WindowsDriverSmokeTests : BaseTestClass
             }
             finally
             {
+                if (!string.IsNullOrEmpty(trace))
+                {
+                    NativeInputProbe.WriteSnapshot("before reset", handle);
+                }
+
                 windows.ResetInputState();
             }
 
@@ -98,6 +127,10 @@ internal class WindowsDriverSmokeTests : BaseTestClass
         finally
         {
             this.StopApp(launched, true);
+            if (!string.IsNullOrEmpty(trace) && File.Exists(trace))
+            {
+                TestContext.Out.WriteLine(File.ReadAllText(trace));
+            }
         }
     }
 
