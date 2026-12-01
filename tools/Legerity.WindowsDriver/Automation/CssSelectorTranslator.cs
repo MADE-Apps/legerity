@@ -159,6 +159,16 @@ public static partial class CssSelectorTranslator
             return null;
         }
 
+        if (segments.Count == 1)
+        {
+            var segment = segments[0];
+            var condition = BuildCondition(root.ConditionFactory, ParseCompoundSelector(segment.Selector));
+            if (condition != null)
+            {
+                return segment.IsChild ? root.FindFirstChild(condition) : root.FindFirstDescendant(condition);
+            }
+        }
+
         // Start with the first segment
         var candidates = FindMatchingElements(root, segments[0].Selector, segments[0].IsChild);
 

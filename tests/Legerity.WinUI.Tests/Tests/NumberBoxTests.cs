@@ -1,5 +1,6 @@
 using Legerity.WinUI.Tests.Pages;
 using OpenQA.Selenium;
+using OpenQA.Selenium.Support.UI;
 using Shouldly;
 
 namespace Legerity.WinUI.Tests.Tests;
@@ -22,7 +23,7 @@ internal class NumberBoxTests : BaseTestClass
         numberBoxPage.SetSpinnerNumberBoxValue(10);
 
         // Assert
-        numberBoxPage.SpinnerNumberBox.Value.ShouldBe(10);
+        new WebDriverWait(numberBoxPage.App, ImplicitWait).Until(_ => numberBoxPage.SpinnerNumberBox.Value == 10);
     }
 
     [Test]

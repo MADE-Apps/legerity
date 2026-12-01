@@ -249,6 +249,7 @@ public static class ElementInteraction
             "helptext" => element.Properties.HelpText.ValueOrDefault,
             "frameworkid" => element.Properties.FrameworkId.ValueOrDefault,
             "ispassword" => element.Properties.IsPassword.ValueOrDefault.ToString().ToLowerInvariant(),
+            "israngevaluepatternavailable" => element.Patterns.RangeValue.IsSupported.ToString().ToLowerInvariant(),
             "value" or "value.value" => element.Patterns.Value.IsSupported
                 ? element.Patterns.Value.Pattern.Value.ValueOrDefault
                 : null,
@@ -278,6 +279,12 @@ public static class ElementInteraction
                 : null,
             "rangevalue.maximum" => element.Patterns.RangeValue.IsSupported
                 ? element.Patterns.RangeValue.Pattern.Maximum.ValueOrDefault.ToString()
+                : null,
+            "rangevalue.smallchange" => element.Patterns.RangeValue.IsSupported
+                ? element.Patterns.RangeValue.Pattern.SmallChange.ValueOrDefault.ToString()
+                : null,
+            "rangevalue.isreadonly" => element.Patterns.RangeValue.IsSupported
+                ? element.Patterns.RangeValue.Pattern.IsReadOnly.ValueOrDefault.ToString().ToLowerInvariant()
                 : null,
             "scroll.horizontalscrollpercent" => element.Patterns.Scroll.IsSupported
                 ? element.Patterns.Scroll.Pattern.HorizontalScrollPercent.ValueOrDefault.ToString()

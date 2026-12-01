@@ -100,10 +100,11 @@ public class NumberBox : WindowsElementWrapper
     /// <exception cref="InvalidElementStateException">Thrown when an element is not enabled.</exception>
     public virtual void SetValue(double value)
     {
+        var element = this.Element;
         var min = this.Minimum;
         var max = this.Maximum;
 
-        if (value < this.Minimum)
+        if (value < min)
         {
             throw new ArgumentOutOfRangeException(
                 nameof(value),
@@ -111,7 +112,7 @@ public class NumberBox : WindowsElementWrapper
                 $"Value must be greater than or equal to the minimum value {min}");
         }
 
-        if (value > this.Maximum)
+        if (value > max)
         {
             throw new ArgumentOutOfRangeException(
                 nameof(value),
@@ -119,8 +120,8 @@ public class NumberBox : WindowsElementWrapper
                 $"Value must be less than or equal to the maximum value {max}");
         }
 
-        this.InputBox.SetText(value.ToString());
-        this.InputBox.Element.SendKeys(Keys.Enter);
+        this.InputBox.SetText($"{value}{Keys.Enter}");
+        GC.KeepAlive(element);
     }
 
     /// <summary>
