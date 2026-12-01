@@ -29,7 +29,14 @@ internal class SimulatorSmokeTests
             OSVersion = RequiredEnvironmentVariable("LEGERITY_IOS_VERSION"),
             DriverUri = endpoint,
             ImplicitWait = TimeSpan.FromSeconds(10),
-            AdditionalOptions = [("wdaLaunchTimeout", 120_000)],
+            AdditionalOptions =
+            [
+                ("usePrebuiltWDA", true),
+                ("derivedDataPath", RequiredEnvironmentVariable("LEGERITY_IOS_WDA_DERIVED_DATA")),
+                ("wdaStartupRetries", 1),
+                ("wdaLaunchTimeout", 180_000),
+                ("showXcodeLog", true)
+            ],
         });
         var session = app.SessionId;
 
