@@ -20,7 +20,8 @@ function Replace-Once($File, $Before, $After) {
 }
 
 if ($Mode -eq 'Prepare') {
-    Replace-Once 'tests\Legerity.Windows.Tests\Tests\BaseTestClass.cs' @'
+    foreach ($suite in 'Windows', 'WinUI') {
+        Replace-Once "tests\Legerity.$suite.Tests\Tests\BaseTestClass.cs" @'
         new WindowsAppManagerOptions(WinUI3Application)
         {
             DriverUri = "http://127.0.0.1:4723",
@@ -31,87 +32,7 @@ if ($Mode -eq 'Prepare') {
             DriverUri = "http://127.0.0.1:4723",
             LaunchDriver = string.IsNullOrEmpty(Environment.GetEnvironmentVariable("LEGERITY_WINUI3_DATE_PROBE_AUMID")),
 '@
-    Replace-Once 'src\Legerity.Windows\Elements\Core\DatePicker.cs' @'
-        WindowsElementWrapper popup = this.Driver.FindElement(WindowsByExtras.AutomationId("DatePickerFlyoutPresenter"));
-
-        if (selectedDay != date.ToString("%d"))
-        {
-            popup.FindElement(WindowsByExtras.AutomationId("DayLoopingSelector")).FindElement(By.Name(date.ToString("%d"))).Click();
-        }
-
-        if (selectedMonth != date.ToString("MMMM"))
-        {
-            popup.FindElement(WindowsByExtras.AutomationId("MonthLoopingSelector")).FindElement(By.Name(date.ToString("MMMM"))).Click();
-        }
-
-        if (selectedYear != date.ToString("yyyy"))
-        {
-            popup.FindElement(WindowsByExtras.AutomationId("YearLoopingSelector")).FindElement(By.Name(date.ToString("yyyy"))).Click();
-        }
-
-        popup.FindElement(WindowsByExtras.AutomationId("AcceptButton")).Click();
-'@ @'
-        WindowsElementWrapper popup = this.Driver.FindElement(MobileBy.AccessibilityId("DatePickerFlyoutPresenter"));
-
-        AppiumElement FindPart(string id) => popup.FindElement(MobileBy.AccessibilityId(id));
-
-        if (selectedDay != date.ToString("%d"))
-        {
-            FindPart("DayLoopingSelector").FindElement(By.Name(date.ToString("%d"))).Click();
-        }
-
-        if (selectedMonth != date.ToString("MMMM"))
-        {
-            FindPart("MonthLoopingSelector").FindElement(By.Name(date.ToString("MMMM"))).Click();
-        }
-
-        if (selectedYear != date.ToString("yyyy"))
-        {
-            FindPart("YearLoopingSelector").FindElement(By.Name(date.ToString("yyyy"))).Click();
-        }
-
-        FindPart("AcceptButton").Click();
-'@
-    Replace-Once 'tools\Legerity.WindowsDriver\Endpoints\WebDriverEndpoints.cs' @'
-            var element = session.FindElement(req.Using, req.Value);
-            var elementId = session.RegisterElement(element);
-'@ @'
-            var watch = System.Diagnostics.Stopwatch.StartNew();
-            Console.WriteLine($"DatePickerTrace {context.TraceIdentifier} 0ms root {req.Using} {req.Value} provider-find:start");
-            var element = session.FindElement(req.Using, req.Value);
-            Console.WriteLine($"DatePickerTrace {context.TraceIdentifier} {watch.ElapsedMilliseconds}ms root {req.Using} {req.Value} register:start");
-            var elementId = session.RegisterElement(element);
-            Console.WriteLine($"DatePickerTrace {context.TraceIdentifier} {watch.ElapsedMilliseconds}ms root {req.Using} {req.Value} register:done");
-'@
-    Replace-Once 'tools\Legerity.WindowsDriver\Endpoints\WebDriverEndpoints.cs' @'
-            var parent = session.GetElement(elementId);
-            var req = await ReadBody<FindElementRequest>(context);
-            var element = session.FindElement(req.Using, req.Value, parent);
-            var newId = session.RegisterElement(element);
-'@ @'
-            var watch = System.Diagnostics.Stopwatch.StartNew();
-            Console.WriteLine($"DatePickerTrace {context.TraceIdentifier} 0ms parent={elementId} get-parent:start");
-            var parent = session.GetElement(elementId);
-            Console.WriteLine($"DatePickerTrace {context.TraceIdentifier} {watch.ElapsedMilliseconds}ms parent={elementId} get-parent:done");
-
-            var req = await ReadBody<FindElementRequest>(context);
-            void Trace(string stage) => Console.WriteLine(
-                $"DatePickerTrace {context.TraceIdentifier} {watch.ElapsedMilliseconds}ms parent={elementId} {req.Using} {req.Value} {stage}");
-
-            if (req.Using == "accessibility id" && req.Value == "AcceptButton" &&
-                Environment.GetEnvironmentVariable("LEGERITY_WINUI3_DATE_PROBE_CHILD") == "1")
-            {
-                Trace("direct-child:start");
-                var childMatch = parent.FindFirstChild(cf => cf.ByAutomationId("AcceptButton"));
-                Trace(childMatch == null ? "direct-child:missing" : "direct-child:match");
-            }
-
-            Trace("provider-find:start");
-            var element = session.FindElement(req.Using, req.Value, parent);
-            Trace("register:start");
-            var newId = session.RegisterElement(element);
-            Trace("register:done");
-'@
+    }
     return
 }
 
@@ -127,9 +48,17 @@ $packages = Join-Path $env:RUNNER_TEMP 'winui3-gallery-packages'
 $revision = '71b5f04d3f7e3d02f91dc0d86d4d92d6d31c719b'
 $name = 'Microsoft.WinUI3ControlsGallery'
 $dotnet = (Get-Command dotnet).Source
-$project = Join-Path $Workspace 'tests\Legerity.Windows.Tests\Legerity.Windows.Tests.csproj'
 $driverDir = Join-Path $env:RUNNER_TEMP 'daterun-driver'
-$fixtureFilter = 'FullyQualifiedName~.Tests.DatePickerTests&FullyQualifiedName~Microsoft.WinUI3ControlsGallery'
+$fixtureFilter = 'FullyQualifiedName~Microsoft.WinUI3ControlsGallery'
+$batches = @(
+    @{ Suite = 'Windows'; Name = 'dates'; Classes = 'CalendarDatePicker CalendarView DatePicker'; Limit = 340 },
+    @{ Suite = 'Windows'; Name = 'shell'; Classes = 'AppBarButton AppBarToggleButton AutoSuggestBox Button CommandBar WindowsElementExtensions'; Limit = 340 },
+    @{ Suite = 'Windows'; Name = 'selection'; Classes = 'CheckBox ComboBox FlipView GridView ListBox RadioButton'; Limit = 350 },
+    @{ Suite = 'Windows'; Name = 'editors'; Classes = 'HyperlinkButton InkToolbar PasswordBox Pivot TextBlock TextBox TimePicker ToggleSwitch'; Limit = 420 },
+    @{ Suite = 'Windows'; Name = 'progress'; Classes = 'ProgressBar ProgressRing Slider'; Limit = 260 },
+    @{ Suite = 'WinUI'; Name = 'layout'; Classes = 'InfoBar MenuBar NavigationView TabView'; Limit = 330 },
+    @{ Suite = 'WinUI'; Name = 'range'; Classes = 'NumberBox RatingControl'; Limit = 200 }
+)
 New-Item $evidence -ItemType Directory | Out-Null
 
 function Stop-ExactProcess([Diagnostics.Process] $Process) {
@@ -139,13 +68,17 @@ function Stop-ExactProcess([Diagnostics.Process] $Process) {
     if (!$Process.WaitForExit(5000)) { throw "Process $($Process.Id) did not exit after stopping its tree." }
 }
 
-function Invoke-DateCase($Label, $Filter, $Expected, $Seconds) {
-    $list = & $dotnet test $project --configuration Release --no-build --no-restore --list-tests --filter $Filter
-    $discovered = @($list | Where-Object { $_ -match '^\s+ShouldSelectDate' }).Count
-    if ($discovered -ne $Expected) {
-        throw "Found $discovered DatePicker cases for $Label, expected $Expected."
-    }
+function Get-TestProject($Suite) {
+    Join-Path $Workspace "tests\Legerity.$Suite.Tests\Legerity.$Suite.Tests.csproj"
+}
 
+function Get-TestCount($Project, $Filter, $Log) {
+    $list = & $dotnet test $Project --configuration Release --no-build --no-restore --list-tests --filter $Filter
+    $list | Set-Content -LiteralPath (Join-Path $evidence $Log)
+    @($list | Where-Object { $_ -match '^    \S' }).Count
+}
+
+function Invoke-GalleryBatch($Project, $Label, $Filter, $Seconds) {
     $driverLog = Join-Path $evidence "$Label.driver.log"
     $driver = $test = $null
     try {
@@ -166,7 +99,7 @@ function Invoke-DateCase($Label, $Filter, $Expected, $Seconds) {
         }
         if (!$ready) { throw "Diagnostic driver did not become ready for $Label." }
 
-        $arguments = "test `"$project`" --configuration Release --no-build --no-restore --filter `"$Filter`" --results-directory `"$evidence`" --logger `"trx;LogFileName=$Label.trx`" --logger `"console;verbosity=detailed`""
+        $arguments = "test `"$Project`" --configuration Release --no-build --no-restore --filter `"$Filter`" --results-directory `"$evidence`" --logger `"trx;LogFileName=$Label.trx`" --logger `"console;verbosity=detailed`" -- NUnit.NumberOfTestWorkers=0"
         $test = Start-Process $dotnet -ArgumentList $arguments -PassThru -NoNewWindow `
             -RedirectStandardOutput (Join-Path $evidence "$Label.test.log") `
             -RedirectStandardError (Join-Path $evidence "$Label.test.err.log")
@@ -175,16 +108,10 @@ function Invoke-DateCase($Label, $Filter, $Expected, $Seconds) {
             return 124
         }
 
-        if (!(Test-Path -LiteralPath (Join-Path $evidence "$Label.trx"))) {
-            throw "$Label did not produce its expected TRX."
-        }
         return $test.ExitCode
     } finally {
         Stop-ExactProcess $test
         Stop-ExactProcess $driver
-        if (Test-Path -LiteralPath $driverLog) {
-            Select-String -LiteralPath $driverLog -Pattern 'DatePickerTrace|Request finished.* (200|404|500)' | ForEach-Object { Write-Host $_.Line }
-        }
         foreach ($process in @(Get-Process -Name WinUIGallery -ErrorAction SilentlyContinue)) {
             if ($process.Path -and $process.Path.StartsWith("$($installed.InstallLocation)\", [StringComparison]::OrdinalIgnoreCase)) {
                 Stop-ExactProcess $process
@@ -246,24 +173,49 @@ try {
     & $PSCommandPath -Mode Prepare -Workspace $Workspace
     & $dotnet publish (Join-Path $Workspace 'tools\Legerity.WindowsDriver\Legerity.WindowsDriver.csproj') `
         --configuration Release --runtime win-x64 --self-contained -p:PublishSingleFile=true --output $driverDir
-    & $dotnet build $project --configuration Release
-    $oneCase = "$fixtureFilter&Name=ShouldSelectDateWithFormat"
-    Write-Host 'Using the original 120.382s XPath baseline from run 46685389726.'
-    $parts = Invoke-DateCase 'native-template-parts' $oneCase 1 55
-    if ($parts -ne 0) { throw "The native template-part route did not finish and pass inside the original guard (exit $parts)." }
-    $trace = Join-Path $evidence 'native-template-parts.driver.log'
-    foreach ($id in 'DatePickerFlyoutPresenter', 'DayLoopingSelector', 'MonthLoopingSelector', 'YearLoopingSelector', 'AcceptButton') {
-        if (!(Select-String -LiteralPath $trace -SimpleMatch "accessibility id $id register:done" -Quiet)) {
-            throw "No completed native accessibility-ID trace for $id."
-        }
+    $totals = @{ Windows = 76; WinUI = 26 }
+    foreach ($suite in 'Windows', 'WinUI') {
+        $project = Get-TestProject $suite
+        & $dotnet build $project --configuration Release
+        $total = Get-TestCount $project $fixtureFilter "$suite-all.discovery.log"
+        if ($total -ne $totals[$suite]) { throw "Unexpected number of $suite WinUI 3 fixture cases: $total." }
+    }
+    foreach ($batch in $batches) {
+        $cases = ($batch.Classes.Split(' ') | ForEach-Object { "FullyQualifiedName~.Tests.${_}Tests" }) -join '|'
+        $batch.Filter = "($cases)&$fixtureFilter"
+        $batch.Label = "$($batch.Suite)-$($batch.Name)"
+        $batch.Count = Get-TestCount (Get-TestProject $batch.Suite) $batch.Filter "$($batch.Label).discovery.log"
+        if ($batch.Count -le 0) { throw "No tests discovered for $($batch.Label)." }
+    }
+    foreach ($suite in 'Windows', 'WinUI') {
+        $count = ($batches | Where-Object Suite -EQ $suite | ForEach-Object Count | Measure-Object -Sum).Sum
+        if ($count -ne $totals[$suite]) { throw "Coverage mismatch for ${suite}: batches discover $count cases." }
     }
 
-    $env:LEGERITY_WINUI3_DATE_PROBE_CHILD = '1'
-    $child = Invoke-DateCase 'native-child-evidence' $oneCase 1 65
-    Remove-Item Env:\LEGERITY_WINUI3_DATE_PROBE_CHILD
-    Write-Host "Direct-child evidence probe exited with $child (see trace)."
-    $all = Invoke-DateCase 'native-accessibility-id-four-cases' $fixtureFilter 4 200
-    if ($all -ne 0) { throw "The four original WinUI 3 cases did not all pass (exit $all)." }
+    $summary = @()
+    foreach ($batch in $batches) {
+        $label = $batch.Label
+        Write-Host "Running $label ($($batch.Count) cases; limit $($batch.Limit)s)"
+        $exitCode = Invoke-GalleryBatch (Get-TestProject $batch.Suite) $label $batch.Filter $batch.Limit
+        $trx = Join-Path $evidence "$label.trx"
+        $result = if (Test-Path -LiteralPath $trx) { [xml] (Get-Content -Raw -LiteralPath $trx) }
+        $counters = $result.TestRun.ResultSummary.Counters
+        $summary += [pscustomobject]@{
+            Batch = $label
+            Expected = $batch.Count
+            Total = $counters.total
+            Passed = $counters.passed
+            Failed = $counters.failed
+            Skipped = $counters.notExecuted
+            Exit = $exitCode
+        }
+        $summary | Export-Csv -NoTypeInformation -LiteralPath (Join-Path $evidence 'summary.csv')
+        $summary[-1] | Format-Table
+        if ($exitCode -ne 0) { Get-Content -LiteralPath (Join-Path $evidence "$label.test.log") -Tail 18 }
+    }
+    if ($summary | Where-Object { $_.Exit -ne 0 -or $_.Total -ne $_.Expected -or $_.Passed -ne $_.Expected }) {
+        throw 'One or more WinUI 3 batches did not pass all expected cases; see the retained TRX and summary.'
+    }
 } finally {
     if ($installed) { Remove-AppxPackage -Package $installed.PackageFullName }
     if ($trusted) {
