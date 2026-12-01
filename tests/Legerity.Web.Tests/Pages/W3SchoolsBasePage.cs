@@ -4,6 +4,7 @@
 using Legerity.Extensions;
 using Legerity.Web.Tests.Tests;
 using OpenQA.Selenium;
+using OpenQA.Selenium.Support.UI;
 
 namespace Legerity.Web.Tests.Pages;
 
@@ -18,33 +19,33 @@ internal abstract class W3SchoolsBasePage : BasePage
     {
     }
 
-    protected override By Trait => this.cmpFrameLocator;
+    protected override By Trait => this.contentFrameLocator;
 
     public T AcceptCookies<T>() where T : W3SchoolsBasePage
     {
-        try
+        var frames = this.App.FindElements(this.cmpFrameLocator);
+        if (frames.Count == 0)
         {
-            WebElement cmpFrame = this.FindElement(this.cmpFrameLocator);
-            this.App.SwitchTo().Frame(cmpFrame);
-
-            var wait = new OpenQA.Selenium.Support.UI.WebDriverWait(this.App, this.WaitTimeout);
-            wait.IgnoreExceptionTypes(typeof(NoSuchElementException), typeof(WebDriverException));
-            wait.Until(_ => this.App.FindElement(this.acceptCookiesButtonLocator).Displayed);
-
-            this.App.FindElement(this.acceptCookiesButtonLocator).Click();
-        }
-        catch (Exception)
-        {
-            // Cookie banner may not appear or driver may be unresponsive; continue.
+            return (T)this;
         }
 
+        this.App.SwitchTo().Frame(frames[0]);
         try
+        {
+            var wait = new WebDriverWait(this.App, this.WaitTimeout);
+            wait.Until(driver =>
+            {
+                var button = driver.FindElement(this.acceptCookiesButtonLocator);
+                return button.Displayed && button.Enabled ? button : null;
+            }).Click();
+        }
+        catch (WebDriverTimeoutException)
+        {
+            // Cookie banner did not appear; continue without it.
+        }
+        finally
         {
             this.App.SwitchTo().DefaultContent();
-        }
-        catch (Exception)
-        {
-            // Driver may already be disposed.
         }
 
         return (T)this;
