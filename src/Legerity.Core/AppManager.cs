@@ -252,16 +252,14 @@ public static class AppManager
         }
         catch (Exception ex)
         {
-            try
+            if (app != null)
             {
-                app?.Quit();
+                StartedAppsMap.TryAdd(app, new DriverHost(windowsHost, usesAppiumHost));
+                StopApp(app, true);
             }
-            finally
+            else if (windowsHost != null)
             {
-                if (windowsHost != null)
-                {
-                    LegerityWindowsDriverHelper.Release(windowsHost, true);
-                }
+                LegerityWindowsDriverHelper.Release(windowsHost, true);
             }
 
             if (ex is LegerityException)

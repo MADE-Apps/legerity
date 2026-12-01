@@ -17,7 +17,7 @@ internal class SamplePage : BasePage
     /// <summary>
     /// Gets a given trait of the page to verify that the page is in view.
     /// </summary>
-    protected override By Trait => By.Id("sampleButton");
+    protected override By Trait => OpenQA.Selenium.Appium.MobileBy.Id("sampleButton");
 
     internal SamplePage VerifyPageLoaded()
     {

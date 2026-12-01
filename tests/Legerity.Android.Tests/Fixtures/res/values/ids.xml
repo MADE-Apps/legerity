@@ -1,0 +1,10 @@
+<resources>
+  <item name="editText1" type="id" />
+  <item name="toggleButton1" type="id" />
+  <item name="checkBox1" type="id" />
+  <item name="radioButton1" type="id" />
+  <item name="switch1" type="id" />
+  <item name="spinner1" type="id" />
+  <item name="textView1" type="id" />
+  <item name="datePicker1" type="id" />
+</resources>

@@ -44,7 +44,7 @@ public class DatePicker : AndroidElementWrapper
     /// </para>
     /// </summary>
     /// <exception cref="NoSuchElementException">Thrown when no element matches the expected locator.</exception>
-    public virtual TextView DateTextView => this.FindElement(By.Id("android:id/date_picker_header_date"));
+    public virtual TextView DateTextView => this.FindElement(MobileBy.Id("android:id/date_picker_header_date"));
 
     /// <summary>
     /// Gets the element associated with the year text.
@@ -53,13 +53,13 @@ public class DatePicker : AndroidElementWrapper
     /// </para>
     /// </summary>
     /// <exception cref="NoSuchElementException">Thrown when no element matches the expected locator.</exception>
-    public virtual TextView YearTextView => this.FindElement(By.Id("android:id/date_picker_header_year"));
+    public virtual TextView YearTextView => this.FindElement(MobileBy.Id("android:id/date_picker_header_year"));
 
     /// <summary>
     /// Gets the element associated with the day picker.
     /// </summary>
     /// <exception cref="NoSuchElementException">Thrown when no element matches the expected locator.</exception>
-    public virtual View DayPickerView => this.FindElement(By.Id("android:id/day_picker_view_pager"));
+    public virtual View DayPickerView => this.FindElement(MobileBy.Id("android:id/day_picker_view_pager"));
 
     /// <summary>
     /// Gets the element associated with the next month button.

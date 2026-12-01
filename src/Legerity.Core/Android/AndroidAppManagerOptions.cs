@@ -152,6 +152,11 @@ public class AndroidAppManagerOptions : AppiumManagerOptions
     public string DeviceId { get; set; }
 
     /// <summary>
+    /// Gets or sets the Appium automation engine. Defaults to <c>UiAutomator2</c>.
+    /// </summary>
+    public string AutomationName { get; set; } = "UiAutomator2";
+
+    /// <summary>
     /// Gets or sets a value indicating whether to launch the Appium server instance.
     /// </summary>
     public bool LaunchAppiumServer { get; set; }
@@ -164,6 +169,7 @@ public class AndroidAppManagerOptions : AppiumManagerOptions
         base.Configure();
 
         this.AppiumOptions.PlatformName = "Android";
+        this.AppiumOptions.AutomationName = this.AutomationName;
 
         if (!string.IsNullOrWhiteSpace(this.OSVersion))
         {

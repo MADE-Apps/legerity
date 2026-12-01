@@ -24,13 +24,11 @@ using Legerity.Android.Elements.Core;
 
 public class LoginPage : BasePage
 {
-    protected override By Trait => By.Id("loginForm");
+    protected override By Trait => MobileBy.Id("loginForm");
 
-    public EditText Username => FindElement(By.Id("usernameInput"));
-
-    public EditText Password => FindElement(By.Id("passwordInput"));
-
-    public Button SignIn => FindElement(By.Id("signInButton"));
+    public EditText Username => FindElement(MobileBy.Id("usernameInput"));
+    public EditText Password => FindElement(MobileBy.Id("passwordInput"));
+    public Button SignIn => FindElement(MobileBy.Id("signInButton"));
 }
 ```
 

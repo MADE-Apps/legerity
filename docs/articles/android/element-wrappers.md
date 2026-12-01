@@ -10,9 +10,9 @@ title: Android - Element wrappers
 All wrappers use implicit operators for seamless casting:
 
 ```csharp
-EditText username = app.FindElement(By.Id("com.example:id/username"));
-Spinner category = app.FindElement(By.Id("com.example:id/category"));
-Switch darkMode = app.FindElement(By.Id("com.example:id/darkModeSwitch"));
+EditText username = app.FindElement(MobileBy.Id("com.example:id/username"));
+Spinner category = app.FindElement(MobileBy.Id("com.example:id/category"));
+Switch darkMode = app.FindElement(MobileBy.Id("com.example:id/darkModeSwitch"));
 ```
 
 ## EditText
@@ -20,7 +20,7 @@ Switch darkMode = app.FindElement(By.Id("com.example:id/darkModeSwitch"));
 Wraps the Android `EditText` input control:
 
 ```csharp
-EditText email = app.FindElement(By.Id("com.example:id/emailInput"));
+EditText email = app.FindElement(MobileBy.Id("com.example:id/emailInput"));
 
 string text = email.Text;
 
@@ -34,7 +34,7 @@ email.ClearText();
 Wraps the Android `Spinner` (dropdown selection) control:
 
 ```csharp
-Spinner category = app.FindElement(By.Id("com.example:id/categorySpinner"));
+Spinner category = app.FindElement(MobileBy.Id("com.example:id/categorySpinner"));
 
 category.SelectItem("Electronics");
 ```
@@ -44,14 +44,14 @@ category.SelectItem("Electronics");
 Wraps the Android `DatePicker` control:
 
 ```csharp
-DatePicker datePicker = app.FindElement(By.Id("com.example:id/birthDate"));
+DatePicker datePicker = app.FindElement(MobileBy.Id("com.example:id/birthDate"));
 datePicker.SetDate(new DateTime(1990, 6, 15));
 ```
 
 ## CheckBox
 
 ```csharp
-CheckBox terms = app.FindElement(By.Id("com.example:id/acceptTerms"));
+CheckBox terms = app.FindElement(MobileBy.Id("com.example:id/acceptTerms"));
 terms.Check();
 terms.Uncheck();
 bool isChecked = terms.IsChecked;
@@ -60,7 +60,7 @@ bool isChecked = terms.IsChecked;
 ## RadioButton
 
 ```csharp
-RadioButton option = app.FindElement(By.Id("com.example:id/optionA"));
+RadioButton option = app.FindElement(MobileBy.Id("com.example:id/optionA"));
 option.Click();
 bool isSelected = option.IsSelected;
 ```
@@ -68,7 +68,7 @@ bool isSelected = option.IsSelected;
 ## Switch
 
 ```csharp
-Switch darkMode = app.FindElement(By.Id("com.example:id/darkModeSwitch"));
+Switch darkMode = app.FindElement(MobileBy.Id("com.example:id/darkModeSwitch"));
 darkMode.Toggle();
 darkMode.On();
 darkMode.Off();
@@ -78,14 +78,14 @@ bool isOn = darkMode.IsOn;
 ## ToggleButton
 
 ```csharp
-ToggleButton wifi = app.FindElement(By.Id("com.example:id/wifiToggle"));
+ToggleButton wifi = app.FindElement(MobileBy.Id("com.example:id/wifiToggle"));
 wifi.Toggle();
 ```
 
 ## Button
 
 ```csharp
-Button submit = app.FindElement(By.Id("com.example:id/submitButton"));
+Button submit = app.FindElement(MobileBy.Id("com.example:id/submitButton"));
 submit.Click();
 bool isEnabled = submit.IsEnabled;
 ```
@@ -95,7 +95,7 @@ bool isEnabled = submit.IsEnabled;
 Wraps the Android `TextView` (read-only text display):
 
 ```csharp
-TextView header = app.FindElement(By.Id("com.example:id/headerText"));
+TextView header = app.FindElement(MobileBy.Id("com.example:id/headerText"));
 string displayText = header.Text;
 ```
 
@@ -104,7 +104,7 @@ string displayText = header.Text;
 A generic wrapper for any Android `View`:
 
 ```csharp
-View container = app.FindElement(By.Id("com.example:id/mainContainer"));
+View container = app.FindElement(MobileBy.Id("com.example:id/mainContainer"));
 bool isVisible = container.IsVisible;
 ```
 
@@ -133,9 +133,8 @@ public class RecyclerViewItem : AndroidElementWrapper
 
     public static implicit operator RecyclerViewItem(WebElement e) => new(e as AppiumElement);
 
-    public string Title => FindElement(By.Id("com.example:id/itemTitle")).Text;
-
-    public string Subtitle => FindElement(By.Id("com.example:id/itemSubtitle")).Text;
+    public string Title => FindElement(MobileBy.Id("com.example:id/itemTitle")).Text;
+    public string Subtitle => FindElement(MobileBy.Id("com.example:id/itemSubtitle")).Text;
 
     public void Tap() => Click();
 }

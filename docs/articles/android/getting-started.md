@@ -14,6 +14,16 @@ This guide walks you through setting up a Legerity Android test project, configu
 - [Appium 2.x](https://appium.io/) (`npm install -g appium`) with the UiAutomator2 driver (`appium driver install uiautomator2`)
 - [Android SDK](https://developer.android.com/studio) with an emulator configured, or a physical Android device with USB debugging enabled
 
+To run the repository's Android control tests, start an Appium server with a compatible UiAutomator2 driver and connect an Android device or emulator. Build the fixture from source with `ANDROID_HOME` and `JAVA_HOME` configured:
+
+```powershell
+./tests/Legerity.Android.Tests/Fixtures/BuildFixture.ps1 -OutputDirectory ./artifacts/android-fixture
+$env:LEGERITY_ANDROID_FIXTURE_APK = (Resolve-Path ./artifacts/android-fixture/legerity-controls.apk).Path
+dotnet test tests/Legerity.Android.Tests --configuration Release
+```
+
+Set `LEGERITY_ANDROID_DRIVER_URI` if the server is not at `http://127.0.0.1:4723`, and `LEGERITY_ANDROID_UDID` to select a device when several are connected.
+
 ## Project setup
 
 Use the Legerity template:
@@ -59,6 +69,7 @@ public abstract class BaseTestClass : LegerityTestClass
             AppId = AndroidApplication,
             AppActivity = AndroidApplicationActivity,
             DriverUri = "http://localhost:4723",
+            AutomationName = "UiAutomator2",
             DeviceName = "Pixel_6_API_33",
             OSVersion = "13",
             LaunchAppiumServer = false,
@@ -97,19 +108,24 @@ new AndroidAppManagerOptions
 
 ## Writing a page object
 
+Use Appium's `MobileBy.Id` for Android resource IDs. Selenium's `By.Id` constructs a browser CSS selector.
+
 ```csharp
+using OpenQA.Selenium;
+using OpenQA.Selenium.Appium;
+
 public class LoginPage : BasePage
 {
-    protected override By Trait => By.Id("com.example.myapp:id/loginButton");
+    protected override By Trait => MobileBy.Id("com.example.myapp:id/loginButton");
 
     public EditText UsernameInput =>
-        App.FindElement(By.Id("com.example.myapp:id/usernameInput"));
+        FindElement(MobileBy.Id("com.example.myapp:id/usernameInput"));
 
     public EditText PasswordInput =>
-        App.FindElement(By.Id("com.example.myapp:id/passwordInput"));
+        FindElement(MobileBy.Id("com.example.myapp:id/passwordInput"));
 
     public Button LoginButton =>
-        App.FindElement(By.Id("com.example.myapp:id/loginButton"));
+        FindElement(MobileBy.Id("com.example.myapp:id/loginButton"));
 
     public HomePage Login(string username, string password)
     {
