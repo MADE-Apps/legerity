@@ -198,6 +198,11 @@ jobs:
             if ($LASTEXITCODE -ne 0) { throw "Microsoft Store install failed for $($app.Name) (exit $LASTEXITCODE)." }
           }
           $package = Get-AppxPackage -Name $app.Name
+          if (-not $package) {
+            # Store acquisition can stage an app before this runner account has a registration.
+            Add-AppxPackage -RegisterByFamilyName -MainPackage "$($app.Name)_8wekyb3d8bbwe"
+            $package = Get-AppxPackage -Name $app.Name
+          }
           if (-not $package) { throw "Gallery package is not registered: $($app.Name)." }
           $package | Select-Object Name,Version,Architecture,PackageFamilyName | Format-List
         }
