@@ -155,6 +155,10 @@ Use these tools to discover element identifiers:
 ## Best practices
 
 - **Set accessibility identifiers on your iOS app's controls.** These are the most reliable locators. In SwiftUI, use `.accessibilityIdentifier("myButton")`. In UIKit, set `accessibilityIdentifier` on the view.
-- **Use simulators for development, devices for CI.** Simulators are faster for iterative development. Test on real devices before shipping.
+- **Use simulators for development, devices for release validation.** Simulators are faster for iterative development. Test your own app on real devices before shipping.
+
+### Legerity's simulator smoke test
+
+In the Legerity repository, use **Actions > iOS Simulator Smoke > Run workflow** once the workflow is available on the default branch. The workflow builds a native fixture and WebDriverAgent, then uses the Appium .NET client to launch the app, enter and submit text, and verify that the session closes. It runs only when requested and never gates standard CI or release publishing.
 - **Set generous timeouts.** iOS simulators can be slow to launch and render. Start with `ImplicitWait` of 10 seconds and adjust based on your app's performance.
 - **Handle keyboard interactions carefully.** iOS simulators sometimes show the software keyboard, which can obscure elements. Use `TextField.ClearText()` instead of manual key presses where possible.

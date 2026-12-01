@@ -82,11 +82,12 @@ When working on a task in this repository, follow these steps in order:
 
 ## CI/CD
 
-Three GitHub Actions workflows in `.github/workflows/`:
+GitHub Actions workflows in `.github/workflows/`:
 
 | Workflow | Trigger Paths | Purpose |
 |----------|--------------|---------|
 | `ci.yml` | `src/**`, `tests/**`, `build/**`, `tools/**` | Build + run Core and Web tests with headless Chrome; publish NuGet on `v*` tags |
+| `ios-smoke.yml` | Manual only | Run the real iOS simulator smoke without gating standard CI or release publishing |
 | `docs.yml` | `docs/**` | Build DocFX site, deploy to GitHub Pages |
 | `windows-driver.yml` | `tools/Legerity.WindowsDriver/**` | Build driver executables; create GitHub Release on `v*` tags |
 
