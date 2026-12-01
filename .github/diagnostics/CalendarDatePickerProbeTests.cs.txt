@@ -1,0 +1,35 @@
+using Legerity.Windows.Tests.Pages;
+using OpenQA.Selenium.Appium;
+using OpenQA.Selenium.Support.UI;
+using Shouldly;
+
+namespace Legerity.Windows.Tests.Tests;
+
+[TestFixtureSource(nameof(PlatformOptions))]
+internal sealed class CalendarDatePickerProbeTests(AppManagerOptions options) : BaseTestClass(options)
+{
+    [Test]
+    public void ShouldObserveTheNewCalendarWhenAnInlineCalendarHasTheSameId()
+    {
+        var app = this.StartApp();
+        var page = new HomePage(app).NavigateTo<CalendarDatePickerPage>("CalendarDatePicker");
+        var id = MobileBy.AccessibilityId("CalendarView");
+        var inline = app.FindElement(id);
+        inline.GetAttribute("Name").ShouldBe("Inline calendar");
+        TestContext.Out.WriteLine($"Before click: {inline.GetAttribute("CalendarProbeAncestry")}");
+        var picker = page.CalendarDatePicker;
+        var root = picker.Element;
+        picker.Click();
+
+        new WebDriverWait(app, ImplicitWait).Until(_ => app.FindElements(id).Count == 2);
+        foreach (var calendar in app.FindElements(id))
+        {
+            TestContext.Out.WriteLine($"After click: {calendar.GetAttribute("CalendarProbeAncestry")}; displayed={calendar.Displayed}; runtime={calendar.GetAttribute("RuntimeId")}");
+        }
+
+        var oldTarget = app.FindElement(WindowsByExtras.AutomationId("CalendarView"));
+        TestContext.Out.WriteLine($"Original target: {oldTarget.GetAttribute("CalendarProbeAncestry")}");
+        oldTarget.ShouldBe(inline);
+        GC.KeepAlive(root);
+    }
+}

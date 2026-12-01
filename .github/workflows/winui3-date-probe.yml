@@ -1,0 +1,35 @@
+name: WinUI 3 calendar popup diagnostic
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+    - .github/workflows/winui3-date-probe.yml
+    - .github/diagnostics/WinUI3DatePickerProbe.ps1
+    - .github/diagnostics/CalendarDatePickerProbeTests.cs.txt
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    if: github.repository == 'MADE-Apps/legerity' && github.event.pull_request.number == 282 && github.event.pull_request.head.ref == 'u/jamescroft/selenium-appium-upgrade' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+    - uses: actions/checkout@v6
+      with:
+        ref: ${{ github.event.pull_request.head.sha }}
+        persist-credentials: false
+    - uses: actions/setup-dotnet@v5
+      with:
+        dotnet-version: |
+          9.0.x
+          10.0.x
+    - name: Observe duplicate calendar IDs and verify DatePicker accept on the pinned Gallery
+      run: .\.github\diagnostics\WinUI3DatePickerProbe.ps1 -Mode Run
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: winui3-calendar-evidence
+        path: ${{ runner.temp }}/winui3-calendar-evidence
