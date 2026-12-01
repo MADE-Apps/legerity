@@ -73,25 +73,27 @@ public class DatePicker : WindowsElementWrapper
         // Taps the date picker to show the popup.
         this.Click();
 
-        // Finds the popup and changes the date.
-        WindowsElementWrapper popup = this.Driver.FindElement(WindowsByExtras.AutomationId("DatePickerFlyoutPresenter"));
+        // Native accessibility IDs avoid serializing the flyout's looping selectors for XPath.
+        var popup = this.Driver.FindElement(MobileBy.AccessibilityId("DatePickerFlyoutPresenter"));
+
+        AppiumElement FindPart(string id) => popup.FindElement(MobileBy.AccessibilityId(id));
 
         if (selectedDay != date.ToString("%d"))
         {
-            popup.FindElement(WindowsByExtras.AutomationId("DayLoopingSelector")).FindElement(By.Name(date.ToString("%d"))).Click();
+            FindPart("DayLoopingSelector").FindElement(By.Name(date.ToString("%d"))).Click();
         }
 
         if (selectedMonth != date.ToString("MMMM"))
         {
-            popup.FindElement(WindowsByExtras.AutomationId("MonthLoopingSelector")).FindElement(By.Name(date.ToString("MMMM"))).Click();
+            FindPart("MonthLoopingSelector").FindElement(By.Name(date.ToString("MMMM"))).Click();
         }
 
         if (selectedYear != date.ToString("yyyy"))
         {
-            popup.FindElement(WindowsByExtras.AutomationId("YearLoopingSelector")).FindElement(By.Name(date.ToString("yyyy"))).Click();
+            FindPart("YearLoopingSelector").FindElement(By.Name(date.ToString("yyyy"))).Click();
         }
 
-        popup.FindElement(WindowsByExtras.AutomationId("AcceptButton")).Click();
+        FindPart("AcceptButton").Click();
     }
 
     /// <inheritdoc/>
