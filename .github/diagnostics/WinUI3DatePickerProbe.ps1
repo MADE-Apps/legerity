@@ -32,18 +32,6 @@ if ($Mode -eq 'Prepare') {
             LaunchDriver = string.IsNullOrEmpty(Environment.GetEnvironmentVariable("LEGERITY_WINUI3_FLIP_PROBE_AUMID")),
 '@
 
-    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'FlipViewNativeSnapshot.cs.txt') `
-        -Destination (Join-Path $Workspace 'tools\Legerity.WindowsDriver\Automation\FlipViewNativeSnapshot.cs')
-    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'FlipViewProbeTests.cs.txt') `
-        -Destination (Join-Path $Workspace 'tests\Legerity.Windows.Tests\Tests\FlipViewProbeTests.cs')
-    Replace-Once 'tools\Legerity.WindowsDriver\Automation\ElementInteraction.cs' @'
-            "automationid" or "accessibilityid" => element.Properties.AutomationId.ValueOrDefault,
-'@ @'
-            "flipviewprobesnapshot" => FlipViewNativeSnapshot.Capture(element),
-            "flipviewprobeinvokesupported" => element.Patterns.Invoke.IsSupported.ToString().ToLowerInvariant(),
-            "automationid" or "accessibilityid" => element.Properties.AutomationId.ValueOrDefault,
-'@
-
     return
 }
 
@@ -62,8 +50,9 @@ $dotnet = (Get-Command dotnet).Source
 $driverDir = Join-Path $env:RUNNER_TEMP 'flipview-probe-driver'
 $fixtureFilter = 'FullyQualifiedName~Microsoft.WinUI3ControlsGallery'
 $batches = @(
-    @{ Suite = 'Windows'; Name = 'flipview-native'; Classes = 'FlipViewProbe'; Limit = 130; Expected = 2 }
-    @{ Suite = 'Windows'; Name = 'flipview-retained'; Classes = 'FlipView'; Limit = 165; Expected = 5 }
+    @{ Suite = 'Windows'; Name = 'datepicker-lifetime'; Classes = 'DatePicker'; Limit = 190; Expected = 5 }
+    @{ Suite = 'Windows'; Name = 'suggestion-lifetime'; Classes = 'AutoSuggestBox'; Limit = 95; Expected = 6 }
+    @{ Suite = 'Windows'; Name = 'password-privacy'; Classes = 'PasswordBox'; Limit = 65; Expected = 1 }
 )
 New-Item $evidence -ItemType Directory | Out-Null
 

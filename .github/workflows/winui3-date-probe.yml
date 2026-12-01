@@ -1,4 +1,4 @@
-name: WinUI 3 FlipView diagnostic
+name: WinUI 3 lifetime and password verification
 
 on:
   pull_request:
@@ -26,7 +26,7 @@ jobs:
         dotnet-version: |
           9.0.x
           10.0.x
-    - name: Compare one Arrow and one native Invoke on the pinned WinUI 3 Gallery
+    - name: Run the lifetime and password regressions on the pinned WinUI 3 Gallery
       run: .\.github\diagnostics\WinUI3DatePickerProbe.ps1 -Mode Run
     - uses: actions/upload-artifact@v4
       if: always()
