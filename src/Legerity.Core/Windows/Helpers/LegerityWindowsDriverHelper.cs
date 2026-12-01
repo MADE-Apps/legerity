@@ -12,6 +12,9 @@ namespace Legerity.Windows.Helpers;
 /// </summary>
 public static class LegerityWindowsDriverHelper
 {
+    private static readonly object HostLock = new();
+    private static readonly Dictionary<int, Host> Hosts = new();
+
     /// <summary>
     /// Gets or sets the path to the Legerity Windows Driver executable.
     /// <para>
@@ -20,8 +23,6 @@ public static class LegerityWindowsDriverHelper
     /// </summary>
     public static string DriverPath { get; set; }
 
-    private static Process DriverProcess { get; set; }
-
     /// <summary>
     /// Starts the Legerity Windows Driver server on the specified port.
     /// </summary>
@@ -29,16 +30,64 @@ public static class LegerityWindowsDriverHelper
     /// <exception cref="WindowsDriverLoadFailedException">Thrown when the driver fails to start.</exception>
     public static void Run(int port = 4723)
     {
-        if (DriverProcess is { HasExited: false })
+        lock (HostLock)
         {
-            return;
+            GetOrStartHost(port);
+        }
+    }
+
+    internal static Host? Acquire(int port, bool launch)
+    {
+        lock (HostLock)
+        {
+            if (!Hosts.TryGetValue(port, out var host) || host.Process.HasExited)
+            {
+                if (!launch)
+                {
+                    return null;
+                }
+
+                host = GetOrStartHost(port);
+            }
+
+            host.Leases++;
+            return host;
+        }
+    }
+
+    internal static void Release(Host host, bool stopServer)
+    {
+        lock (HostLock)
+        {
+            host.Leases--;
+            host.StopRequested |= stopServer;
+            if (host.Leases == 0 && host.StopRequested && Hosts.TryGetValue(host.Port, out var current) && ReferenceEquals(host, current))
+            {
+                Hosts.Remove(host.Port);
+                StopHost(host.Process);
+            }
+        }
+    }
+
+    private static Host GetOrStartHost(int port)
+    {
+        if (Hosts.TryGetValue(port, out var current))
+        {
+            if (!current.Process.HasExited)
+            {
+                return current;
+            }
+
+            Hosts.Remove(port);
+            current.Process.Dispose();
         }
 
         var exePath = ResolveDriverPath();
+        Process? process = null;
 
         try
         {
-            DriverProcess = new Process
+            process = new Process
             {
                 StartInfo = new ProcessStartInfo
                 {
@@ -49,48 +98,79 @@ public static class LegerityWindowsDriverHelper
                 }
             };
 
-            DriverProcess.Start();
-            WaitForServerReady(port, TimeSpan.FromSeconds(30));
+            process.Start();
+            WaitForServerReady(process, port, TimeSpan.FromSeconds(30));
+            var host = new Host(port, process);
+            Hosts.Add(port, host);
+            return host;
         }
-        catch (Exception ex) when (ex is not WindowsDriverLoadFailedException)
+        catch (Exception ex)
         {
+            if (process != null)
+            {
+                StopHost(process);
+            }
+
+            if (ex is WindowsDriverLoadFailedException)
+            {
+                throw;
+            }
+
             throw new WindowsDriverLoadFailedException($"The Legerity Windows Driver could not be started: {ex.Message}", ex);
         }
     }
 
     /// <summary>
-    /// Stops the running instance of the Legerity Windows Driver process.
+    /// Explicitly stops all Legerity Windows Driver processes started by this helper.
     /// </summary>
     public static void Stop()
     {
-        try
+        lock (HostLock)
         {
-            if (DriverProcess is { HasExited: false })
+            foreach (var host in Hosts.Values)
             {
-                DriverProcess.Kill();
-                DriverProcess.WaitForExit(5000);
+                StopHost(host.Process);
             }
-        }
-        catch
-        {
-            // Best effort cleanup
-        }
-        finally
-        {
-            DriverProcess = null;
+
+            Hosts.Clear();
         }
     }
 
-    private static void WaitForServerReady(int port, TimeSpan timeout)
+    private static void StopHost(Process process)
+    {
+        try
+        {
+            if (!process.HasExited)
+            {
+                process.Kill();
+                process.WaitForExit(5000);
+            }
+        }
+        catch (InvalidOperationException)
+        {
+            // The process may not have started, or may have exited between the check and Kill.
+        }
+        finally
+        {
+            process.Dispose();
+        }
+    }
+
+    private static void WaitForServerReady(Process process, int port, TimeSpan timeout)
     {
         using var httpClient = new HttpClient { Timeout = TimeSpan.FromSeconds(2) };
         var deadline = DateTime.UtcNow + timeout;
 
         while (DateTime.UtcNow < deadline)
         {
+            if (process.HasExited)
+            {
+                throw new WindowsDriverLoadFailedException($"The Legerity Windows Driver exited before becoming ready on port {port} (exit code {process.ExitCode}).");
+            }
+
             try
             {
-                var response = httpClient
+                using var response = httpClient
                     .GetAsync($"http://localhost:{port}/status")
                     .GetAwaiter().GetResult();
 
@@ -99,7 +179,7 @@ public static class LegerityWindowsDriverHelper
                     return;
                 }
             }
-            catch
+            catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
             {
                 // Server not ready yet
             }
@@ -109,6 +189,14 @@ public static class LegerityWindowsDriverHelper
 
         throw new WindowsDriverLoadFailedException(
             $"Legerity Windows Driver did not become ready on port {port} within {timeout.TotalSeconds}s.");
+    }
+
+    internal sealed class Host(int port, Process process)
+    {
+        public int Port { get; } = port;
+        public Process Process { get; } = process;
+        public int Leases { get; set; }
+        public bool StopRequested { get; set; }
     }
 
     private static string ResolveDriverPath()

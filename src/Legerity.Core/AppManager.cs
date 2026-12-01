@@ -11,6 +11,7 @@ using Legerity.Web;
 using Legerity.Windows;
 using Legerity.Windows.Helpers;
 using OpenQA.Selenium;
+using OpenQA.Selenium.Appium;
 using OpenQA.Selenium.Appium.Android;
 using OpenQA.Selenium.Appium.iOS;
 using OpenQA.Selenium.Appium.Windows;
@@ -25,8 +26,9 @@ namespace Legerity;
 /// </summary>
 public static class AppManager
 {
-    private static readonly ConcurrentDictionary<WebDriver, byte> StartedAppsMap = new();
+    private static readonly ConcurrentDictionary<WebDriver, DriverHost> StartedAppsMap = new();
     private static readonly AsyncLocal<WebDriver> CurrentApp = new();
+    private static readonly AsyncLocal<AppScope?> CurrentScope = new();
 
     /// <summary>
     /// Gets the instance of the started Windows application.
@@ -71,8 +73,33 @@ public static class AppManager
     /// </remarks>
     public static WebDriver App
     {
-        get => CurrentApp.Value;
-        set => CurrentApp.Value = value;
+        get => CurrentScope.Value is { } scope ? scope.App : CurrentApp.Value;
+        set
+        {
+            if (CurrentScope.Value is { } scope)
+            {
+                scope.App = value;
+            }
+            else
+            {
+                CurrentApp.Value = value;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Creates an isolated ambient driver scope that child async calls can update.
+    /// </summary>
+    /// <remarks>
+    /// Create a separate scope in each outer test flow before crossing its first async boundary.
+    /// Disposing the scope restores the previous ambient driver; stop the drivers separately.
+    /// </remarks>
+    /// <returns>A scope that restores the previous ambient driver when disposed.</returns>
+    public static IDisposable BeginAppScope()
+    {
+        var scope = new AppScope(CurrentScope.Value);
+        CurrentScope.Value = scope;
+        return scope;
     }
 
     /// <summary>
@@ -112,10 +139,17 @@ public static class AppManager
         int waitUntilRetries = 0)
     {
         WebDriver app = null;
+        LegerityWindowsDriverHelper.Host? windowsHost = null;
+        var usesAppiumHost = false;
+        AppiumOptions? appiumOptions = null;
 
         if (opts is AppiumManagerOptions appiumOpts)
         {
-            appiumOpts.Configure();
+            lock (appiumOpts)
+            {
+                appiumOpts.Configure();
+                appiumOptions = appiumOpts.AppiumOptions;
+            }
         }
 
         try
@@ -158,20 +192,18 @@ public static class AppManager
 
                 case WindowsAppManagerOptions winOpts:
                 {
-                    if (winOpts.LaunchDriver)
+                    var uri = new Uri(winOpts.DriverUri);
+                    if (winOpts.LaunchDriver && !uri.IsLoopback)
                     {
-                        var port = 4723;
-                        if (Uri.TryCreate(winOpts.DriverUri, UriKind.Absolute, out var driverUri))
-                        {
-                            port = driverUri.Port;
-                        }
-
-                        LegerityWindowsDriverHelper.Run(port);
+                        throw new ArgumentException("LaunchDriver requires a loopback driver URI.", nameof(opts));
                     }
 
-                    app = new WindowsDriver(
-                        new Uri(winOpts.DriverUri),
-                        winOpts.AppiumOptions);
+                    if (uri.IsLoopback)
+                    {
+                        windowsHost = LegerityWindowsDriverHelper.Acquire(uri.Port, winOpts.LaunchDriver);
+                    }
+
+                    app = new WindowsDriver(uri, appiumOptions);
 
                     VerifyAppDriver(app, winOpts);
 
@@ -188,11 +220,12 @@ public static class AppManager
                     if (androidOpts.LaunchAppiumServer)
                     {
                         AppiumServerHelper.Run();
+                        usesAppiumHost = true;
                     }
 
                     app = new AndroidDriver(
                         new Uri(androidOpts.DriverUri),
-                        androidOpts.AppiumOptions);
+                        appiumOptions);
 
                     VerifyAppDriver(app, androidOpts);
                     break;
@@ -203,9 +236,10 @@ public static class AppManager
                     if (iosOpts.LaunchAppiumServer)
                     {
                         AppiumServerHelper.Run();
+                        usesAppiumHost = true;
                     }
 
-                    app = new IOSDriver(new Uri(iosOpts.DriverUri), iosOpts.AppiumOptions);
+                    app = new IOSDriver(new Uri(iosOpts.DriverUri), appiumOptions);
 
                     VerifyAppDriver(app, iosOpts);
                     break;
@@ -218,23 +252,41 @@ public static class AppManager
         }
         catch (Exception ex)
         {
-            app?.Quit();
-
-            if (ex is LegerityException le)
+            try
             {
-                throw le;
+                app?.Quit();
+            }
+            finally
+            {
+                if (windowsHost != null)
+                {
+                    LegerityWindowsDriverHelper.Release(windowsHost, true);
+                }
+            }
+
+            if (ex is LegerityException)
+            {
+                throw;
             }
 
             throw new DriverLoadFailedException(opts, ex);
         }
 
-        if (waitUntil != null)
+        StartedAppsMap.TryAdd(app, new DriverHost(windowsHost, usesAppiumHost));
+        try
         {
-            app.WaitUntil(waitUntil, waitUntilTimeout, waitUntilRetries);
+            if (waitUntil != null)
+            {
+                app.WaitUntil(waitUntil, waitUntilTimeout, waitUntilRetries);
+            }
+        }
+        catch
+        {
+            StopApp(app, true);
+            throw;
         }
 
         App = app;
-        StartedAppsMap.TryAdd(app, 0);
         return app;
     }
 
@@ -266,7 +318,7 @@ public static class AppManager
             return;
         }
 
-        if (!StartedAppsMap.TryRemove(app, out _))
+        if (!StartedAppsMap.TryRemove(app, out var host))
         {
             // Already stopped by another thread; skip.
             return;
@@ -281,13 +333,20 @@ public static class AppManager
             // Driver may be in a partially initialized or already-disposed state.
         }
 
-        if (!stopServer)
+        if (ReferenceEquals(App, app))
         {
-            return;
+            App = null;
         }
 
-        LegerityWindowsDriverHelper.Stop();
-        AppiumServerHelper.Stop();
+        if (host.Windows != null)
+        {
+            LegerityWindowsDriverHelper.Release(host.Windows, stopServer);
+        }
+
+        if (stopServer && host.UsesAppium && !StartedAppsMap.Values.Any(driver => driver.UsesAppium))
+        {
+            AppiumServerHelper.Stop();
+        }
     }
 
     /// <summary>
@@ -298,6 +357,21 @@ public static class AppManager
         foreach (WebDriver driver in StartedAppsMap.Keys)
         {
             StopApp(driver);
+        }
+    }
+
+    private sealed record DriverHost(LegerityWindowsDriverHelper.Host? Windows, bool UsesAppium);
+
+    private sealed class AppScope(AppScope? previous) : IDisposable
+    {
+        public WebDriver App { get; set; }
+
+        public void Dispose()
+        {
+            if (ReferenceEquals(CurrentScope.Value, this))
+            {
+                CurrentScope.Value = previous;
+            }
         }
     }
 

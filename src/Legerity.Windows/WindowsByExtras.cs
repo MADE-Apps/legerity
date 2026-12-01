@@ -26,6 +26,6 @@ public static class WindowsByExtras
                 "Cannot find elements with a null automation ID attribute");
         }
 
-        return By.XPath($".//*[@AutomationId='{automationId}']");
+        return ByExtras.Attribute("AutomationId", automationId);
     }
 }

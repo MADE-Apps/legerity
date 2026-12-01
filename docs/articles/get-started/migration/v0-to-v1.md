@@ -43,8 +43,10 @@ RemoteWebElement element = app.FindElement(By.Id("myElement"));
 
 // After
 WebDriver app = AppManager.StartApp(options);
-WebElement element = app.FindElement(By.Id("myElement"));
+IWebElement element = app.FindElement(By.Id("myElement"));
 ```
+
+For an awaited setup helper, use `using var scope = AppManager.BeginAppScope();` in the outer test flow before calling the helper. Drivers returned explicitly still work without an ambient scope. Passing options to `LegerityTestClass.StartApp(options)` now affects only that launch, not the fixture's default `Options`.
 
 For platform-specific drivers, the generic type parameters are gone:
 

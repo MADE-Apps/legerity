@@ -16,7 +16,7 @@ public static class IOSByExtras
     /// <returns>A <see cref="By"/> object the driver can use to find elements.</returns>
     public static By Label(string label)
     {
-        return By.XPath($".//*[@label='{label}']");
+        return ByExtras.Attribute("label", label);
     }
 
     /// <summary>
@@ -26,7 +26,7 @@ public static class IOSByExtras
     /// <returns>A <see cref="By"/> object the driver can use to find elements.</returns>
     public static By PartialLabel(string label)
     {
-        return By.XPath($".//*[contains(@label,'{label}')]");
+        return ByExtras.PartialAttribute("label", label);
     }
 
     /// <summary>
@@ -36,7 +36,7 @@ public static class IOSByExtras
     /// <returns>A <see cref="By"/> object the driver can use to find elements.</returns>
     public static By Value(string value)
     {
-        return By.XPath($".//*[@value='{value}']");
+        return ByExtras.Attribute("value", value);
     }
 
     /// <summary>
@@ -46,6 +46,6 @@ public static class IOSByExtras
     /// <returns>A <see cref="By"/> object the driver can use to find elements.</returns>
     public static By PartialValue(string value)
     {
-        return By.XPath($".//*[contains(@value,'{value}')]");
+        return ByExtras.PartialAttribute("value", value);
     }
 }

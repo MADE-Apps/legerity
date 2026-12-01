@@ -74,7 +74,7 @@ public class SamplePage : BasePage
 {
     protected override By Trait => By.TagName("h1");
 
-    public WebElement Heading => App.FindElement(Trait);
+    public IWebElement Heading => App.FindElement(Trait);
 }
 ```
 

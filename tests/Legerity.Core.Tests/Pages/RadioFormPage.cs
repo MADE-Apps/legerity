@@ -23,6 +23,8 @@ internal sealed class RadioFormPage(WebDriver app) : BasePage(app, BaseTestClass
           <label><input type="radio" name="platform" value="Android">Android</label>
           <label><input type="radio" name="platform" value="iOS">iOS</label>
         </form>
+        <section id="quoted-local"><button id="quoted-target" data-label="Pat's &quot;test&quot; button">Pat's "test" button</button></section>
+        <section><button id="quoted-outside" data-label="Pat's &quot;test&quot; button">Pat's "test" button</button></section>
         """);
 
     protected override By Trait => By.Id("language-form");

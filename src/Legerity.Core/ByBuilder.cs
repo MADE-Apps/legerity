@@ -143,7 +143,7 @@ public class ByBuilder : By
     /// <returns>This builder instance for chaining.</returns>
     public ByBuilder HasAttribute(string attributeName, string attributeValue)
     {
-        this.constraints.Add(By.XPath($".//*[@{attributeName}='{attributeValue}']"));
+        this.constraints.Add(ByExtras.Attribute(attributeName, attributeValue));
         return this;
     }
 
@@ -155,7 +155,7 @@ public class ByBuilder : By
     /// <returns>This builder instance for chaining.</returns>
     public ByBuilder HasPartialAttribute(string attributeName, string partialValue)
     {
-        this.constraints.Add(By.XPath($".//*[contains(@{attributeName},'{partialValue}')]"));
+        this.constraints.Add(ByExtras.PartialAttribute(attributeName, partialValue));
         return this;
     }
 

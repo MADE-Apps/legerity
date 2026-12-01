@@ -20,7 +20,6 @@ namespace Legerity;
 /// </summary>
 public abstract class LegerityTestClass
 {
-    private static readonly AsyncLocal<WebDriver> CurrentApp = new();
     private readonly ConcurrentBag<WebDriver> apps = new();
 
     /// <summary>
@@ -52,11 +51,7 @@ public abstract class LegerityTestClass
     /// This property is thread-safe and returns the driver for the current test execution context,
     /// making it safe for use in parallelized test runs.
     /// </remarks>
-    protected static WebDriver App
-    {
-        get => CurrentApp.Value;
-        private set => CurrentApp.Value = value;
-    }
+    protected static WebDriver App => AppManager.App;
 
     /// <summary>
     /// Gets the instances of all started applications across this fixture.
@@ -102,7 +97,7 @@ public abstract class LegerityTestClass
     /// <param name="options">
     /// The optional options to configure the driver with.
     /// <para>
-    /// Settings this will override the <see cref="Options"/> if previously set.
+    /// These options apply only to this launch and do not change the fixture defaults in <see cref="Options"/>.
     /// </para>
     /// </param>
     /// <param name="waitUntil">
@@ -128,15 +123,10 @@ public abstract class LegerityTestClass
         TimeSpan? waitUntilTimeout = default,
         int waitUntilRetries = 0)
     {
-        if (options != default && this.Options != options)
-        {
-            this.Options = options;
-        }
+        var launchOptions = options ?? this.Options;
+        this.CheckAppExclusions(launchOptions);
 
-        this.CheckAppExclusions();
-
-        WebDriver app = AppManager.StartApp(this.Options, waitUntil, waitUntilTimeout, waitUntilRetries);
-        App = app;
+        WebDriver app = AppManager.StartApp(launchOptions, waitUntil, waitUntilTimeout, waitUntilRetries);
         this.apps.Add(app);
         return app;
     }
@@ -216,9 +206,9 @@ public abstract class LegerityTestClass
         _ => null,
     };
 
-    private void CheckAppExclusions()
+    private void CheckAppExclusions(AppManagerOptions options)
     {
-        string appId = ResolveAppIdentifier(this.Options);
+        string appId = ResolveAppIdentifier(options);
         if (string.IsNullOrEmpty(appId))
         {
             return;

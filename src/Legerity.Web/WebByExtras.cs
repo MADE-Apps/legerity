@@ -16,7 +16,7 @@ public static class WebByExtras
     /// <returns>A <see cref="By"/> object the driver can use to find elements.</returns>
     public static By InputType(string inputType)
     {
-        return By.XPath($".//input[@type='{inputType}']");
+        return new ByAll(By.TagName("input"), ByExtras.Attribute("type", inputType));
     }
 
     /// <summary>

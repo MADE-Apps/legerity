@@ -76,7 +76,7 @@ Builder methods: `.TagName()`, `.Id()`, `.ClassName()`, `.CssSelector()`, `.XPat
 ```csharp
 // Before
 page.FindElement(new ByAll(By.TagName("button"), ByExtras.Text("Accept")));
-page.FindElements(new ByNested(By.TagName("form"), By.XPath("//input[@type='radio']")));
+page.FindElements(new ByNested(By.TagName("form"), By.XPath(".//input[@type='radio']")));
 
 // After - simple
 page.FindElement(By.TagName("button").WithText("Accept"));
@@ -94,10 +94,11 @@ page.FindElement(By.TagName("form")
 
 #### Thread-Safe Driver Lifecycle
 
-- **`AppManager.App`** now uses `AsyncLocal<WebDriver>` instead of a static property. Each test execution context gets its own driver reference, preventing parallel tests from overwriting each other's drivers.
-- **`AppManager.StartedApps`** now uses `ConcurrentDictionary` instead of `List<WebDriver>` for thread-safe access.
+- **`AppManager.App`** is scoped to the current execution context. Call `AppManager.BeginAppScope()` in the outer test flow when driver setup occurs in an awaited helper.
+- **`AppManager.Apps`** tracks running drivers through a concurrent dictionary.
 - **`AppManager.StopApp()`** now uses `TryRemove` for idempotent cleanup. Only the first caller to remove a driver will call `Quit()`, preventing `ObjectDisposedException` when multiple threads attempt cleanup.
-- **`LegerityTestClass.App`** now uses `AsyncLocal<WebDriver>` for thread-safe per-test driver isolation.
+- **`LegerityTestClass.App`** uses the same ambient driver as parameterless page objects. Explicit launch options no longer overwrite the defaults on a fixture shared by parallel tests.
+- **Automatically launched Windows hosts** are tracked separately per port and remain running while another session uses them.
 - **`LegerityTestClass.apps`** now uses `ConcurrentBag<WebDriver>` for thread-safe collection access.
 
 #### Resilient Driver Disposal

@@ -14,6 +14,23 @@ namespace Legerity.Core.Tests.Tests;
 internal class ByExtensionsTests : BaseTestClass
 {
     [Test]
+    public void ShouldMatchQuotedTextAndAttributesOnlyWithinTheParent()
+    {
+        var page = this.StartRadioForm();
+        const string label = "Pat's \"test\" button";
+        var parent = By.Id("quoted-local");
+
+        var exact = page.FindElements(parent.ThenFind(By.TagName("button").WithText(label).WithAttribute("data-label", label)));
+        var partial = page.FindElements(parent.ThenFind(by => by
+            .TagName("button")
+            .HasPartialText("Pat's \"test\"")
+            .HasPartialAttribute("data-label", "Pat's \"test\"")));
+
+        exact.Select(element => element.GetDomAttribute("id")).ShouldBe(["quoted-target"]);
+        partial.Select(element => element.GetDomAttribute("id")).ShouldBe(["quoted-target"]);
+    }
+
+    [Test]
     public void ShouldFindElementWithText()
     {
         // Arrange

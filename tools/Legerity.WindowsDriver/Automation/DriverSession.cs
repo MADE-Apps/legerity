@@ -88,6 +88,7 @@ public sealed class DriverSession : IDisposable
     private static Application LaunchStoreApp(string appId, string? arguments)
     {
         const int viewExiting = unchecked((int)0x8000001B);
+        const int activationInterrupted = unchecked((int)0x80040904);
         const int activationInProgress = unchecked((int)0x80040905);
         var retryTime = Stopwatch.StartNew();
         while (true)
@@ -97,7 +98,7 @@ public sealed class DriverSession : IDisposable
                 return Application.LaunchStoreApp(appId, arguments);
             }
             catch (Exception ex) when (retryTime.Elapsed < TimeSpan.FromSeconds(5) &&
-                ex.HResult is viewExiting or activationInProgress)
+                ex.HResult is viewExiting or activationInterrupted or activationInProgress)
             {
                 // A just-closed Store app can still be deactivating when the next session starts.
                 Thread.Sleep(125);

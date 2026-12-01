@@ -83,8 +83,17 @@ jobs:
     - name: Test Web with Selenium
       run: dotnet test tests/Legerity.Web.Tests --configuration $env:BUILD_CONFIG --no-build --no-restore -- NUnit.NumberOfTestWorkers=2
 
-  publish:
+  windows-driver:
     needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: write
+    uses: ./.github/workflows/windows-driver.yml
+    with:
+      publish-release: true
+
+  publish:
+    needs: [build, windows-driver]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: windows-latest
 

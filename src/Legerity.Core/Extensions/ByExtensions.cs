@@ -36,7 +36,6 @@ public static class ByExtensions
     /// <returns>A <see cref="ByBuilder"/> that finds elements matching all constraints.</returns>
     public static ByBuilder That(this By by, Action<ByBuilder> configure)
     {
-        _ = new ByBuilder(by);
         var additional = new ByBuilder();
         configure(additional);
         return new ByBuilder(new ByAll(by, additional));
@@ -89,7 +88,7 @@ public static class ByExtensions
     /// <returns>A <see cref="ByAll"/> locator matching both the original locator and the attribute value.</returns>
     public static By WithAttribute(this By by, string attributeName, string attributeValue)
     {
-        return new ByAll(by, By.XPath($".//*[@{attributeName}='{attributeValue}']"));
+        return new ByAll(by, ByExtras.Attribute(attributeName, attributeValue));
     }
 
     /// <summary>
@@ -101,7 +100,7 @@ public static class ByExtensions
     /// <returns>A <see cref="ByAll"/> locator matching both the original locator and the partial attribute value.</returns>
     public static By WithPartialAttribute(this By by, string attributeName, string partialValue)
     {
-        return new ByAll(by, By.XPath($".//*[contains(@{attributeName},'{partialValue}')]"));
+        return new ByAll(by, ByExtras.PartialAttribute(attributeName, partialValue));
     }
 
     /// <summary>

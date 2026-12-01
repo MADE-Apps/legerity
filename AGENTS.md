@@ -32,7 +32,7 @@ dotnet build src/Legerity.sln --configuration Release
 dotnet publish tools/Legerity.WindowsDriver/Legerity.WindowsDriver.csproj --configuration Release --runtime win-x64 -p:PublishSingleFile=true --self-contained
 ```
 
-Versioning is derived from git tags (`v*`) via `build/GetBuildVersion.psm1`. NuGet publish is triggered only by pushing a `v*` tag to `main`.
+Versioning is derived from `vMAJOR.MINOR.PATCH` tags (optionally with a SemVer prerelease) via `build/GetBuildVersion.psm1`. A tag release builds the solution, runs browser and native Windows smoke tests, and gates NuGet publishing on their success.
 
 ## Development Workflow
 

@@ -1,6 +1,7 @@
 namespace Legerity.WindowsDriver.Automation;
 
-using System.Text.RegularExpressions;
+using System.Globalization;
+using System.Text;
 using FlaUI.Core.AutomationElements;
 using FlaUI.Core.Conditions;
 using FlaUI.Core.Definitions;
@@ -106,6 +107,13 @@ public static partial class CssSelectorTranslator
         for (int i = 0; i < selector.Length; i++)
         {
             char c = selector[i];
+            if (c == '\\')
+            {
+                ReadEscape(selector, ref i);
+                i--;
+                continue;
+            }
+
             if (inQuote)
             {
                 if (c == quoteChar)
@@ -218,6 +226,12 @@ public static partial class CssSelectorTranslator
         while (i < selector.Length)
         {
             char c = selector[i];
+
+            if (c == '\\')
+            {
+                ReadEscape(selector, ref i);
+                continue;
+            }
 
             if (inQuote)
             {
@@ -384,7 +398,7 @@ public static partial class CssSelectorTranslator
                 parts.IsUniversal = true;
                 i++;
             }
-            else if (char.IsLetterOrDigit(c) || c == '_' || c == '-')
+            else if (IsIdentifierCharacter(c) || c == '\\')
             {
                 // Tag name -> ControlType
                 var tagName = ReadIdentifier(selector, ref i);
@@ -402,13 +416,54 @@ public static partial class CssSelectorTranslator
 
     private static string ReadIdentifier(string selector, ref int i)
     {
-        int start = i;
-        while (i < selector.Length && (char.IsLetterOrDigit(selector[i]) || selector[i] == '_' || selector[i] == '-'))
+        var value = new StringBuilder();
+        while (i < selector.Length)
+        {
+            if (selector[i] == '\\')
+            {
+                value.Append(ReadEscape(selector, ref i));
+            }
+            else if (IsIdentifierCharacter(selector[i]))
+            {
+                value.Append(selector[i++]);
+            }
+            else
+            {
+                break;
+            }
+        }
+
+        return value.ToString();
+    }
+
+    private static bool IsIdentifierCharacter(char c) => char.IsLetterOrDigit(c) || c is '_' or '-';
+
+    private static string ReadEscape(string selector, ref int i)
+    {
+        i++;
+        if (i == selector.Length)
+        {
+            throw new WebDriverException(WebDriverErrors.InvalidSelector, "A CSS escape is missing its value.", 400);
+        }
+
+        var start = i;
+        while (i < selector.Length && i - start < 6 && Uri.IsHexDigit(selector[i]))
         {
             i++;
         }
 
-        return selector[start..i];
+        if (i == start)
+        {
+            return selector[i++].ToString();
+        }
+
+        var scalar = int.Parse(selector.AsSpan(start, i - start), NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture);
+        if (i < selector.Length && char.IsWhiteSpace(selector[i]))
+        {
+            i++;
+        }
+
+        return scalar != 0 && Rune.IsValid(scalar) ? char.ConvertFromUtf32(scalar) : "\uFFFD";
     }
 
     /// <summary>
@@ -416,20 +471,17 @@ public static partial class CssSelectorTranslator
     /// </summary>
     private static string ReadEscapedString(string selector, ref int i, char quote)
     {
-        var sb = new System.Text.StringBuilder();
+        var sb = new StringBuilder();
         while (i < selector.Length && selector[i] != quote)
         {
-            if (selector[i] == '\\' && i + 1 < selector.Length)
+            if (selector[i] == '\\')
             {
-                i++; // skip backslash
-                sb.Append(selector[i]); // append the escaped character as-is
+                sb.Append(ReadEscape(selector, ref i));
             }
             else
             {
-                sb.Append(selector[i]);
+                sb.Append(selector[i++]);
             }
-
-            i++;
         }
 
         return sb.ToString();
