@@ -2,11 +2,11 @@
 // See the LICENSE file in the project root for more information.
 
 using System.Globalization;
-using Legerity.Exceptions;
 using Legerity.Extensions;
 using Legerity.Windows.Extensions;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Appium;
+using OpenQA.Selenium.Support.UI;
 
 namespace Legerity.Windows.Elements.Core;
 /// <summary>
@@ -14,7 +14,8 @@ namespace Legerity.Windows.Elements.Core;
 /// </summary>
 public class CalendarDatePicker : WindowsElementWrapper
 {
-    private readonly By calendarViewLocator = WindowsByExtras.AutomationId("CalendarView");
+    private readonly By calendarViewLocator = MobileBy.AccessibilityId("CalendarView");
+    private HashSet<AppiumElement>? visibleCalendarsBeforeClick;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="CalendarDatePicker"/> class.
@@ -28,10 +29,24 @@ public class CalendarDatePicker : WindowsElementWrapper
     }
 
     /// <summary>
-    /// Gets the element associated with the calendar flyout.
+    /// Gets the calendar flyout opened by <see cref="Click"/> on this picker.
     /// </summary>
     /// <exception cref="NoSuchElementException">Thrown when no element matches the expected locator.</exception>
-    public virtual CalendarView CalendarViewFlyout => this.Driver.FindElement(this.calendarViewLocator);
+    /// <exception cref="InvalidElementStateException">Thrown when multiple new calendars are visible.</exception>
+    public virtual CalendarView CalendarViewFlyout => this.FindCalendarViewFlyout();
+
+    /// <summary>
+    /// Opens the calendar flyout and records existing calendars so it can identify the calendar that appears.
+    /// </summary>
+    public override void Click()
+    {
+        var element = this.Element;
+        this.visibleCalendarsBeforeClick = null;
+        var before = this.GetVisibleCalendars(this.Driver).ToHashSet();
+        base.Click();
+        this.visibleCalendarsBeforeClick = before;
+        GC.KeepAlive(element);
+    }
 
     /// <summary>
     /// Gets the value of the calendar date picker.
@@ -64,15 +79,46 @@ public class CalendarDatePicker : WindowsElementWrapper
     /// <param name="date">The date to set to.</param>
     /// <exception cref="InvalidElementStateException">Thrown when an element is not enabled.</exception>
     /// <exception cref="StaleElementReferenceException">Thrown when an element is no longer valid in the document DOM.</exception>
-    /// <exception cref="ElementNotShownException">Thrown when an element is not shown for the expected locator.</exception>
     /// <exception cref="NoSuchElementException">Thrown when no element matches the expected locator.</exception>
     public virtual void SetDate(DateTime date)
     {
+        var element = this.Element;
         this.Click();
-
-        this.VerifyDriverElementShown(this.calendarViewLocator, TimeSpan.FromSeconds(2));
-
         this.CalendarViewFlyout.SetDate(date);
+        GC.KeepAlive(element);
+    }
+
+    private CalendarView FindCalendarViewFlyout()
+    {
+        var before = this.visibleCalendarsBeforeClick ??
+            throw new NoSuchElementException("Open this CalendarDatePicker before looking up its calendar flyout.");
+        var driver = this.Driver;
+        var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(2));
+        wait.Message = "No new calendar became visible after opening this CalendarDatePicker.";
+        try
+        {
+            return wait.Until(_ =>
+            {
+                var candidates = this.GetVisibleCalendars(driver).Except(before).Take(2).ToArray();
+                if (candidates.Length > 1)
+                {
+                    throw new InvalidElementStateException("Multiple calendars appeared after opening this CalendarDatePicker.");
+                }
+
+                return candidates.SingleOrDefault();
+            });
+        }
+        catch (WebDriverTimeoutException exception)
+        {
+            throw new NoSuchElementException(wait.Message, exception);
+        }
+    }
+
+    private IEnumerable<AppiumElement> GetVisibleCalendars(IWebDriver driver)
+    {
+        return driver.FindElements(this.calendarViewLocator)
+            .OfType<AppiumElement>()
+            .Where(item => item.GetAttribute("ClassName") == "CalendarView" && item.Displayed);
     }
 
     private DateTime? GetSelectedDate()

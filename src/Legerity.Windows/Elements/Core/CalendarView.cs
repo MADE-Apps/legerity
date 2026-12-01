@@ -100,6 +100,7 @@ public class CalendarView : WindowsElementWrapper
     /// <exception cref="NoSuchElementException">Thrown when no element matches the expected locator.</exception>
     public void SetDate(DateTime date)
     {
+        var element = this.Element;
         var expectedDay = date.ToString("%d");
 
         var currentHeader = this.HeaderButton.GetName();
@@ -123,8 +124,9 @@ public class CalendarView : WindowsElementWrapper
         }
 
         AppiumElement item = this.Days.FirstOrDefault(
-            element => element.GetName().Equals(expectedDay, StringComparison.CurrentCultureIgnoreCase)) ?? throw new NoSuchElementException($"Unable to find day {expectedDay} in the current view.");
+            day => day.GetName().Equals(expectedDay, StringComparison.CurrentCultureIgnoreCase)) ?? throw new NoSuchElementException($"Unable to find day {expectedDay} in the current view.");
         item.Click();
+        GC.KeepAlive(element);
     }
 
     private DateTime GetCurrentViewDate(string currentHeader)
