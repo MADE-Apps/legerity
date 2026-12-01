@@ -42,7 +42,19 @@ internal sealed class PointerActions
                 switch (action!.Type)
                 {
                     case "pointerMove":
-                        Mouse.Position = GetPosition(session, action);
+                        if (pressedButtons.Count == 0 && session.RootElement is Window window)
+                        {
+                            window.Focus();
+                        }
+
+                        var target = GetPosition(session, action);
+                        Mouse.Position = target;
+                        if (Mouse.Position != target)
+                        {
+                            throw new WebDriverException(WebDriverErrors.ElementNotInteractable,
+                                $"Could not move the cursor to screen position ({target.X}, {target.Y}). An unlocked interactive desktop is required.", 400);
+                        }
+
                         break;
                     case "pointerDown":
                         ChangeButtonState(GetButton(action.Button), true);

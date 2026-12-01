@@ -29,6 +29,7 @@ internal class WindowsDriverSmokeTests : BaseTestClass
         $button = New-Object System.Windows.Forms.Button
         $button.Top = 40
         $button.Text = 'Commit'
+        $button.Add_MouseDown({ $field.Text = 'Pressed' })
         $button.Add_Click({ $field.Text = 'Clicked' })
         $form.Controls.Add($button)
         [System.Windows.Forms.Application]::Run($form)
@@ -79,17 +80,20 @@ internal class WindowsDriverSmokeTests : BaseTestClass
 
             launched.FindElement(input).Text.ShouldBe("Native UIA");
             var commit = launched.FindElement(By.Name("Commit"));
+            var inputWait = new WebDriverWait(windows, TimeSpan.FromSeconds(8));
             new Actions(windows).ClickAndHold(commit).Perform();
             try
             {
-                nativeInput.Text.ShouldBe("Native UIA");
+                inputWait.Message = "The native button never received mouse down.";
+                inputWait.Until(_ => nativeInput.Text == "Pressed");
             }
             finally
             {
                 windows.ResetInputState();
             }
 
-            new WebDriverWait(windows, TimeSpan.FromSeconds(8)).Until(_ => nativeInput.Text == "Clicked");
+            inputWait.Message = "The native button never received a click after input state was reset.";
+            inputWait.Until(_ => nativeInput.Text == "Clicked");
         }
         finally
         {
