@@ -21,6 +21,7 @@ internal class WindowsDriverSmokeTests : BaseTestClass
         $form = New-Object System.Windows.Forms.Form
         $form.Text = 'Legerity Windows Driver smoke test'
         $form.TopMost = $true
+        $form.Add_Shown({ $form.Activate() })
         $field = New-Object System.Windows.Forms.TextBox
         $field.Text = 'Native UIA'
         $field.AccessibleName = '1 Native Editor'
@@ -88,7 +89,7 @@ internal class WindowsDriverSmokeTests : BaseTestClass
                 windows.ResetInputState();
             }
 
-            new WebDriverWait(windows, ImplicitWait).Until(_ => nativeInput.Text == "Clicked");
+            new WebDriverWait(windows, TimeSpan.FromSeconds(8)).Until(_ => nativeInput.Text == "Clicked");
         }
         finally
         {

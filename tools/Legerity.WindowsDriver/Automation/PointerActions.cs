@@ -2,6 +2,7 @@ namespace Legerity.WindowsDriver.Automation;
 
 using System.Drawing;
 using System.Text.Json;
+using FlaUI.Core.AutomationElements;
 using FlaUI.Core.Input;
 using Legerity.WindowsDriver.Exceptions;
 using Legerity.WindowsDriver.Models;
@@ -57,7 +58,7 @@ internal sealed class PointerActions
                 }
             }
         }
-        catch (OperationCanceledException)
+        catch
         {
             Release();
             throw;
@@ -122,8 +123,14 @@ internal sealed class PointerActions
         if (action.Origin.ValueKind == JsonValueKind.Object)
         {
             var id = action.Origin.GetProperty(ElementKey).GetString()!;
-            var bounds = session.GetElement(id).BoundingRectangle;
-            return new Point(bounds.Left + bounds.Width / 2 + action.X!.Value, bounds.Top + bounds.Height / 2 + action.Y!.Value);
+            var element = session.GetElement(id);
+            if (!element.TryGetClickablePoint(out var center))
+            {
+                var bounds = element.BoundingRectangle;
+                center = new Point(bounds.Left + bounds.Width / 2, bounds.Top + bounds.Height / 2);
+            }
+
+            return new Point(center.X + action.X!.Value, center.Y + action.Y!.Value);
         }
 
         if (action.Origin.ValueKind == JsonValueKind.String && action.Origin.GetString() == "pointer")

@@ -6,6 +6,7 @@
     <Description>A W3C WebDriver protocol server for native Windows UI Automation testing</Description>
     <RootNamespace>Legerity.WindowsDriver</RootNamespace>
     <AssemblyName>Legerity.WindowsDriver</AssemblyName>
+    <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
   </PropertyGroup>
 
   <ItemGroup>
