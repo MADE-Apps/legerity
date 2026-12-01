@@ -2,8 +2,11 @@
 // See the LICENSE file in the project root for more information.
 
 using System.Text;
+using Legerity.Windows.Elements.Core;
+using Legerity.Windows.Extensions;
 using Legerity.Windows.Helpers;
 using OpenQA.Selenium;
+using OpenQA.Selenium.Appium;
 using OpenQA.Selenium.Appium.Windows;
 using OpenQA.Selenium.Interactions;
 using OpenQA.Selenium.Support.UI;
@@ -134,6 +137,54 @@ internal class WindowsDriverSmokeTests : BaseTestClass
             {
                 TestContext.Out.WriteLine(File.ReadAllText(trace));
             }
+        }
+    }
+
+    [Test]
+    public void ShouldSelectListItemsByExactAndPartialName()
+    {
+        const string fixture = """
+            $ErrorActionPreference = 'Stop'
+            Add-Type -AssemblyName PresentationFramework
+            $list = [System.Windows.Controls.ListBox]::new()
+            [System.Windows.Automation.AutomationProperties]::SetAutomationId($list, 'ColorList')
+            foreach ($color in 'Red', 'Green', 'Blue') {
+                $item = [System.Windows.Controls.ListBoxItem]::new()
+                $item.Content = $color
+                [System.Windows.Automation.AutomationProperties]::SetName($item, $color)
+                [void] $list.Items.Add($item)
+            }
+            $window = [System.Windows.Window]::new()
+            $window.Title = 'Legerity ListBox fixture'
+            $window.Content = $list
+            [void] $window.ShowDialog()
+            """;
+
+        var executable = Path.Combine(Environment.SystemDirectory, @"WindowsPowerShell\v1.0\powershell.exe");
+        var command = Convert.ToBase64String(Encoding.Unicode.GetBytes(fixture));
+        var app = this.StartApp(new WindowsAppManagerOptions(executable,
+            ("appArguments", $"-NoProfile -STA -EncodedCommand {command}"))
+        {
+            DriverUri = DriverUri,
+            LaunchDriver = true,
+            ImplicitWait = ImplicitWait,
+        });
+
+        try
+        {
+            var element = app.FindElement(MobileBy.AccessibilityId("ColorList")).ShouldBeOfType<AppiumElement>();
+            var list = new ListBox(element);
+
+            list.ClickItem("Red");
+            list.SelectedItem.VerifyNameOrAutomationIdEquals("Red").ShouldBeTrue();
+            list.ClickItemByPartialName("Gre");
+            list.SelectedItem.VerifyNameOrAutomationIdEquals("Green").ShouldBeTrue();
+
+            GC.KeepAlive(element);
+        }
+        finally
+        {
+            this.StopApp(app, true);
         }
     }
 

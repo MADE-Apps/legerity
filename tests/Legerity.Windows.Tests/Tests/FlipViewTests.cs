@@ -19,14 +19,13 @@ internal class FlipViewTests : BaseTestClass
         // Arrange
         WebDriver app = this.StartApp();
         FlipViewPage flipViewPage = new HomePage(app).NavigateTo<FlipViewPage>("FlipView").SelectXamlFlipViewItemByIndex(1);
-        var selectedItem = flipViewPage.XamlFlipView.SelectedIndex;
-        var expected = selectedItem + 1;
+        flipViewPage.XamlFlipView.SelectedIndex.ShouldBe(1);
 
         // Act
         flipViewPage.SelectNextXamlFlipViewItem();
 
         // Assert
-        flipViewPage.XamlFlipView.SelectedIndex.ShouldBe(expected);
+        flipViewPage.XamlFlipView.SelectedIndex.ShouldBe(2);
     }
 
     [Test]
@@ -35,14 +34,13 @@ internal class FlipViewTests : BaseTestClass
         // Arrange
         WebDriver app = this.StartApp();
         FlipViewPage flipViewPage = new HomePage(app).NavigateTo<FlipViewPage>("FlipView").SelectXamlFlipViewItemByIndex(1);
-        var selectedItem = flipViewPage.XamlFlipView.SelectedIndex;
-        var expected = selectedItem - 1;
+        flipViewPage.XamlFlipView.SelectedIndex.ShouldBe(1);
 
         // Act
         flipViewPage.SelectPreviousXamlFlipViewItem();
 
         // Assert
-        flipViewPage.XamlFlipView.SelectedIndex.ShouldBe(expected);
+        flipViewPage.XamlFlipView.SelectedIndex.ShouldBe(0);
     }
 
     [Test]

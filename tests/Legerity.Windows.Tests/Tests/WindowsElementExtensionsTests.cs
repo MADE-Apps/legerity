@@ -51,7 +51,7 @@ internal class WindowsElementExtensionsTests : BaseTestClass
         GridView itemGridView = app.FindElement(WindowsByExtras.AutomationId(GetHomeLocators(app).GridId));
 
         // Act
-        var success = itemGridView.TryWaitUntil(gridView => gridView.IsVisible);
+        var success = itemGridView.TryWaitUntil(gridView => gridView.IsVisible, ImplicitWait);
 
         // Assert
         success.ShouldBeTrue();

@@ -84,6 +84,7 @@ Deleting the last session does not stop the server. Stop a manually launched ser
 - **Clear** - Clear text fields.
 - **Text** - Read element text content.
 - **Attributes** - Read UI Automation properties (Name, AutomationId, Value.Value, etc.).
+- **Password boxes** - Use the reveal button to change the visual display. UI Automation may still report masked characters while it is held; do not rely on retrieving plaintext.
 - **Displayed/Enabled/Selected** - Check element state.
 - **Rect** - Get element bounding rectangle.
 - **Pointer actions** - Move, press, and release one mouse pointer, including click-and-hold. Touch, pen, and multi-source sequences are not supported.

@@ -1,5 +1,6 @@
 using Legerity.Windows.Tests.Pages;
 using OpenQA.Selenium;
+using OpenQA.Selenium.Support.UI;
 using Shouldly;
 
 namespace Legerity.Windows.Tests.Tests;
@@ -19,10 +20,11 @@ internal class PasswordBoxTests : BaseTestClass
         WebDriver app = this.StartApp();
         PasswordBoxPage passwordBoxPage = new HomePage(app).NavigateTo<PasswordBoxPage>("PasswordBox");
 
-        const string input = "sample-value";
+        const string input = "password";
         var passwordBox = passwordBoxPage.PasswordBox;
 
         passwordBox.SetText(input);
+        new WebDriverWait(app, ImplicitWait).Until(_ => passwordBox.Password.Length == input.Length);
         AssertMasked(passwordBox.Password);
         passwordBox.RevealPassword();
         try

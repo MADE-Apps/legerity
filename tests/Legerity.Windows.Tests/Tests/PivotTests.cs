@@ -19,12 +19,17 @@ internal class PivotTests : BaseTestClass
         // Arrange
         WebDriver app = this.StartApp();
         PivotPage pivotPage = new HomePage(app).NavigateTo<PivotPage>("Pivot");
+        const string header = "Flagged";
+        const string contentName = "flagged emails go here.";
+        var exactName = pivotPage.EmailPivot.Items.Any(item => item.VerifyNameOrAutomationIdEquals(header))
+            ? header
+            : contentName;
 
         // Act
-        pivotPage.ClickEmailTab("Flagged");
+        pivotPage.ClickEmailTab(exactName);
 
         // Assert
-        pivotPage.EmailPivot.SelectedItem.VerifyNameOrAutomationIdContains("Flagged").ShouldBeTrue();
+        pivotPage.EmailPivot.SelectedItem.VerifyNameOrAutomationIdEquals(exactName).ShouldBeTrue();
     }
 
     [Test]
