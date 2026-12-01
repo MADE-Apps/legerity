@@ -1,3 +1,5 @@
+using Legerity.Windows.Elements.Core;
+using Legerity.Windows.Extensions;
 using Legerity.Windows.Tests.Pages;
 using OpenQA.Selenium.Appium;
 using OpenQA.Selenium.Support.UI;
@@ -9,7 +11,7 @@ namespace Legerity.Windows.Tests.Tests;
 internal sealed class CalendarDatePickerProbeTests(AppManagerOptions options) : BaseTestClass(options)
 {
     [Test]
-    public void ShouldObserveTheNewCalendarWhenAnInlineCalendarHasTheSameId()
+    public void ShouldSelectThePopupDateWithoutChangingAnotherCalendarWithTheSameId()
     {
         var app = this.StartApp();
         var page = new HomePage(app).NavigateTo<CalendarDatePickerPage>("CalendarDatePicker");
@@ -19,21 +21,37 @@ internal sealed class CalendarDatePickerProbeTests(AppManagerOptions options) : 
         {
             TestContext.Out.WriteLine($"Before click: {calendar.GetAttribute("CalendarProbeAncestry")}; displayed={calendar.Displayed}; runtime={calendar.GetAttribute("RuntimeId")}");
         }
-        before.Count.ShouldBe(1);
-        var inline = before[0];
-        var picker = page.CalendarDatePicker;
-        var root = picker.Element;
-        picker.Click();
+        var inline = before.Single(calendar => calendar.GetAttribute("ClassName") == "CalendarView");
+        var inlineCalendar = new CalendarView((AppiumElement)inline);
+        inlineCalendar.Days.Count(day => day.IsSelected()).ShouldBe(0);
+        var root = page.CalendarDatePicker.Element;
+        var picker = new InspectCalendarDatePicker(root, id);
+        var expected = DateTime.Today.AddDays(1);
+        picker.SetDate(expected);
 
-        new WebDriverWait(app, ImplicitWait).Until(_ => app.FindElements(id).Count == 2);
-        foreach (var calendar in app.FindElements(id))
-        {
-            TestContext.Out.WriteLine($"After click: {calendar.GetAttribute("CalendarProbeAncestry")}; displayed={calendar.Displayed}; runtime={calendar.GetAttribute("RuntimeId")}");
-        }
-
-        var oldTarget = app.FindElement(WindowsByExtras.AutomationId("CalendarView"));
-        TestContext.Out.WriteLine($"Original target: {oldTarget.GetAttribute("CalendarProbeAncestry")}");
-        oldTarget.ShouldBe(inline);
+        page.CalendarDatePicker.SelectedDate.ShouldBe(expected);
+        inlineCalendar.Days.Count(day => day.IsSelected()).ShouldBe(0);
+        GC.KeepAlive(inline);
         GC.KeepAlive(root);
+    }
+
+    private sealed class InspectCalendarDatePicker(AppiumElement element, OpenQA.Selenium.By id) : CalendarDatePicker(element)
+    {
+        public override CalendarView CalendarViewFlyout
+        {
+            get
+            {
+                new WebDriverWait(this.Driver, TimeSpan.FromSeconds(4)).Until(_ =>
+                    this.Driver.FindElements(id).Count(calendar => calendar.GetAttribute("ClassName") == "CalendarView") == 2);
+                foreach (var calendar in this.Driver.FindElements(id))
+                {
+                    TestContext.Out.WriteLine($"After click: {calendar.GetAttribute("CalendarProbeAncestry")}; displayed={calendar.Displayed}; runtime={calendar.GetAttribute("RuntimeId")}");
+                }
+
+                var legacy = this.Driver.FindElement(WindowsByExtras.AutomationId("CalendarView"));
+                TestContext.Out.WriteLine($"Original target: {legacy.GetAttribute("CalendarProbeAncestry")}");
+                return base.CalendarViewFlyout;
+            }
+        }
     }
 }

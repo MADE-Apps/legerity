@@ -76,6 +76,7 @@ $driverDir = Join-Path $env:RUNNER_TEMP 'flipview-probe-driver'
 $fixtureFilter = 'FullyQualifiedName~Microsoft.WinUI3ControlsGallery'
 $batches = @(
     @{ Suite = 'Windows'; Name = 'calendar-popup-topology'; Classes = 'CalendarDatePickerProbe'; Limit = 100; Expected = 1 }
+    @{ Suite = 'Windows'; Name = 'calendar-with-inline'; Classes = 'CalendarDatePicker'; Limit = 140; Expected = 3 }
     @{ Suite = 'Windows'; Name = 'datepicker-accept'; Classes = 'DatePicker'; Limit = 120; Expected = 5 }
 )
 New-Item $evidence -ItemType Directory | Out-Null
