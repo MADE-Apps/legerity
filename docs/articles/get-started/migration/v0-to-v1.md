@@ -165,15 +165,13 @@ WebAppDriverType.Safari
 WebAppDriverType.Edge  // Chromium-based by default
 ```
 
-## 9. Remove references to dropped packages
+## 9. Choose a migration path for retired Windows wrappers
 
-The following packages have been removed in v1.0. Uninstall them from your projects:
+Legerity v1 does not ship `Legerity.MADE` (MADE.NET), `Legerity.Telerik.Uwp` (Telerik UWP), or `Legerity.WCT` (Windows Community Toolkit). This retires the Legerity wrapper packages, not the controls in your application.
 
-- `Legerity.MADE` (MADE.NET control wrappers)
-- `Legerity.Telerik.Uwp` (Telerik UWP control wrappers)
-- `Legerity.WCT` (Windows Community Toolkit control wrappers)
+**Stay on v0 for existing tests.** Keep the retired package and the Legerity library versions already known to work in that test project. Pin those versions rather than floating to v1, and retain the compatible test host and driver dependencies. The [v0.14.0 release](https://github.com/MADE-Apps/legerity/releases/tag/v0.14.0) is the last stable v0 release. If other suites move to v1 first, keep the v0 suite in a separate test project and run it separately; don't mix the retired v0 wrappers with the v1 libraries in one test project.
 
-If you still need wrappers for these controls, create custom element wrappers following the [element wrappers guide](xref:core-element-wrappers). The pattern is identical to the built-in wrappers.
+**Move the tests to v1.** Remove the retired NuGet reference, add `Legerity.Windows`, and use the built-in wrappers for standard child controls where they fit. For behaviors specific to a third-party control, implement a wrapper in your test project following the [element wrappers guide](xref:core-element-wrappers). Derive it from `WindowsElementWrapper`, accept `AppiumElement` in its constructor, and use the control's automation IDs and exposed attributes rather than relying on its old wrapper's private locators. For example, a test-local wrapper for a MADE.NET drop-down, Telerik numeric input, or Toolkit expander can delegate standard operations to the relevant child wrappers. Re-run the affected tests against your actual control version before switching the suite to v1.
 
 ## 10. Verify your tests compile and pass
 
