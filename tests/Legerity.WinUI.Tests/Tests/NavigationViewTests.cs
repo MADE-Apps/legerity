@@ -1,6 +1,8 @@
 using Legerity.Windows.Extensions;
 using Legerity.WinUI.Tests.Pages;
+using Legerity.Windows.Elements.WinUI;
 using OpenQA.Selenium;
+using OpenQA.Selenium.Appium;
 using Shouldly;
 
 namespace Legerity.WinUI.Tests.Tests;
@@ -63,6 +65,30 @@ internal class NavigationViewTests : BaseTestClass
 
         // Assert
         navigationViewPage.NavigationView.IsPaneOpen.ShouldBeTrue();
+    }
+
+    [Test]
+    public void ShouldKeepThePaneElementAliveWhileToggling()
+    {
+        var page = this.StartAndNavigateToPage().CloseNavigationView();
+        var locator = WindowsByExtras.AutomationId("nvSample5");
+        var pane = new CollectAfterReadingStateNavigationView((AppiumElement)page.FindElement(locator));
+
+        pane.OpenNavigationPane();
+        page.NavigationView.IsPaneOpen.ShouldBeTrue();
+    }
+
+    private sealed class CollectAfterReadingStateNavigationView(AppiumElement element) : NavigationView(element)
+    {
+        public override bool IsPaneOpen
+        {
+            get
+            {
+                var open = base.IsPaneOpen;
+                GC.Collect();
+                return open;
+            }
+        }
     }
 
     [Test]

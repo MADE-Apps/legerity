@@ -102,12 +102,13 @@ public class NavigationView : WindowsElementWrapper
     /// <exception cref="StaleElementReferenceException">Thrown when an element is no longer valid in the document DOM.</exception>
     public virtual void OpenNavigationPane()
     {
-        if (this.IsPaneOpen)
+        var element = this.Element;
+        if (!this.IsPaneOpen)
         {
-            return;
+            this.ToggleNavigationPaneButton.Click();
         }
 
-        this.ToggleNavigationPaneButton.Click();
+        GC.KeepAlive(element);
     }
 
     /// <summary>
@@ -118,12 +119,13 @@ public class NavigationView : WindowsElementWrapper
     /// <exception cref="StaleElementReferenceException">Thrown when an element is no longer valid in the document DOM.</exception>
     public virtual void CloseNavigationPane()
     {
-        if (!this.IsPaneOpen)
+        var element = this.Element;
+        if (this.IsPaneOpen)
         {
-            return;
+            this.ToggleNavigationPaneButton.Click();
         }
 
-        this.ToggleNavigationPaneButton.Click();
+        GC.KeepAlive(element);
     }
 
     /// <summary>
