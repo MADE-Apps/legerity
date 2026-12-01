@@ -51,14 +51,9 @@ if ($Mode -eq 'Prepare') {
 
         popup.FindElement(WindowsByExtras.AutomationId("AcceptButton")).Click();
 '@ @'
-        var route = Environment.GetEnvironmentVariable("LEGERITY_WINUI3_DATE_PROBE_ROUTE");
-        WindowsElementWrapper popup = this.Driver.FindElement(route == "parts"
-            ? MobileBy.AccessibilityId("DatePickerFlyoutPresenter")
-            : WindowsByExtras.AutomationId("DatePickerFlyoutPresenter"));
+        WindowsElementWrapper popup = this.Driver.FindElement(MobileBy.AccessibilityId("DatePickerFlyoutPresenter"));
 
-        AppiumElement FindPart(string id) => route == "parts" || (route == "accept" && id == "AcceptButton")
-            ? popup.Element.FindElementByAutomationId(id)
-            : popup.FindElement(WindowsByExtras.AutomationId(id));
+        AppiumElement FindPart(string id) => popup.FindElement(MobileBy.AccessibilityId(id));
 
         if (selectedDay != date.ToString("%d"))
         {
@@ -254,12 +249,14 @@ try {
     & $dotnet build $project --configuration Release
     $oneCase = "$fixtureFilter&Name=ShouldSelectDateWithFormat"
     Write-Host 'Using the original 120.382s XPath baseline from run 46685389726.'
-    $env:LEGERITY_WINUI3_DATE_PROBE_ROUTE = 'accept'
-    $native = Invoke-DateCase 'native-accept-only' $oneCase 1 175
-    Write-Host "Native accept-only counterfactual exited with $native (see trace)."
-    $env:LEGERITY_WINUI3_DATE_PROBE_ROUTE = 'parts'
     $parts = Invoke-DateCase 'native-template-parts' $oneCase 1 55
     if ($parts -ne 0) { throw "The native template-part route did not finish and pass inside the original guard (exit $parts)." }
+    $trace = Join-Path $evidence 'native-template-parts.driver.log'
+    foreach ($id in 'DatePickerFlyoutPresenter', 'DayLoopingSelector', 'MonthLoopingSelector', 'YearLoopingSelector', 'AcceptButton') {
+        if (!(Select-String -LiteralPath $trace -SimpleMatch "accessibility id $id register:done" -Quiet)) {
+            throw "No completed native accessibility-ID trace for $id."
+        }
+    }
 
     $env:LEGERITY_WINUI3_DATE_PROBE_CHILD = '1'
     $child = Invoke-DateCase 'native-child-evidence' $oneCase 1 65
