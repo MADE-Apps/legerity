@@ -10,9 +10,9 @@ internal class CheckBoxPage : BaseNavigationPage
     {
     }
 
-    public CheckBox TwoStateCheckBox => this.FindElement(By.Name("Two-state"));
+    public CheckBox TwoStateCheckBox => this.FindElement(By.XPath(".//*[@Name='Two-state' or @Name='Two-state CheckBox']"));
 
-    public CheckBox ThreeStateCheckBox => this.FindElement(By.Name("Three-state"));
+    public CheckBox ThreeStateCheckBox => this.FindElement(By.XPath(".//*[@Name='Three-state' or @Name='Three-state CheckBox']"));
 
     public CheckBoxPage CheckOnTwoStateCheckBox()
     {

@@ -41,6 +41,9 @@ internal class CalendarViewTests : BaseTestClass
         calendarViewPage.SetCalendarViewDate(expectedDate);
 
         // Assert
-        calendarViewPage.CalendarView.Value.ShouldBe(expectedDate.ToString("MMMM dd, yyyy", CultureInfo.CurrentCulture));
+        var value = calendarViewPage.CalendarView.Value;
+        DateTime.TryParseExact(value, ["MMMM d, yyyy", "MMMM dd, yyyy"], CultureInfo.CurrentCulture,
+            DateTimeStyles.None, out var selected).ShouldBeTrue($"Unexpected calendar date format: '{value}'");
+        selected.ShouldBe(expectedDate.Date);
     }
 }

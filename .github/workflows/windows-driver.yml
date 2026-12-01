@@ -147,6 +147,78 @@ jobs:
         LEGERITY_NATIVE_INPUT_TRACE_FILE: ${{ runner.temp }}/legerity-mouse.log
       run: .\tests\Legerity.Windows.Tests\Fixtures\RunOnIsolatedDesktop.ps1 -Project tests\Legerity.Windows.Tests\Legerity.Windows.Tests.csproj
 
+  gallery-tests:
+    if: github.event_name == 'pull_request'
+    needs: smoke
+    runs-on: windows-11-arm
+    timeout-minutes: 50
+    steps:
+    - uses: actions/checkout@v6
+
+    - uses: actions/setup-dotnet@v5
+      with:
+        dotnet-version: 10.0.x
+
+    - uses: actions/download-artifact@v4
+      with:
+        name: windows-driver
+        path: artifacts
+
+    - name: Install official WinUI 2 and WinUI 3 Gallery fixtures
+      run: |
+        foreach ($app in @(
+          @{ Name = 'Microsoft.XAMLControlsGallery'; Id = '9MSVH128X2ZT' },
+          @{ Name = 'Microsoft.WinUI3ControlsGallery'; Id = '9P3JFPWWDZRC' }
+        )) {
+          if (-not (Get-AppxPackage -Name $app.Name)) {
+            winget install --id $app.Id --exact --source msstore --silent --disable-interactivity --accept-package-agreements --accept-source-agreements
+            if ($LASTEXITCODE -ne 0) { throw "Microsoft Store install failed for $($app.Name) (exit $LASTEXITCODE)." }
+          }
+          $package = Get-AppxPackage -Name $app.Name
+          if (-not $package) { throw "Gallery package is not registered: $($app.Name)." }
+          $package | Select-Object Name,Version,Architecture,PackageFamilyName | Format-List
+        }
+
+    - name: Build native suites
+      id: prepare
+      run: |
+        $archive = Get-ChildItem artifacts -Filter '*-win-arm64.zip' -File
+        Expand-Archive -LiteralPath $archive.FullName -DestinationPath driver
+        (Resolve-Path driver).Path >> $env:GITHUB_PATH
+        dotnet build tests/Legerity.Windows.Tests --configuration Release
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        dotnet build tests/Legerity.WinUI.Tests --configuration Release
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+    - name: Run targeted Gallery regressions
+      run: |
+        .\tests\Legerity.Windows.Tests\Fixtures\RunOnIsolatedDesktop.ps1 `
+          -Project tests\Legerity.Windows.Tests\Legerity.Windows.Tests.csproj `
+          -Filter 'FullyQualifiedName~AppBarToggleButtonTests|FullyQualifiedName~CalendarDatePickerTests|FullyQualifiedName~CalendarViewTests|FullyQualifiedName~CheckBoxTests' `
+          -TrxName targeted-windows.trx -TimeoutMinutes 9
+
+    - name: Run the full retained Windows suite
+      if: '!cancelled() && steps.prepare.outcome == ''success'''
+      run: |
+        .\tests\Legerity.Windows.Tests\Fixtures\RunOnIsolatedDesktop.ps1 `
+          -Project tests\Legerity.Windows.Tests\Legerity.Windows.Tests.csproj `
+          -Filter '' -TrxName full-windows.trx -TimeoutMinutes 25
+
+    - name: Run the full retained WinUI suite
+      if: '!cancelled() && steps.prepare.outcome == ''success'''
+      run: |
+        .\tests\Legerity.Windows.Tests\Fixtures\RunOnIsolatedDesktop.ps1 `
+          -Project tests\Legerity.WinUI.Tests\Legerity.WinUI.Tests.csproj `
+          -Filter '' -TrxName full-winui.trx -TimeoutMinutes 10
+
+    - name: Upload native test evidence
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: windows-gallery-results
+        path: ${{ runner.temp }}/*.trx
+        if-no-files-found: warn
+
   release:
     needs: [build, smoke]
     if: inputs.publish-release && startsWith(github.ref, 'refs/tags/v')

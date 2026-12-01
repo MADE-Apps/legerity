@@ -14,7 +14,7 @@ namespace Legerity.Windows.Elements.Core;
 /// </summary>
 public class CalendarDatePicker : WindowsElementWrapper
 {
-    private readonly By calendarPopupLocator = By.XPath(".//*[@Name='Pop-up']");
+    private readonly By calendarViewLocator = WindowsByExtras.AutomationId("CalendarView");
 
     /// <summary>
     /// Initializes a new instance of the <see cref="CalendarDatePicker"/> class.
@@ -31,8 +31,7 @@ public class CalendarDatePicker : WindowsElementWrapper
     /// Gets the element associated with the calendar flyout.
     /// </summary>
     /// <exception cref="NoSuchElementException">Thrown when no element matches the expected locator.</exception>
-    public virtual CalendarView CalendarViewFlyout => this.Driver.FindElement(this.calendarPopupLocator)
-        .FindElement(WindowsByExtras.AutomationId("CalendarView"));
+    public virtual CalendarView CalendarViewFlyout => this.Driver.FindElement(this.calendarViewLocator);
 
     /// <summary>
     /// Gets the value of the calendar date picker.
@@ -71,7 +70,7 @@ public class CalendarDatePicker : WindowsElementWrapper
     {
         this.Click();
 
-        this.VerifyDriverElementShown(this.calendarPopupLocator, TimeSpan.FromSeconds(2));
+        this.VerifyDriverElementShown(this.calendarViewLocator, TimeSpan.FromSeconds(2));
 
         this.CalendarViewFlyout.SetDate(date);
     }

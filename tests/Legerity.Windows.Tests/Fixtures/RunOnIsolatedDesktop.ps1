@@ -1,5 +1,8 @@
 param(
-    [Parameter(Mandatory)] [string] $Project
+    [Parameter(Mandatory)] [string] $Project,
+    [string] $Filter = 'FullyQualifiedName~WindowsDriverSmokeTests',
+    [string] $TrxName,
+    [ValidateRange(1, 45)] [int] $TimeoutMinutes = 5
 )
 
 $ErrorActionPreference = 'Stop'
@@ -16,7 +19,7 @@ using System.Text;
 
 public static class IsolatedTestDesktop
 {
-    public static int Run(string shell, string command, string directory)
+    public static int Run(string shell, string command, string directory, uint timeout)
     {
         const uint SwitchDesktopAccess = 0x0100;
         const uint DesktopAccess = 0x01FF;
@@ -49,7 +52,7 @@ public static class IsolatedTestDesktop
                 CreateNoWindow, IntPtr.Zero, directory, ref startup, out child))
                 throw Error("CreateProcess on test desktop");
 
-            uint result = WaitForSingleObject(child.Process, 300_000);
+            uint result = WaitForSingleObject(child.Process, timeout);
             if (result == WaitTimeout)
             {
                 StopTestProcessTree(child);
@@ -144,9 +147,11 @@ public static class IsolatedTestDesktop
 $log = Join-Path $env:RUNNER_TEMP 'legerity-isolated-tests.log'
 $shell = Join-Path $env:SystemRoot 'System32\cmd.exe'
 $dotnet = (Get-Command dotnet).Source
-$command = ('"{0}" /d /s /c ""{1}" test "{2}" --configuration Release --no-build --no-restore --filter FullyQualifiedName~WindowsDriverSmokeTests --logger "console;verbosity=detailed" > "{3}" 2>&1"' -f $shell, $dotnet, $Project, $log)
+$filterArgument = if ($Filter) { '--filter "{0}"' -f $Filter } else { '' }
+$trxArgument = if ($TrxName) { '--logger "trx;LogFileName={0}" --results-directory "{1}"' -f $TrxName, $env:RUNNER_TEMP } else { '' }
+$command = ('"{0}" /d /s /c ""{1}" test "{2}" --configuration Release --no-build --no-restore {3} --logger "console;verbosity=detailed" {4} > "{5}" 2>&1"' -f $shell, $dotnet, $Project, $filterArgument, $trxArgument, $log)
 try {
-    $result = [IsolatedTestDesktop]::Run($shell, $command, (Get-Location).Path)
+    $result = [IsolatedTestDesktop]::Run($shell, $command, (Get-Location).Path, $TimeoutMinutes * 60000)
     if ($result -ne 0) { throw "Isolated Windows tests exited with code $result." }
 } finally {
     if (Test-Path -LiteralPath $log) { Get-Content -LiteralPath $log }
