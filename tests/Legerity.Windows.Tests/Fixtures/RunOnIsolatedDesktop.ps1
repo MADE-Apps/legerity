@@ -10,6 +10,7 @@ if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ARCH -ne 'ARM64') {
 Add-Type -TypeDefinition @'
 using System;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
 
@@ -50,7 +51,10 @@ public static class IsolatedTestDesktop
 
             uint result = WaitForSingleObject(child.Process, 300_000);
             if (result == WaitTimeout)
-                throw new TimeoutException("Timed out waiting for isolated test process " + child.Id + ".");
+            {
+                StopTestProcessTree(child);
+                throw new TimeoutException("Timed out waiting for isolated test process " + child.Id + "; its process tree was stopped.");
+            }
             if (result != 0 || !GetExitCodeProcess(child.Process, out var exitCode))
                 throw Error("Wait for isolated test process");
             return (int)exitCode;
@@ -66,6 +70,26 @@ public static class IsolatedTestDesktop
             if (!restored)
                 throw new Win32Exception(restoreError, "Could not restore the original input desktop.");
         }
+    }
+
+    private static void StopTestProcessTree(ProcessInfo child)
+    {
+        try
+        {
+            using (var process = Process.GetProcessById((int)child.Id))
+            {
+                process.Kill(entireProcessTree: true);
+            }
+        }
+        catch (ArgumentException) when (WaitForSingleObject(child.Process, 0) == 0)
+        {
+        }
+        catch (InvalidOperationException) when (WaitForSingleObject(child.Process, 0) == 0)
+        {
+        }
+
+        if (WaitForSingleObject(child.Process, 5_000) != 0)
+            throw new TimeoutException("Isolated test process " + child.Id + " did not exit after stopping its process tree.");
     }
 
     private static Win32Exception Error(string operation) =>
