@@ -26,8 +26,9 @@ public class FlipView : WindowsElementWrapper
     }
 
     /// <summary>
-    /// Gets the collection of items associated with the flip view.
+    /// Gets the item elements currently exposed by the flip view's automation provider.
     /// </summary>
+    /// <remarks>A virtualized provider may expose only the selected item.</remarks>
     public virtual ReadOnlyCollection<AppiumElement> Items => this.Element.FindElements(By.ClassName("FlipViewItem"));
 
     /// <summary>
@@ -45,39 +46,43 @@ public class FlipView : WindowsElementWrapper
     /// <summary>
     /// Gets the currently selected item.
     /// </summary>
-    public virtual AppiumElement SelectedItem
+    public virtual AppiumElement SelectedItem => this.GetSelectedItem(this.Items);
+
+    /// <summary>
+    /// Gets the zero-based logical position of the selected item, or -1 when no item is selected.
+    /// </summary>
+    public virtual int SelectedIndex
     {
         get
         {
             var items = this.Items;
-            var idx = GetSelectedIndexFromItems(items);
-            return idx >= 0 && idx < items.Count ? items[idx] : items.FirstOrDefault();
+            return GetItemIndex(this.GetSelectedItem(items), items);
         }
     }
 
-    /// <summary>
-    /// Gets the currently selected item index.
-    /// </summary>
-    public virtual int SelectedIndex => GetSelectedIndexFromItems(this.Items);
-
-    private int GetSelectedIndexFromItems(ReadOnlyCollection<AppiumElement> items)
+    private AppiumElement GetSelectedItem(ReadOnlyCollection<AppiumElement> items)
     {
-        // WinUI FlipView has a bug where all items report SelectionItem.IsSelected = true.
-        // Use the FlipView's own Selection.Selection attribute which correctly reports
-        // the selected item name.
-        var selectedName = this.Element.GetAttribute("Selection.Selection");
-        if (!string.IsNullOrEmpty(selectedName))
+        // WinUI can expose only the selected item as a child of a virtualized FlipView.
+        if (items.Count <= 1)
         {
-            for (int i = 0; i < items.Count; i++)
-            {
-                if (selectedName.Equals(items[i].GetAttribute("Name"), StringComparison.OrdinalIgnoreCase))
-                {
-                    return i;
-                }
-            }
+            return items.FirstOrDefault();
         }
 
-        return 0;
+        var selectedName = this.Element.GetAttribute("Selection.Selection");
+        return (!string.IsNullOrEmpty(selectedName)
+            ? items.FirstOrDefault(item => string.Equals(selectedName, item.GetName(), StringComparison.OrdinalIgnoreCase))
+            : null) ?? items.FirstOrDefault(item => item.IsSelected());
+    }
+
+    private static int GetItemIndex(AppiumElement item, ReadOnlyCollection<AppiumElement> items)
+    {
+        return GetPositiveAttribute(item, "PositionInSet") is int position ? position - 1 : items.IndexOf(item);
+    }
+
+    private static int? GetPositiveAttribute(AppiumElement item, string attribute)
+    {
+        return int.TryParse(item?.GetAttribute(attribute), NumberStyles.Integer, CultureInfo.InvariantCulture, out int value)
+            && value > 0 ? value : null;
     }
 
     /// <summary>
@@ -102,28 +107,77 @@ public class FlipView : WindowsElementWrapper
     /// </param>
     /// <exception cref="StaleElementReferenceException">Thrown when an element is no longer valid in the document DOM.</exception>
     /// <exception cref="InvalidElementStateException">Thrown when an element is not enabled.</exception>
+    /// <exception cref="NoSuchElementException">Thrown when there is no item matching the name.</exception>
+    /// <exception cref="WebDriverTimeoutException">Thrown when the expected selection does not appear.</exception>
     public virtual void SelectItem(string name)
     {
-        var expectedItemIdx = this.Items.IndexOf(this.Items.FirstOrDefault(x =>
-            x.Text.Contains(name, CultureInfo.InvariantCulture, CompareOptions.IgnoreCase)));
-        this.SelectItemByIndex(expectedItemIdx);
+        var element = this.Element;
+        var items = this.Items;
+        var match = items.FirstOrDefault(MatchesName);
+        if (match != null)
+        {
+            this.SelectItemByIndex(GetItemIndex(match, items));
+            GC.KeepAlive(element);
+            return;
+        }
+
+        var selected = this.GetSelectedItem(items);
+        var position = GetPositiveAttribute(selected, "PositionInSet");
+        if (position.HasValue && GetPositiveAttribute(selected, "SizeOfSet") is int size && size > items.Count)
+        {
+            for (var index = 0; index < size; index++)
+            {
+                this.SelectItemByIndex(index);
+                if (MatchesName(this.SelectedItem))
+                {
+                    GC.KeepAlive(element);
+                    return;
+                }
+            }
+
+            this.SelectItemByIndex(position.Value - 1);
+        }
+
+        GC.KeepAlive(element);
+        throw new NoSuchElementException($"Unable to find FlipView item using '{name}'.");
+
+        bool MatchesName(AppiumElement item) =>
+            item?.Text.Contains(name, CultureInfo.InvariantCulture, CompareOptions.IgnoreCase) == true;
     }
 
     /// <summary>
-    /// Selects an items in the flip view by index.
+    /// Selects an item in the flip view by index.
     /// </summary>
     /// <param name="index">The index of the item to select.</param>
     /// <exception cref="InvalidElementStateException">Thrown when an element is not enabled.</exception>
     /// <exception cref="StaleElementReferenceException">Thrown when an element is no longer valid in the document DOM.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the index is outside the available logical items.</exception>
+    /// <exception cref="WebDriverTimeoutException">Thrown when the expected selection does not appear.</exception>
     public virtual void SelectItemByIndex(int index)
     {
-        var currentItemIdx = this.SelectedIndex;
-        var diff = index - currentItemIdx;
-        var shifts = Math.Abs(diff);
-
-        for (var i = 0; i < shifts; i++)
+        var element = this.Element;
+        var size = GetPositiveAttribute(this.SelectedItem, "SizeOfSet");
+        if (index < 0 || (size.HasValue && index >= size.Value))
         {
-            if (diff > 0)
+            throw new ArgumentOutOfRangeException(nameof(index));
+        }
+
+        var currentItemIdx = this.SelectedIndex;
+        if (currentItemIdx < 0)
+        {
+            throw new InvalidElementStateException("The FlipView has no selected item.");
+        }
+
+        if (!size.HasValue && index >= this.Items.Count)
+        {
+            throw new ArgumentOutOfRangeException(nameof(index));
+        }
+
+        while (currentItemIdx != index)
+        {
+            var forward = currentItemIdx < index;
+            var expected = currentItemIdx + (forward ? 1 : -1);
+            if (forward)
             {
                 this.SelectNext();
             }
@@ -131,7 +185,12 @@ public class FlipView : WindowsElementWrapper
             {
                 this.SelectPrevious();
             }
+
+            this.WaitUntil(flipView => flipView.SelectedIndex == expected, TimeSpan.FromSeconds(3));
+            currentItemIdx = expected;
         }
+
+        GC.KeepAlive(element);
     }
 
     /// <summary>

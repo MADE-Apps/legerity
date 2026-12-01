@@ -246,6 +246,8 @@ public static class ElementInteraction
             "isoffscreen" => element.Properties.IsOffscreen.ValueOrDefault.ToString().ToLowerInvariant(),
             "processid" => element.Properties.ProcessId.ValueOrDefault.ToString(),
             "runtimeid" => string.Join(".", element.Properties.RuntimeId.ValueOrDefault ?? []),
+            "positioninset" => element.Properties.PositionInSet.ValueOrDefault.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            "sizeofset" => element.Properties.SizeOfSet.ValueOrDefault.ToString(System.Globalization.CultureInfo.InvariantCulture),
             "helptext" => element.Properties.HelpText.ValueOrDefault,
             "frameworkid" => element.Properties.FrameworkId.ValueOrDefault,
             "ispassword" => element.Properties.IsPassword.ValueOrDefault.ToString().ToLowerInvariant(),
