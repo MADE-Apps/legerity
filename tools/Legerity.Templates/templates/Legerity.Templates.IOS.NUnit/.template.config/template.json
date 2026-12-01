@@ -19,6 +19,9 @@
   "sourceName": "Legerity.Templates.IOS.NUnit",
   "sources": [
     {
+      "rename": {
+        "Legerity.Templates.IOS.NUnit.csproj.template": "Legerity.Templates.IOS.NUnit.csproj"
+      },
       "modifiers": [
         {
           "exclude": [

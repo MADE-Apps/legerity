@@ -21,6 +21,9 @@
   "sourceName": "Legerity.Templates.CrossPlatform.NUnit",
   "sources": [
     {
+      "rename": {
+        "Legerity.Templates.CrossPlatform.NUnit.csproj.template": "Legerity.Templates.CrossPlatform.NUnit.csproj"
+      },
       "modifiers": [
         {
           "exclude": [

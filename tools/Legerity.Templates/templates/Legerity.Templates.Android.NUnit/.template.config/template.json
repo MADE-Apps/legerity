@@ -19,6 +19,9 @@
   "sourceName": "Legerity.Templates.Android.NUnit",
   "sources": [
     {
+      "rename": {
+        "Legerity.Templates.Android.NUnit.csproj.template": "Legerity.Templates.Android.NUnit.csproj"
+      },
       "modifiers": [
         {
           "exclude": [
