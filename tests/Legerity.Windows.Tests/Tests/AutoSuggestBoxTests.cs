@@ -90,6 +90,27 @@ internal class AutoSuggestBoxTests : BaseTestClass
         page.BasicAutoSuggestBox.Text.ShouldBe("British Shorthair");
     }
 
+    [Test]
+    public void ShouldKeepTheSuggestionBoxAliveAfterEnteringText()
+    {
+        var app = this.StartApp();
+        var page = new HomePage(app).NavigateTo<AutoSuggestBoxPage>("AutoSuggestBox");
+        var box = new CollectAfterEnteringTextAutoSuggestBox(page.BasicAutoSuggestBox.Element);
+
+        box.SelectSuggestion("British", "British Shorthair");
+
+        page.BasicAutoSuggestBox.Text.ShouldBe("British Shorthair");
+    }
+
+    private sealed class CollectAfterEnteringTextAutoSuggestBox(AppiumElement element) : AutoSuggestBox(element)
+    {
+        public override void SetText(string value)
+        {
+            base.SetText(value);
+            GC.Collect();
+        }
+    }
+
     private sealed class CollectBeforeReadingItemsListView(AppiumElement element) : ListView(element)
     {
         public override ReadOnlyCollection<AppiumElement> Items

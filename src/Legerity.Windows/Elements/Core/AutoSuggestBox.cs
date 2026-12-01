@@ -89,11 +89,13 @@ public class AutoSuggestBox : WindowsElementWrapper
     /// <exception cref="StaleElementReferenceException">Thrown when an element is no longer valid in the document DOM.</exception>
     public virtual void SelectSuggestion(string value, string suggestion, int popupWaitTimeout = 2000)
     {
+        var element = this.Element;
         this.SetText(value);
 
         this.VerifyElementShown(this.suggestionsPopupLocator, TimeSpan.FromMilliseconds(popupWaitTimeout));
 
         this.SuggestionList.ClickItem(suggestion);
+        GC.KeepAlive(element);
     }
 
     /// <summary>
@@ -109,11 +111,13 @@ public class AutoSuggestBox : WindowsElementWrapper
     /// <exception cref="StaleElementReferenceException">Thrown when an element is no longer valid in the document DOM.</exception>
     public virtual void SelectSuggestionByPartialSuggestion(string value, string partialSuggestion, int popupWaitTimeout = 2000)
     {
+        var element = this.Element;
         this.SetText(value);
 
         this.VerifyElementShown(this.suggestionsPopupLocator, TimeSpan.FromMilliseconds(popupWaitTimeout));
 
         this.SuggestionList.ClickItemByPartialName(partialSuggestion);
+        GC.KeepAlive(element);
     }
 
     /// <summary>
