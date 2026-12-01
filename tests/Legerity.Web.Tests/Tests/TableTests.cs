@@ -148,4 +148,27 @@ internal class TableTests : W3SchoolsBaseTestClass
         columnData.ShouldContain("Laughing Bacchus Winecellars");
         columnData.ShouldContain("Magazzini Alimentari Riuniti");
     }
+
+    [Test]
+    public void ShouldKeepTheTableAliveBetweenHeaderAndDataLookups()
+    {
+        var app = this.StartApp();
+        var page = new TablePage(app).AcceptCookies<TablePage>().SwitchToContentFrame<TablePage>();
+        var table = new CollectAfterReadingHeadersTable(page.FindElement(By.TagName("table")));
+
+        table.GetColumnDataByHeader("Company").First().ShouldBe("Alfreds Futterkiste");
+    }
+
+    private sealed class CollectAfterReadingHeadersTable(WebElement element) : Table(element)
+    {
+        public override IEnumerable<string> Headers
+        {
+            get
+            {
+                var headers = base.Headers.ToArray();
+                GC.Collect();
+                return headers;
+            }
+        }
+    }
 }
