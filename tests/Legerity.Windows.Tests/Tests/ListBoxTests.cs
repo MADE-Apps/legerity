@@ -6,6 +6,8 @@ using Shouldly;
 namespace Legerity.Windows.Tests.Tests;
 
 [TestFixtureSource(nameof(PlatformOptions))]
+// WinUI 3 Gallery does not ship a ListBox sample. WindowsDriverSmokeTests also covers both selection modes.
+[AppExclusion("Microsoft.WinUI3ControlsGallery")]
 internal class ListBoxTests : BaseTestClass
 {
     public ListBoxTests(AppManagerOptions options)

@@ -1,6 +1,8 @@
 using System.Globalization;
+using Legerity.Windows.Elements.Core;
 using Legerity.Windows.Tests.Pages;
 using OpenQA.Selenium;
+using OpenQA.Selenium.Appium;
 using Shouldly;
 
 namespace Legerity.Windows.Tests.Tests;
@@ -40,6 +42,28 @@ internal class DatePickerTests : BaseTestClass
 
         // Assert
         datePickerPage.SimpleDatePicker.Value.ShouldBe(expectedDate.ToString("MMMM d, yyyy", CultureInfo.CurrentCulture));
+    }
+
+    [Test]
+    public void ShouldKeepThePickerAliveUntilTheFlyoutIsOpened()
+    {
+        WebDriver app = this.StartApp();
+        var page = new HomePage(app).NavigateTo<DatePickerPage>("DatePicker");
+        var expected = DateTime.Today.AddDays(1);
+        var picker = new CollectBeforeOpeningDatePicker(page.SimpleDatePicker.Element);
+
+        picker.SetDate(expected);
+
+        page.SimpleDatePicker.SelectedDate.ShouldBe(expected);
+    }
+
+    private sealed class CollectBeforeOpeningDatePicker(AppiumElement element) : DatePicker(element)
+    {
+        public override void Click()
+        {
+            GC.Collect();
+            base.Click();
+        }
     }
 
     private static IEnumerable<DateTime> DateTestCases()

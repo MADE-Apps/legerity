@@ -60,6 +60,7 @@ public class DatePicker : WindowsElementWrapper
     /// <exception cref="NoSuchElementException">Thrown when no element matches the expected locator.</exception>
     public virtual void SetDate(DateTime date)
     {
+        var element = this.Element;
         DateTime? selectedDate = this.SelectedDate;
         if (selectedDate.HasValue && selectedDate.Value.Date == date.Date)
         {
@@ -94,6 +95,7 @@ public class DatePicker : WindowsElementWrapper
         }
 
         FindPart("AcceptButton").Click();
+        GC.KeepAlive(element);
     }
 
     /// <inheritdoc/>
