@@ -44,6 +44,12 @@
 
 ### New Features
 
+#### Standalone Windows Driver
+
+`Legerity.WindowsDriver` is a standalone WebDriver server that launches native Windows desktop apps, attaches to existing windows, and interacts with controls through Windows UI Automation. Self-contained executables for Windows x64 and ARM64 are available from GitHub Releases.
+
+Use the driver with the Legerity framework or connect directly with Appium's .NET `WindowsDriver` client without installing Legerity or running a separate Appium server. See the [Windows Driver documentation](docs/articles/tools/windows-driver.md) for setup and usage.
+
 #### Fluent Selector Chaining
 
 A new fluent API for composing element locator queries, available as extension methods on `By`:
@@ -90,7 +96,7 @@ page.FindElement(By.TagName("form")
 
 #### `ByAll` Intersection Logic
 
-- Fixed `ByAll.FindElements()` to use `Equals()`-based element comparison instead of `Intersect()`. In Selenium 4.x, `WebElement.GetHashCode()` is not consistent with `Equals()`, causing `Intersect()` to never match elements that represent the same DOM node across separate queries. This was a latent bug that broke all `ByAll` queries after the Selenium 4 upgrade.
+- `ByAll.FindElements()` queries each locator it evaluates only once. It uses hash-based membership when comparing standard `WebElement` and `AppiumElement` instances, and falls back to `Equals()` when custom wrappers are involved. Matching elements retain their order and any duplicates from the first locator's results.
 
 #### Thread-Safe Driver Lifecycle
 
