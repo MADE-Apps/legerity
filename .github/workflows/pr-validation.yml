@@ -1,0 +1,120 @@
+name: Pull request validation
+
+on:
+  pull_request:
+    branches:
+    - main
+    types: [opened, reopened, synchronize, edited]
+
+concurrency:
+  group: pr-validation-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    name: Detect validation required
+    runs-on: ubuntu-latest
+    outputs:
+      ci: ${{ steps.paths.outputs.ci }}
+      docs: ${{ steps.paths.outputs.docs }}
+      windows-driver: ${{ steps.paths.outputs.windows-driver }}
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+
+    - name: Classify changed files
+      id: paths
+      shell: bash
+      env:
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      run: |
+        : "${BASE_SHA:?Missing PR base SHA}" "${HEAD_SHA:?Missing PR head SHA}"
+        ci=false
+        docs=false
+        windows_driver=false
+
+        # Keep both paths of a rename and check git's exit status before reading its output.
+        paths="$RUNNER_TEMP/pr-changed-paths"
+        git diff --no-renames --name-only -z "$BASE_SHA...$HEAD_SHA" -- > "$paths"
+        while IFS= read -r -d '' path; do
+          case "$path" in
+            .github/workflows/*|.github/actions/*|*.props|*.targets)
+              ci=true docs=true windows_driver=true ;;
+          esac
+          case "${path,,}" in
+            global.json|nuget.config|.editorconfig)
+              ci=true docs=true windows_driver=true ;;
+          esac
+          case "$path" in
+            src/*|tests/*|build/*|tools/*) ci=true ;;
+          esac
+          case "$path" in
+            docs/*|src/*|tests/*.csproj|tools/*.csproj) docs=true ;;
+          esac
+          case "$path" in
+            build/*|src/Legerity.Core/*|src/Legerity.Windows/*|src/Legerity.WinUI/*|\
+            tests/Legerity.Windows.Tests/*|tools/Legerity.WindowsDriver/*) windows_driver=true ;;
+          esac
+        done < "$paths"
+
+        printf 'ci=%s\ndocs=%s\nwindows-driver=%s\n' "$ci" "$docs" "$windows_driver" >> "$GITHUB_OUTPUT"
+
+  ci:
+    needs: changes
+    if: needs.changes.outputs.ci == 'true'
+    uses: ./.github/workflows/build-and-test.yml
+
+  docs:
+    needs: changes
+    if: needs.changes.outputs.docs == 'true'
+    uses: ./.github/workflows/build-docs.yml
+
+  windows-driver:
+    needs: changes
+    if: needs.changes.outputs.windows-driver == 'true'
+    uses: ./.github/workflows/build-windows-driver.yml
+
+  validation:
+    name: PR validation
+    needs: [changes, ci, docs, windows-driver]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    permissions: {}
+
+    steps:
+    - name: Check required validation results
+      shell: bash
+      env:
+        CHANGES_RESULT: ${{ needs.changes.result }}
+        CI_REQUIRED: ${{ needs.changes.outputs.ci }}
+        CI_RESULT: ${{ needs.ci.result }}
+        DOCS_REQUIRED: ${{ needs.changes.outputs.docs }}
+        DOCS_RESULT: ${{ needs.docs.result }}
+        WINDOWS_REQUIRED: ${{ needs.changes.outputs.windows-driver }}
+        WINDOWS_RESULT: ${{ needs.windows-driver.result }}
+      run: |
+        if [[ "$CHANGES_RESULT" != success ]]; then
+          printf '::error::Changed-file detection did not succeed (result: %s).\n' "$CHANGES_RESULT"
+          exit 1
+        fi
+
+        check() {
+          case "$2:$3" in
+            true:success|false:skipped) return 0 ;;
+            *) printf '::error::%s validation did not match the detected requirement (required: %s, result: %s).\n' "$1" "$2" "$3"
+               return 1 ;;
+          esac
+        }
+
+        status=0
+        check CI "$CI_REQUIRED" "$CI_RESULT" || status=1
+        check Docs "$DOCS_REQUIRED" "$DOCS_RESULT" || status=1
+        check 'Windows Driver' "$WINDOWS_REQUIRED" "$WINDOWS_RESULT" || status=1
+        exit "$status"

@@ -8,12 +8,7 @@ on:
     - src/**
     - docs/**
     - .github/workflows/docs.yml
-  pull_request:
-    branches:
-    - main
-    paths:
-    - docs/**
-    - .github/workflows/docs.yml
+    - .github/workflows/build-docs.yml
   workflow_dispatch:
 
 concurrency:
@@ -21,34 +16,30 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   generate-docs:
-    name: Docs - Generate and publish
+    uses: ./.github/workflows/build-docs.yml
+    with:
+      upload-site: ${{ github.event_name == 'push' }}
+
+  publish:
+    name: Docs - Publish
+    needs: generate-docs
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
-    - uses: actions/checkout@v7
-
-    - name: Setup .NET 10.0
-      uses: actions/setup-dotnet@v6
+    - name: Download DocFX site
+      uses: actions/download-artifact@v8
       with:
-        dotnet-version: 10.0.x
-
-    - name: Install DocFX
-      run: dotnet tool install -g docfx
-
-    - name: Restore projects
-      run: dotnet restore src/Legerity.sln
-
-    - name: Build DocFX site
-      working-directory: docs
-      run: docfx docfx.json
-      continue-on-error: false
+        name: docfx-site
+        path: docs/_site
 
     - name: Publish DocFX site
-      if: github.event_name == 'push'
       uses: peaceiris/actions-gh-pages@v4
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}

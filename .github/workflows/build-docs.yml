@@ -1,0 +1,45 @@
+name: Build docs
+
+on:
+  workflow_call:
+    inputs:
+      upload-site:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  generate-docs:
+    name: Docs - Generate
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+
+    - name: Setup .NET 10.0
+      uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: 10.0.x
+
+    - name: Install DocFX
+      run: dotnet tool install -g docfx
+
+    - name: Restore projects
+      run: dotnet restore src/Legerity.sln
+
+    - name: Build DocFX site
+      working-directory: docs
+      run: docfx docfx.json
+
+    - name: Upload DocFX site
+      if: inputs.upload-site
+      uses: actions/upload-artifact@v7
+      with:
+        name: docfx-site
+        path: docs/_site
+        if-no-files-found: error
+        include-hidden-files: true
