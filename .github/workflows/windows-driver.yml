@@ -15,10 +15,6 @@ on:
     - .github/workflows/build-windows-driver.yml
   workflow_dispatch:
   workflow_call:
-    inputs:
-      publish-release:
-        type: boolean
-        default: false
 
 concurrency:
   group: windows-driver-${{ github.ref }}
@@ -30,43 +26,3 @@ permissions:
 jobs:
   build:
     uses: ./.github/workflows/build-windows-driver.yml
-
-  release:
-    name: Windows Driver - Release
-    needs: build
-    if: inputs.publish-release && startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-
-    steps:
-    - name: Download artifacts
-      uses: actions/download-artifact@v8
-      with:
-        name: windows-driver
-        path: artifacts
-
-    - name: Create GitHub Release
-      uses: softprops/action-gh-release@v3
-      with:
-        name: Legerity Windows Driver ${{ github.ref_name }}
-        body: |
-          ## Legerity Windows Driver ${{ github.ref_name }}
-
-          A WebDriver protocol server for native Windows desktop UI testing with Appium and Legerity.
-
-          ### Installation
-
-          1. Download the zip for your platform below.
-          2. Extract to a folder (e.g. `C:\tools\Legerity.WindowsDriver`).
-          3. Add the folder to your system `PATH`.
-
-          The driver will be automatically discovered by `LegerityWindowsDriverHelper` when on the PATH.
-
-          ### What's included
-
-          - `Legerity.WindowsDriver.exe` - Self-contained, no .NET runtime required.
-
-          See the [documentation](https://made-apps.github.io/legerity/articles/tools/windows-driver.html) for usage details.
-        files: artifacts/*.zip
-        fail_on_unmatched_files: true

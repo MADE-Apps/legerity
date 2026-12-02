@@ -24,24 +24,80 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  RELEASE_DISCUSSION_CATEGORY: Releases
+
 jobs:
+  release-metadata:
+    name: CI - Prepare release
+    if: github.event_name == 'push' && !github.event.deleted && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      discussions: read
+    outputs:
+      version: ${{ steps.metadata.outputs.version }}
+      prerelease: ${{ steps.metadata.outputs.prerelease }}
+      has-notes: ${{ steps.metadata.outputs.has-notes }}
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+
+    - name: Validate tag and extract release notes
+      id: metadata
+      shell: pwsh
+      run: |
+        $metadata = ./build/GetReleaseMetadata.ps1 -TagRef $env:GITHUB_REF -ChangelogPath CHANGELOG.md `
+          -RepositoryUrl "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY"
+        $hasNotes = $null -ne $metadata.Notes
+        "version=$($metadata.Version)" >> $env:GITHUB_OUTPUT
+        "prerelease=$($metadata.IsPrerelease.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
+        "has-notes=$($hasNotes.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
+        if ($hasNotes) {
+          Set-Content -LiteralPath release-notes.md -Value $metadata.Notes -Encoding utf8 -NoNewline
+        }
+
+    - name: Check stable release discussion category
+      if: steps.metadata.outputs.prerelease == 'false'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        categories=$(gh api graphql -f owner="$GITHUB_REPOSITORY_OWNER" -f name="${GITHUB_REPOSITORY#*/}" \
+          -f 'query=query($owner: String!, $name: String!) {
+            repository(owner: $owner, name: $name) {
+              hasDiscussionsEnabled
+              discussionCategories(first: 25) { nodes { name isAnswerable } }
+            }
+          }' --jq '.data.repository | select(.hasDiscussionsEnabled) | .discussionCategories.nodes[] | select(.isAnswerable == false) | .name')
+        if ! grep -Fxq -- "$RELEASE_DISCUSSION_CATEGORY" <<< "$categories"; then
+          echo "::error::Stable releases require GitHub Discussions and an existing non-Q&A '$RELEASE_DISCUSSION_CATEGORY' category."
+          exit 1
+        fi
+
+    - name: Upload release notes
+      if: steps.metadata.outputs.has-notes == 'true'
+      uses: actions/upload-artifact@v7
+      with:
+        name: release-notes
+        path: release-notes.md
+        if-no-files-found: error
+
   build:
     uses: ./.github/workflows/build-and-test.yml
 
   windows-driver:
     name: CI - Windows driver
-    needs: build
-    if: startsWith(github.ref, 'refs/tags/v')
-    permissions:
-      contents: write
+    needs: [build, release-metadata]
+    if: github.event_name == 'push' && !github.event.deleted && startsWith(github.ref, 'refs/tags/v')
     uses: ./.github/workflows/windows-driver.yml
-    with:
-      publish-release: true
 
   publish:
     name: CI - Publish NuGet
-    needs: [build, windows-driver]
-    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [release-metadata, windows-driver]
+    if: github.event_name == 'push' && !github.event.deleted && startsWith(github.ref, 'refs/tags/v')
     runs-on: windows-latest
     environment: nuget-release
     permissions:
@@ -50,20 +106,14 @@ jobs:
 
     env:
       BUILD_CONFIG: 'Release'
+      BUILD_VERSION: ${{ needs.release-metadata.outputs.version }}
       SOLUTION: 'src/Legerity.sln'
 
     steps:
     - uses: actions/checkout@v7
       with:
         fetch-depth: 0
-
-    - name: Get Build Version
-      run: |
-        Import-Module .\build\GetBuildVersion.psm1
-        Write-Host $Env:GITHUB_REF
-        $version = GetBuildVersion -VersionString $Env:GITHUB_REF
-        echo "BUILD_VERSION=$version" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf-8 -Append
-      shell: pwsh
+        persist-credentials: false
 
     - name: Setup .NET 10.0
       uses: actions/setup-dotnet@v6
@@ -90,3 +140,41 @@ jobs:
         if ($packages.Count -eq 0) { throw 'No NuGet packages were built.' }
         .\build\PublishNuGetPackages.ps1 -PackagePaths $packages.FullName -ApiKey $env:NUGET_API_KEY
       shell: pwsh
+
+  release:
+    name: CI - Publish GitHub release
+    needs: [release-metadata, windows-driver, publish]
+    if: github.event_name == 'push' && !github.event.deleted && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      discussions: write
+
+    steps:
+    - name: Download Windows driver artifacts
+      uses: actions/download-artifact@v8
+      with:
+        name: windows-driver
+        path: artifacts
+
+    - name: Download release notes
+      if: needs.release-metadata.outputs.has-notes == 'true'
+      uses: actions/download-artifact@v8
+      with:
+        name: release-notes
+        path: artifacts
+
+    - name: Create GitHub release
+      uses: softprops/action-gh-release@v3
+      with:
+        tag_name: ${{ github.ref_name }}
+        name: ${{ github.ref_name }}
+        prerelease: ${{ needs.release-metadata.outputs.prerelease }}
+        make_latest: ${{ needs.release-metadata.outputs.prerelease == 'false' }}
+        discussion_category_name: ${{ needs.release-metadata.outputs.prerelease == 'false' && env.RELEASE_DISCUSSION_CATEGORY || '' }}
+        body_path: ${{ needs.release-metadata.outputs.has-notes == 'true' && 'artifacts/release-notes.md' || '' }}
+        generate_release_notes: ${{ needs.release-metadata.outputs.has-notes == 'false' }}
+        files: |
+          artifacts/Legerity.WindowsDriver-${{ needs.release-metadata.outputs.version }}-win-x64.zip
+          artifacts/Legerity.WindowsDriver-${{ needs.release-metadata.outputs.version }}-win-arm64.zip
+        fail_on_unmatched_files: true

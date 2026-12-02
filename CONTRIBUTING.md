@@ -31,3 +31,20 @@ As well as testing, we aim to document the entire project in terms of both devel
 Pull requests targeting `main` run the **Pull request validation** workflow. It runs the applicable CI, DocFX, and Windows Driver builds based on changed files. The top-level **PR validation** check passes only if change detection and all applicable validations succeed. Publishing still runs separately on qualifying pushes or release tags, never in the pull request workflow.
 
 For rollout, first land the workflow and confirm that **PR validation** appears and passes on a real pull request targeting `main`. Then edit the `main-integrity` ruleset under **Settings > Rules > Rulesets** and add the exact **PR validation** check (source: **GitHub Actions**) under **Require status checks to pass**. Do not select the workflow name or an individual build job. If rolling back the workflow after enabling the requirement, remove the required check in coordination with the revert so pull requests are not blocked waiting for a check that no longer runs.
+
+### Publishing a release
+
+A maintainer releases Legerity by pushing a single `vMAJOR.MINOR.PATCH` tag, optionally with a SemVer prerelease suffix (for example, `v1.0.1-preview1`), on a commit already on `main`. Pull requests, branch pushes, and manual workflow dispatches do not publish releases.
+
+- **Stable:** The tagged commit must contain exactly one non-empty `## vMAJOR.MINOR.PATCH` section in [CHANGELOG.md](CHANGELOG.md). Only that section, including its heading, becomes the release body. Relative Markdown links to `docs/` point to the tagged version on GitHub. The release title is the tag, it is marked **Latest**, and one GitHub discussion is linked.
+- **Preview:** An exact matching changelog section is optional. If it is absent, GitHub generates the notes; it never uses the stable changelog section as a fallback. The release title is the tag, it is marked **Pre-release** rather than **Latest**, and no discussion is created.
+
+CI checks the tag and release notes, builds and tests the solution, and validates the Windows Driver on native x64 and ARM64 runners. It publishes to NuGet through the `nuget-release` Trusted Publishing environment in `ci.yml`, then publishes the GitHub release with the two validated Windows Driver ZIPs from that run. If publishing fails, fix the external issue and rerun the failed jobs for the same tag rather than moving the tag; the NuGet push skips packages that were already uploaded. Mistakes in a tagged changelog or workflow require a new version on a corrected commit, not a moved tag.
+
+Repository administrators must configure these prerequisites before the first release:
+
+1. In **Settings > Rules > Rulesets**, create a **tag ruleset** in **Active** mode. Under **Target tags**, select **Include by pattern** and enter `v*`. Enable **Restrict creations** and add only `@MADE-Apps/maintainers` (the [CODEOWNERS](.github/CODEOWNERS) team) to the bypass list, with **Always allow**. Do not add a role, GitHub App, or the Actions token to bypass. To protect existing release tags, use a separate active tag ruleset with the same `v*` target, **Restrict updates** and **Restrict deletions**, and no bypass; this keeps the creation exception from allowing tag rewrites.
+2. Before pushing a stable tag, enable **Discussions** and create a discussion category named `Releases` with the **Announcement** format. Stable CI checks that Discussions is enabled and the category exists before publishing any packages.
+3. Keep the NuGet Trusted Publishing policy bound to `.github/workflows/ci.yml` and the `nuget-release` environment, with `NUGET_USER` configured. The release workflow uses the built-in GitHub token; it does not need a personal access token.
+
+The changelog parser can be tested locally without a tag or any publishing credentials: `Invoke-Pester .\build\GetReleaseMetadata.Tests.ps1` (PowerShell 7 with Pester 5).
