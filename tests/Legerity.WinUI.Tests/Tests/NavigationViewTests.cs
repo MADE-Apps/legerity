@@ -1,9 +1,11 @@
-namespace Legerity.WinUI.Tests.Tests;
-
-using Windows.Extensions;
-using OpenQA.Selenium.Remote;
-using Pages;
+using Legerity.Windows.Extensions;
+using Legerity.WinUI.Tests.Pages;
+using Legerity.Windows.Elements.WinUI;
+using OpenQA.Selenium;
+using OpenQA.Selenium.Appium;
 using Shouldly;
+
+namespace Legerity.WinUI.Tests.Tests;
 
 [TestFixtureSource(nameof(PlatformOptions))]
 internal class NavigationViewTests : BaseTestClass
@@ -66,6 +68,30 @@ internal class NavigationViewTests : BaseTestClass
     }
 
     [Test]
+    public void ShouldKeepThePaneElementAliveWhileToggling()
+    {
+        var page = this.StartAndNavigateToPage().CloseNavigationView();
+        var locator = WindowsByExtras.AutomationId("nvSample5");
+        var pane = new CollectAfterReadingStateNavigationView((AppiumElement)page.FindElement(locator));
+
+        pane.OpenNavigationPane();
+        page.NavigationView.IsPaneOpen.ShouldBeTrue();
+    }
+
+    private sealed class CollectAfterReadingStateNavigationView(AppiumElement element) : NavigationView(element)
+    {
+        public override bool IsPaneOpen
+        {
+            get
+            {
+                var open = base.IsPaneOpen;
+                GC.Collect();
+                return open;
+            }
+        }
+    }
+
+    [Test]
     public void ShouldKeepPaneOpenIfOpenPane()
     {
         // Arrange
@@ -106,7 +132,7 @@ internal class NavigationViewTests : BaseTestClass
 
     private NavigationViewPage StartAndNavigateToPage()
     {
-        RemoteWebDriver app = this.StartApp();
+        WebDriver app = this.StartApp();
         return new HomePage(app).NavigateTo<NavigationViewPage>("NavigationView");
     }
 }

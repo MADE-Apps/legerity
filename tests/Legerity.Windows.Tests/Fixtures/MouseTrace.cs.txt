@@ -1,0 +1,40 @@
+using System;
+using System.IO;
+using System.Windows.Forms;
+
+public sealed class MouseTrace : NativeWindow
+{
+    private readonly string path;
+    private readonly string control;
+
+    public MouseTrace(Control target, string path)
+    {
+        this.path = path;
+        this.control = target.GetType().Name;
+        AssignHandle(target.Handle);
+        Write("handle initialized");
+    }
+
+    protected override void WndProc(ref Message message)
+    {
+        int id = message.Msg;
+        base.WndProc(ref message);
+        switch (id)
+        {
+            case 0x0021: // WM_MOUSEACTIVATE
+            case 0x0084: // WM_NCHITTEST
+            case 0x0201: // WM_LBUTTONDOWN
+            case 0x0202: // WM_LBUTTONUP
+            case 0x0204: // WM_RBUTTONDOWN
+            case 0x0205: // WM_RBUTTONUP
+                Write(string.Format("message=0x{0:X} result=0x{1:X}", id, message.Result.ToInt64()));
+                break;
+        }
+    }
+
+    private void Write(string entry)
+    {
+        File.AppendAllText(path, string.Format("{0:O} {1} hwnd=0x{2:X} {3}{4}",
+            DateTimeOffset.UtcNow, control, Handle.ToInt64(), entry, Environment.NewLine));
+    }
+}

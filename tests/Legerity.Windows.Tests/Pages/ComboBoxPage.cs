@@ -1,20 +1,20 @@
-namespace Legerity.Windows.Tests.Pages;
 
 using Legerity.Windows.Elements.Core;
 using OpenQA.Selenium;
-using OpenQA.Selenium.Remote;
+
+namespace Legerity.Windows.Tests.Pages;
 
 internal class ComboBoxPage : BaseNavigationPage
 {
-    private readonly By colorComboBox = By.Name("Colors");
+    private static readonly By ColorComboBoxLocator = By.Name("Colors");
 
-    public ComboBoxPage(RemoteWebDriver app) : base(app)
+    public ComboBoxPage(WebDriver app) : base(app)
     {
     }
 
-    protected override By Trait => By.XPath(".//*[@Name='ComboBox'][@AutomationId='TitleTextBlock']");
+    protected override By Trait => ColorComboBoxLocator;
 
-    public ComboBox ColorComboBox => this.FindElement(this.colorComboBox);
+    public ComboBox ColorComboBox => this.FindElement(ColorComboBoxLocator);
 
     public ComboBoxPage SelectColorByName(string name)
     {

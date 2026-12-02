@@ -1,16 +1,17 @@
-namespace Legerity.Windows.Tests.Pages;
 
 using Legerity.Windows.Elements.Core;
 using OpenQA.Selenium;
-using OpenQA.Selenium.Remote;
+using OpenQA.Selenium.Appium;
+
+namespace Legerity.Windows.Tests.Pages;
 
 internal class SliderPage : BaseNavigationPage
 {
-    public SliderPage(RemoteWebDriver app) : base(app)
+    public SliderPage(WebDriver app) : base(app)
     {
     }
 
-    public Slider SimpleSlider => this.FindElement(By.Name("simple slider"));
+    public Slider SimpleSlider => this.FindElement(MobileBy.AccessibilityId("Slider1"));
 
     public Slider RangeStepSlider => this.FindElement(WindowsByExtras.AutomationId("Slider2"));
 

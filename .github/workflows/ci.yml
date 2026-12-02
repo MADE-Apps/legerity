@@ -8,34 +8,45 @@ on:
     - main
     paths:
     - src/**
-    - samples/**
     - tests/**
     - build/**
     - tools/**
     - .github/workflows/ci.yml
+    - Directory.Build.props
+    - global.json
   pull_request:
     branches:
     - main
     paths:
     - src/**
-    - samples/**
     - tests/**
     - build/**
     - tools/**
     - .github/workflows/ci.yml
+    - Directory.Build.props
+    - global.json
   workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
 
 jobs:
   build:
+    runs-on: windows-latest
 
     env:
       BUILD_CONFIG: 'Release'
       SOLUTION: 'src/Legerity.sln'
-
-    runs-on: ubuntu-latest
+      CHROME_TEST_VERSION: '148.0.7778.167'
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v6
+      with:
+        fetch-depth: 0
 
     - name: Get Build Version
       run: |
@@ -45,20 +56,80 @@ jobs:
         echo "BUILD_VERSION=$version" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf-8 -Append
       shell: pwsh
 
-    - name: Setup .NET 6.0
-      uses: actions/setup-dotnet@v1
+    - name: Setup .NET 10.0
+      uses: actions/setup-dotnet@v5
       with:
-        dotnet-version: 6.0.x
-
-    - name: Setup NuGet
-      uses: NuGet/setup-nuget@v1.0.5
+        dotnet-version: 10.0.x
 
     - name: Restore dependencies
-      run: dotnet restore $SOLUTION
+      run: dotnet restore $env:SOLUTION
 
     - name: Build
-      run: dotnet build $SOLUTION --configuration $BUILD_CONFIG -p:Version=$BUILD_VERSION --no-restore
+      run: dotnet build $env:SOLUTION --configuration $env:BUILD_CONFIG --no-restore -p:Version=$env:BUILD_VERSION
 
-    - name: Publish
-      if: startsWith(github.ref, 'refs/tags/v')
-      run: nuget push **\*.nupkg -Source 'https://api.nuget.org/v3/index.json' -ApiKey ${{secrets.NUGET_API_KEY}}
+    - name: Set up Chrome for browser tests
+      run: |
+        $archive = Join-Path $env:RUNNER_TEMP 'chrome-test.zip'
+        curl.exe --fail --silent --show-error --retry 2 -o $archive "https://storage.googleapis.com/chrome-for-testing-public/$env:CHROME_TEST_VERSION/win64/chrome-win64.zip"
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        Expand-Archive -LiteralPath $archive -DestinationPath $env:RUNNER_TEMP
+        $chrome = Join-Path $env:RUNNER_TEMP 'chrome-win64\chrome.exe'
+        if (-not (Test-Path -LiteralPath $chrome)) { throw 'Chrome for Testing was not extracted.' }
+        "LEGERITY_CHROME_BINARY=$chrome" >> $env:GITHUB_ENV
+
+    - name: Test Core with Selenium
+      run: dotnet test tests/Legerity.Core.Tests --configuration $env:BUILD_CONFIG --no-build --no-restore
+
+    - name: Test Web with Selenium
+      run: dotnet test tests/Legerity.Web.Tests --configuration $env:BUILD_CONFIG --no-build --no-restore -- NUnit.NumberOfTestWorkers=2
+
+  windows-driver:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: write
+    uses: ./.github/workflows/windows-driver.yml
+    with:
+      publish-release: true
+
+  publish:
+    needs: [build, windows-driver]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: windows-latest
+
+    env:
+      BUILD_CONFIG: 'Release'
+      SOLUTION: 'src/Legerity.sln'
+
+    steps:
+    - uses: actions/checkout@v6
+      with:
+        fetch-depth: 0
+
+    - name: Get Build Version
+      run: |
+        Import-Module .\build\GetBuildVersion.psm1
+        Write-Host $Env:GITHUB_REF
+        $version = GetBuildVersion -VersionString $Env:GITHUB_REF
+        echo "BUILD_VERSION=$version" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf-8 -Append
+      shell: pwsh
+
+    - name: Setup .NET 10.0
+      uses: actions/setup-dotnet@v5
+      with:
+        dotnet-version: 10.0.x
+
+    - name: Restore dependencies
+      run: dotnet restore $env:SOLUTION
+
+    - name: Build
+      run: dotnet build $env:SOLUTION --configuration $env:BUILD_CONFIG --no-restore -p:Version=$env:BUILD_VERSION
+
+    - name: Publish to NuGet.org
+      env:
+        NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+      run: |
+        $packages = @(Get-ChildItem . -Recurse -Filter *.nupkg -File)
+        if ($packages.Count -eq 0) { throw 'No NuGet packages were built.' }
+        .\build\PublishNuGetPackages.ps1 -PackagePaths $packages.FullName -ApiKey $env:NUGET_API_KEY
+      shell: pwsh

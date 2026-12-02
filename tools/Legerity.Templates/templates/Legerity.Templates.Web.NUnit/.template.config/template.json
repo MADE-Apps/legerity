@@ -12,6 +12,9 @@
   "sourceName": "Legerity.Templates.Web.NUnit",
   "sources": [
     {
+      "rename": {
+        "Legerity.Templates.Web.NUnit.csproj.template": "Legerity.Templates.Web.NUnit.csproj"
+      },
       "modifiers": [
         {
           "exclude": [

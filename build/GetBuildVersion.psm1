@@ -3,10 +3,12 @@ Function GetBuildVersion {
         [string]$VersionString
     )
 
-    # Process through regex
-    $VersionString -match "(?<major>\d+)(\.(?<minor>\d+))?(\.(?<patch>\d+))?(\-(?<pre>[0-9A-Za-z\-\.]+))?(\+(?<build>\d+))?" | Out-Null
+    if ($VersionString.StartsWith('refs/tags/') -and
+        $VersionString -cnotmatch '^refs/tags/v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-(0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)(\.(0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*))*)?$') {
+        throw "Release tag '$VersionString' must be vMAJOR.MINOR.PATCH with an optional SemVer prerelease."
+    }
 
-    if ($matches -eq $null) {
+    if ($VersionString -notmatch "^(?:refs/tags/)?v?(?<major>\d+)(\.(?<minor>\d+))?(\.(?<patch>\d+))?(\-(?<pre>[0-9A-Za-z\-\.]+))?(\+(?<build>\d+))?$") {
         return "1.0.0-build"
     }
 

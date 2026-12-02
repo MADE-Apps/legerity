@@ -1,7 +1,9 @@
-namespace Legerity.Web;
+// MADE Apps licenses this file to you under the MIT license.
+// See the LICENSE file in the project root for more information.
 
 using OpenQA.Selenium;
 
+namespace Legerity.Web;
 /// <summary>
 /// Defines a collection of extra locator constraints for <see cref="By"/>.
 /// </summary>
@@ -14,7 +16,7 @@ public static class WebByExtras
     /// <returns>A <see cref="By"/> object the driver can use to find elements.</returns>
     public static By InputType(string inputType)
     {
-        return By.XPath($"//input[@type='{inputType}']");
+        return new ByAll(By.TagName("input"), ByExtras.Attribute("type", inputType));
     }
 
     /// <summary>
@@ -59,6 +61,6 @@ public static class WebByExtras
     /// <returns>A <see cref="By"/> object the driver can use to find elements.</returns>
     public static By TableDataRow()
     {
-        return By.XPath("//tr[td]");
+        return By.XPath(".//tr[td]");
     }
 }

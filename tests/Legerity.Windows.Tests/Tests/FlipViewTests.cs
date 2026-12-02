@@ -1,9 +1,10 @@
-namespace Legerity.Windows.Tests.Tests;
-
 using Legerity.Extensions;
-using OpenQA.Selenium.Remote;
-using Pages;
+using Legerity.Windows.Tests.Pages;
+using OpenQA.Selenium;
+using OpenQA.Selenium.Support.UI;
 using Shouldly;
+
+namespace Legerity.Windows.Tests.Tests;
 
 [TestFixtureSource(nameof(PlatformOptions))]
 internal class FlipViewTests : BaseTestClass
@@ -17,39 +18,37 @@ internal class FlipViewTests : BaseTestClass
     public void ShouldSelectNextItem()
     {
         // Arrange
-        RemoteWebDriver app = this.StartApp();
+        WebDriver app = this.StartApp();
         FlipViewPage flipViewPage = new HomePage(app).NavigateTo<FlipViewPage>("FlipView").SelectXamlFlipViewItemByIndex(1);
-        int selectedItem = flipViewPage.XamlFlipView.SelectedIndex;
-        int expected = selectedItem + 1;
+        flipViewPage.XamlFlipView.SelectedIndex.ShouldBe(1);
 
         // Act
         flipViewPage.SelectNextXamlFlipViewItem();
 
         // Assert
-        flipViewPage.XamlFlipView.SelectedIndex.ShouldBe(expected);
+        new WebDriverWait(app, ImplicitWait).Until(_ => flipViewPage.XamlFlipView.SelectedIndex == 2);
     }
 
     [Test]
     public void ShouldSelectPreviousItem()
     {
         // Arrange
-        RemoteWebDriver app = this.StartApp();
+        WebDriver app = this.StartApp();
         FlipViewPage flipViewPage = new HomePage(app).NavigateTo<FlipViewPage>("FlipView").SelectXamlFlipViewItemByIndex(1);
-        int selectedItem = flipViewPage.XamlFlipView.SelectedIndex;
-        int expected = selectedItem - 1;
+        flipViewPage.XamlFlipView.SelectedIndex.ShouldBe(1);
 
         // Act
         flipViewPage.SelectPreviousXamlFlipViewItem();
 
         // Assert
-        flipViewPage.XamlFlipView.SelectedIndex.ShouldBe(expected);
+        new WebDriverWait(app, ImplicitWait).Until(_ => flipViewPage.XamlFlipView.SelectedIndex == 0);
     }
 
     [Test]
     public void ShouldSelectItemByName()
     {
         // Arrange
-        RemoteWebDriver app = this.StartApp();
+        WebDriver app = this.StartApp();
         FlipViewPage flipViewPage = new HomePage(app).NavigateTo<FlipViewPage>("FlipView");
         const string expected = "Grapes";
 
@@ -64,7 +63,7 @@ internal class FlipViewTests : BaseTestClass
     public void ShouldSelectItemByIndex()
     {
         // Arrange
-        RemoteWebDriver app = this.StartApp();
+        WebDriver app = this.StartApp();
         FlipViewPage flipViewPage = new HomePage(app).NavigateTo<FlipViewPage>("FlipView");
         const int expected = 2;
 
@@ -73,5 +72,17 @@ internal class FlipViewTests : BaseTestClass
 
         // Assert
         flipViewPage.XamlFlipView.SelectedIndex.ShouldBe(expected);
+    }
+
+    [Test]
+    public void ShouldNotChangeTheSelectedItemWhenTheRequestedItemIsMissing()
+    {
+        var app = this.StartApp();
+        var page = new HomePage(app).NavigateTo<FlipViewPage>("FlipView");
+        page.SelectXamlFlipViewItemByIndex(1);
+
+        Should.Throw<NoSuchElementException>(() => page.SelectXamlFlipViewItem("Not a Gallery image"));
+        page.XamlFlipView.SelectedIndex.ShouldBe(1);
+        page.XamlFlipView.SelectedItem.GetName().ShouldBe("Grapes");
     }
 }

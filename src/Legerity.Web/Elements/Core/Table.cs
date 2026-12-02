@@ -1,11 +1,10 @@
-namespace Legerity.Web.Elements.Core;
+// MADE Apps licenses this file to you under the MIT license.
+// See the LICENSE file in the project root for more information.
 
-using System.Collections.Generic;
-using System.Linq;
 using Legerity.Extensions;
 using OpenQA.Selenium;
-using OpenQA.Selenium.Remote;
 
+namespace Legerity.Web.Elements.Core;
 /// <summary>
 /// Defines a <see cref="IWebElement"/> wrapper for the core web Table control.
 /// </summary>
@@ -18,7 +17,7 @@ public class Table : WebElementWrapper
     /// The <see cref="IWebElement"/> reference.
     /// </param>
     public Table(IWebElement element)
-        : this(element as RemoteWebElement)
+        : this(element as WebElement)
     {
     }
 
@@ -26,9 +25,9 @@ public class Table : WebElementWrapper
     /// Initializes a new instance of the <see cref="Table"/> class.
     /// </summary>
     /// <param name="element">
-    /// The <see cref="RemoteWebElement"/> reference.
+    /// The <see cref="WebElement"/> reference.
     /// </param>
-    public Table(RemoteWebElement element)
+    public Table(WebElement element)
         : base(element)
     {
     }
@@ -42,7 +41,21 @@ public class Table : WebElementWrapper
     /// Gets the header names for the table.
     /// </summary>
     /// <exception cref="StaleElementReferenceException">Thrown when the target element is no longer valid in the document DOM.</exception>
-    public virtual IEnumerable<string> Headers => this.IsFirstRowHeaders ? this.Rows.FirstOrDefault().GetAllChildElements().Select(x => x.Text) : this.Element.FindElements(WebByExtras.TableHeaderCell()).Select(x => x.Text);
+    public virtual IEnumerable<string> Headers
+    {
+        get
+        {
+            if (!this.IsFirstRowHeaders)
+            {
+                return this.Element.FindElements(WebByExtras.TableHeaderCell()).Select(x => x.Text);
+            }
+
+            var rows = this.Rows;
+            var cells = rows.FirstOrDefault()?.GetAllChildElements();
+            GC.KeepAlive(rows);
+            return cells?.Select(x => x.Text) ?? [];
+        }
+    }
 
     /// <summary>
     /// Gets the collection of rows associated with the table. If a header row exists, that will be included.
@@ -64,7 +77,7 @@ public class Table : WebElementWrapper
     /// <returns>
     /// The <see cref="Table"/>.
     /// </returns>
-    public static implicit operator Table(RemoteWebElement element)
+    public static implicit operator Table(WebElement element)
     {
         return new Table(element);
     }
@@ -82,28 +95,32 @@ public class Table : WebElementWrapper
             dictionary.Add(header, tableRow.Values.ElementAt(valueIdx));
         }
 
+        var element = this.Element;
         var headers = this.Headers.ToList();
 
-        int dataRowIdx = this.IsFirstRowHeaders ? idx + 1 : idx;
-        TableRow dataRow = this.Rows.ElementAt(dataRowIdx);
+        var dataRowIdx = this.IsFirstRowHeaders ? idx + 1 : idx;
+        var rows = this.Rows;
+        TableRow dataRow = rows.ElementAt(dataRowIdx);
 
         var rowValues = new Dictionary<string, string>();
 
-        if (headers.Any())
+        if (headers.Count != 0)
         {
-            for (int i = 0; i < headers.Count; i++)
+            for (var i = 0; i < headers.Count; i++)
             {
                 AddRowData(rowValues, headers.ElementAt(i), dataRow, i);
             }
         }
         else
         {
-            for (int i = 0; i < dataRow.Values.Count(); i++)
+            for (var i = 0; i < dataRow.Values.Count(); i++)
             {
                 AddRowData(rowValues, $"Col{i}", dataRow, i);
             }
         }
 
+        GC.KeepAlive(rows);
+        GC.KeepAlive(element);
         return rowValues;
     }
 
@@ -115,9 +132,12 @@ public class Table : WebElementWrapper
     /// <exception cref="StaleElementReferenceException">Thrown when the target element is no longer valid in the document DOM.</exception>
     public virtual IEnumerable<string> GetColumnDataByHeader(string header)
     {
+        var element = this.Element;
         var headers = this.Headers.ToList();
-        int idx = headers.IndexOf(header);
-        return this.GetColumnDataByIndex(idx);
+        var idx = headers.IndexOf(header);
+        var values = this.GetColumnDataByIndex(idx);
+        GC.KeepAlive(element);
+        return values;
     }
 
     /// <summary>
@@ -133,7 +153,6 @@ public class Table : WebElementWrapper
             return null;
         }
 
-        var dataRows = this.DataRows.ToList();
-        return dataRows.Select(row => row.Values.ElementAt(idx)).ToList();
+        return this.DataRows.Select(row => row.Values.ElementAt(idx)).ToList();
     }
 }

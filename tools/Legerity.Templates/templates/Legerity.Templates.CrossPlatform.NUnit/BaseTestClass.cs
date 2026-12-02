@@ -1,9 +1,5 @@
 namespace Legerity.Templates.CrossPlatform.NUnit;
 
-using System;
-using System.Collections.Generic;
-using System.IO;
-
 /// <summary>
 /// Defines the base test class for setting up and running UI tests.
 /// </summary>
@@ -49,7 +45,7 @@ public abstract class BaseTestClass : LegerityTestClass
         {
             AppId = AndroidApplication,
             AppActivity = AndroidApplicationActivity,
-            DriverUri = "http://localhost:4723/wd/hub",
+            DriverUri = "http://localhost:4723",
             LaunchAppiumServer = false,
             ImplicitWait = ImplicitWait
         },
@@ -59,7 +55,7 @@ public abstract class BaseTestClass : LegerityTestClass
             DeviceName = "iPhone SE (3rd generation) Simulator",
             DeviceId = "56755E6F-741B-478F-BB1B-A48E05ACFE8A",
             OSVersion = "15.4",
-            DriverUri = "http://192.168.86.172:4723/wd/hub",
+            DriverUri = "http://localhost:4723",
             LaunchAppiumServer = false,
             ImplicitWait = ImplicitWait
         },
@@ -72,7 +68,7 @@ public abstract class BaseTestClass : LegerityTestClass
         new WindowsAppManagerOptions(WindowsApplication)
         {
             DriverUri = "http://127.0.0.1:4723",
-            LaunchWinAppDriver = true,
+            LaunchDriver = true,
             Maximize = true,
             ImplicitWait = ImplicitWait
         }

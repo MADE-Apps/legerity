@@ -1,7 +1,8 @@
-namespace Legerity.Web.Tests.Tests;
-
 using Legerity.Helpers;
-using OpenQA.Selenium.Remote;
+using Legerity.Web.Tests.Pages;
+using OpenQA.Selenium;
+
+namespace Legerity.Web.Tests.Tests;
 
 internal abstract class W3SchoolsBaseTestClass : BaseTestClass
 {
@@ -14,8 +15,8 @@ internal abstract class W3SchoolsBaseTestClass : BaseTestClass
     {
     }
 
-    protected RemoteWebDriver StartApp(AppManagerOptions options = default)
+    protected WebDriver StartApp(AppManagerOptions options = default)
     {
-        return this.StartApp(options ?? this.Options, WaitUntilConditions.TitleContains("W3Schools"), ImplicitWait);
+        return this.StartApp(options ?? this.Options, WaitUntilConditions.TitleContains(LocalWebFixture.Title), ImplicitWait);
     }
 }

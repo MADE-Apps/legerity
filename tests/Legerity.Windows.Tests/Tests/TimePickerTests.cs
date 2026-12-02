@@ -1,8 +1,8 @@
-namespace Legerity.Windows.Tests.Tests;
+using Legerity.Windows.Tests.Pages;
+using OpenQA.Selenium;
+using Shouldly;
 
-using System;
-using OpenQA.Selenium.Remote;
-using Pages;
+namespace Legerity.Windows.Tests.Tests;
 
 [TestFixtureSource(nameof(PlatformOptions))]
 internal class TimePickerTests : BaseTestClass
@@ -18,13 +18,16 @@ internal class TimePickerTests : BaseTestClass
         // Arrange
         TimePickerPage timePickerPage = this.StartAndNavigateToPage();
 
-        // Act & Assert
+        // Act
         timePickerPage.SetTimePickerTime(new TimeSpan(12, 30, 0));
+
+        // Assert
+        timePickerPage.SelectedTimeLabel.ShouldContain("12:30");
     }
 
     private TimePickerPage StartAndNavigateToPage()
     {
-        RemoteWebDriver app = this.StartApp();
+        WebDriver app = this.StartApp();
         return new HomePage(app).NavigateTo<TimePickerPage>("TimePicker");
     }
 }

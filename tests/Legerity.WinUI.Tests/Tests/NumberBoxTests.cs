@@ -1,8 +1,9 @@
-namespace Legerity.WinUI.Tests.Tests;
-
-using OpenQA.Selenium.Remote;
-using Pages;
+using Legerity.WinUI.Tests.Pages;
+using OpenQA.Selenium;
+using OpenQA.Selenium.Support.UI;
 using Shouldly;
+
+namespace Legerity.WinUI.Tests.Tests;
 
 [TestFixtureSource(nameof(PlatformOptions))]
 internal class NumberBoxTests : BaseTestClass
@@ -22,7 +23,7 @@ internal class NumberBoxTests : BaseTestClass
         numberBoxPage.SetSpinnerNumberBoxValue(10);
 
         // Assert
-        numberBoxPage.SpinnerNumberBox.Value.ShouldBe(10);
+        new WebDriverWait(numberBoxPage.App, ImplicitWait).Until(_ => numberBoxPage.SpinnerNumberBox.Value == 10);
     }
 
     [Test]
@@ -73,7 +74,7 @@ internal class NumberBoxTests : BaseTestClass
 
     private NumberBoxPage StartAndNavigateToPage()
     {
-        RemoteWebDriver app = this.StartApp();
+        WebDriver app = this.StartApp();
         return new HomePage(app).NavigateTo<NumberBoxPage>("NumberBox");
     }
 }

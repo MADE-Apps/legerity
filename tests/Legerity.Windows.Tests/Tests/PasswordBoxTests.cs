@@ -1,8 +1,9 @@
-namespace Legerity.Windows.Tests.Tests;
-
-using OpenQA.Selenium.Remote;
-using Pages;
+using Legerity.Windows.Tests.Pages;
+using OpenQA.Selenium;
+using OpenQA.Selenium.Support.UI;
 using Shouldly;
+
+namespace Legerity.Windows.Tests.Tests;
 
 [TestFixtureSource(nameof(PlatformOptions))]
 internal class PasswordBoxTests : BaseTestClass
@@ -16,15 +17,32 @@ internal class PasswordBoxTests : BaseTestClass
     public void ShouldSetPassword()
     {
         // Arrange
-        RemoteWebDriver app = this.StartApp();
+        WebDriver app = this.StartApp();
         PasswordBoxPage passwordBoxPage = new HomePage(app).NavigateTo<PasswordBoxPage>("PasswordBox");
 
-        // Act
-        passwordBoxPage.SetPassword("password");
-        passwordBoxPage.PasswordBox.RevealPassword();
+        const string input = "password";
+        var passwordBox = passwordBoxPage.PasswordBox;
 
-        // Assert
-        passwordBoxPage.PasswordBox.Password.ShouldBe("password");
-        passwordBoxPage.PasswordBox.HidePassword();
+        passwordBox.SetText(input);
+        new WebDriverWait(app, ImplicitWait).Until(_ => passwordBox.Password.Length == input.Length);
+        AssertMasked(passwordBox.Password);
+        passwordBox.RevealPassword();
+        try
+        {
+            AssertMasked(passwordBox.Password);
+            AssertMasked(passwordBox.Element.GetAttribute("Value.Value"));
+        }
+        finally
+        {
+            passwordBox.HidePassword();
+        }
+
+        AssertMasked(passwordBox.Password);
+
+        static void AssertMasked(string value)
+        {
+            value.Length.ShouldBe(input.Length);
+            value.All(character => character == value[0]).ShouldBeTrue();
+        }
     }
 }

@@ -1,14 +1,13 @@
-namespace Legerity.Core.Tests.Tests;
+// MADE Apps licenses this file to you under the MIT license.
+// See the LICENSE file in the project root for more information.
 
-using System;
 using System.Collections.ObjectModel;
-using System.IO;
 using Legerity.Core.Tests.Pages;
+using Legerity.Web.Extensions;
 using OpenQA.Selenium;
-using OpenQA.Selenium.Chrome;
-using OpenQA.Selenium.Remote;
 using Shouldly;
-using Web.Extensions;
+
+namespace Legerity.Core.Tests.Tests;
 
 [TestFixture]
 [Parallelizable(ParallelScope.All)]
@@ -18,23 +17,10 @@ internal class ByNestedTests : BaseTestClass
     public void ShouldFindElementByNested()
     {
         // Arrange
-        var options = new WebAppManagerOptions(
-            WebAppDriverType.Chrome,
-            Path.Combine(Environment.CurrentDirectory))
-        {
-            Url = "https://www.w3schools.com/tags/tryit.asp?filename=tryhtml5_input_type_radio",
-            ImplicitWait = ImplicitWait,
-            DriverOptions = new ChromeOptions()
-        };
-
-        RemoteWebDriver app = this.StartApp(options);
-
-        W3SchoolsPage page = new W3SchoolsPage(app)
-            .AcceptCookies<W3SchoolsPage>()
-            .SwitchToContentFrame<W3SchoolsPage>();
+        RadioFormPage page = this.StartRadioForm();
 
         // Act
-        RemoteWebElement element = page.FindElement(new ByNested(By.TagName("form"), By.TagName("input")));
+        WebElement element = page.FindElement(new ByNested(By.TagName("form"), By.TagName("input")));
 
         // Assert
         element.ShouldNotBeNull();
@@ -45,23 +31,10 @@ internal class ByNestedTests : BaseTestClass
     public void ShouldFindElementsByNested()
     {
         // Arrange
-        var options = new WebAppManagerOptions(
-            WebAppDriverType.Chrome,
-            Path.Combine(Environment.CurrentDirectory))
-        {
-            Url = "https://www.w3schools.com/tags/tryit.asp?filename=tryhtml5_input_type_radio",
-            ImplicitWait = ImplicitWait,
-            DriverOptions = new ChromeOptions()
-        };
-
-        RemoteWebDriver app = this.StartApp(options);
-
-        W3SchoolsPage page = new W3SchoolsPage(app)
-            .AcceptCookies<W3SchoolsPage>()
-            .SwitchToContentFrame<W3SchoolsPage>();
+        RadioFormPage page = this.StartRadioForm();
 
         // Act
-        ReadOnlyCollection<RemoteWebElement> elements =
+        ReadOnlyCollection<WebElement> elements =
             page.FindElements(new ByNested(By.TagName("form"), WebByExtras.InputType("radio")));
 
         // Assert
@@ -72,20 +45,7 @@ internal class ByNestedTests : BaseTestClass
     [Test]
     public void ShouldThrowNoSuchElementExceptionIfFindElementReturnsNoResult()
     {
-        var options = new WebAppManagerOptions(
-            WebAppDriverType.Chrome,
-            Path.Combine(Environment.CurrentDirectory))
-        {
-            Url = "https://www.w3schools.com/tags/tryit.asp?filename=tryhtml5_input_type_radio",
-            ImplicitWait = ImplicitWait,
-            DriverOptions = new ChromeOptions()
-        };
-
-        RemoteWebDriver app = this.StartApp(options);
-
-        W3SchoolsPage page = new W3SchoolsPage(app)
-            .AcceptCookies<W3SchoolsPage>()
-            .SwitchToContentFrame<W3SchoolsPage>();
+        RadioFormPage page = this.StartRadioForm();
 
         // Act & Assert
         Should.Throw<NoSuchElementException>(
@@ -96,23 +56,10 @@ internal class ByNestedTests : BaseTestClass
     public void ShouldReturnEmptyCollectionIfFindElementsReturnsNoResult()
     {
         // Arrange
-        var options = new WebAppManagerOptions(
-            WebAppDriverType.Chrome,
-            Path.Combine(Environment.CurrentDirectory))
-        {
-            Url = "https://www.w3schools.com/tags/tryit.asp?filename=tryhtml5_input_type_radio",
-            ImplicitWait = ImplicitWait,
-            DriverOptions = new ChromeOptions()
-        };
-
-        RemoteWebDriver app = this.StartApp(options);
-
-        W3SchoolsPage page = new W3SchoolsPage(app)
-            .AcceptCookies<W3SchoolsPage>()
-            .SwitchToContentFrame<W3SchoolsPage>();
+        RadioFormPage page = this.StartRadioForm();
 
         // Act
-        ReadOnlyCollection<RemoteWebElement> elements =
+        ReadOnlyCollection<WebElement> elements =
             page.FindElements(new ByNested(By.TagName("form"), By.TagName("div")));
 
         // Assert

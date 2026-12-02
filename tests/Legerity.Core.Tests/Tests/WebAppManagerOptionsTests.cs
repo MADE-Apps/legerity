@@ -1,11 +1,11 @@
-namespace Legerity.Core.Tests.Tests;
+// MADE Apps licenses this file to you under the MIT license.
+// See the LICENSE file in the project root for more information.
 
-using System;
 using System.Drawing;
-using System.IO;
-using OpenQA.Selenium.Chrome;
-using OpenQA.Selenium.Remote;
+using OpenQA.Selenium;
 using Shouldly;
+
+namespace Legerity.Core.Tests.Tests;
 
 [TestFixture]
 [Parallelizable(ParallelScope.All)]
@@ -15,18 +15,11 @@ internal class WebAppManagerOptionsTests : BaseTestClass
     public void ShouldLaunchBrowserAtDesiredSize()
     {
         // Arrange
-        var options = new WebAppManagerOptions(
-            WebAppDriverType.Chrome,
-            Path.Combine(Environment.CurrentDirectory))
-        {
-            DesiredSize = new Size(1280, 800),
-            Url = "https://www.w3schools.com/tags/tryit.asp?filename=tryhtml5_input_type_radio",
-            ImplicitWait = ImplicitWait,
-            DriverOptions = new ChromeOptions()
-        };
-        
+        var options = CreateChromeOptions();
+        options.DesiredSize = new Size(1100, 700);
+
         // Act
-        RemoteWebDriver app = this.StartApp(options);
+        WebDriver app = this.StartApp(options);
 
         // Assert
         app.Manage().Window.Size.ShouldBe(options.DesiredSize);

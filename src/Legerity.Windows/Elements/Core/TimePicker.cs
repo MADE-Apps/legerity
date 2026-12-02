@@ -1,13 +1,12 @@
-namespace Legerity.Windows.Elements.Core;
+// MADE Apps licenses this file to you under the MIT license.
+// See the LICENSE file in the project root for more information.
 
-using System;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Appium;
-using OpenQA.Selenium.Appium.Windows;
-using OpenQA.Selenium.Remote;
 
+namespace Legerity.Windows.Elements.Core;
 /// <summary>
-/// Defines a <see cref="WindowsElement"/> wrapper for the core UWP TimePicker control.
+/// Defines a <see cref="AppiumElement"/> wrapper for the core UWP TimePicker control.
 /// </summary>
 public class TimePicker : WindowsElementWrapper
 {
@@ -15,53 +14,25 @@ public class TimePicker : WindowsElementWrapper
     /// Initializes a new instance of the <see cref="TimePicker"/> class.
     /// </summary>
     /// <param name="element">
-    /// The <see cref="WindowsElement"/> reference.
+    /// The <see cref="AppiumElement"/> reference.
     /// </param>
-    public TimePicker(WindowsElement element)
+    public TimePicker(AppiumElement element)
         : base(element)
     {
     }
 
     /// <summary>
-    /// Allows conversion of a <see cref="WindowsElement"/> to the <see cref="TimePicker"/> without direct casting.
+    /// Allows conversion of a <see cref="WebElement"/> to the <see cref="TimePicker"/> without direct casting.
     /// </summary>
     /// <param name="element">
-    /// The <see cref="WindowsElement"/>.
+    /// The <see cref="WebElement"/>.
     /// </param>
     /// <returns>
     /// The <see cref="TimePicker"/>.
     /// </returns>
-    public static implicit operator TimePicker(WindowsElement element)
+    public static implicit operator TimePicker(WebElement element)
     {
-        return new TimePicker(element);
-    }
-
-    /// <summary>
-    /// Allows conversion of a <see cref="AppiumWebElement"/> to the <see cref="TimePicker"/> without direct casting.
-    /// </summary>
-    /// <param name="element">
-    /// The <see cref="AppiumWebElement"/>.
-    /// </param>
-    /// <returns>
-    /// The <see cref="TimePicker"/>.
-    /// </returns>
-    public static implicit operator TimePicker(AppiumWebElement element)
-    {
-        return new TimePicker(element as WindowsElement);
-    }
-
-    /// <summary>
-    /// Allows conversion of a <see cref="RemoteWebElement"/> to the <see cref="TimePicker"/> without direct casting.
-    /// </summary>
-    /// <param name="element">
-    /// The <see cref="RemoteWebElement"/>.
-    /// </param>
-    /// <returns>
-    /// The <see cref="TimePicker"/>.
-    /// </returns>
-    public static implicit operator TimePicker(RemoteWebElement element)
-    {
-        return new TimePicker(element as WindowsElement);
+        return new TimePicker(element as AppiumElement);
     }
 
     /// <summary>
@@ -72,17 +43,14 @@ public class TimePicker : WindowsElementWrapper
     /// </param>
     /// <exception cref="InvalidElementStateException">Thrown when an element is not enabled.</exception>
     /// <exception cref="StaleElementReferenceException">Thrown when an element is no longer valid in the document DOM.</exception>
-    /// <exception cref="ElementNotVisibleException">Thrown when an element is not visible.</exception>
     /// <exception cref="NoSuchElementException">Thrown when no element matches the expected locator.</exception>
     public virtual void SetTime(TimeSpan time)
     {
-        // Taps the time picker to show the popup.
-        this.Click();
+        this.Element.FindElement(MobileBy.AccessibilityId("FlyoutButton")).Click();
 
-        // Finds the popup and changes the time.
-        WindowsElement popup = this.Driver.FindElement(WindowsByExtras.AutomationId("TimePickerFlyoutPresenter"));
-        popup.FindElement(WindowsByExtras.AutomationId("HourLoopingSelector")).FindElementByName(time.ToString("%h")).Click();
-        popup.FindElement(WindowsByExtras.AutomationId("MinuteLoopingSelector")).FindElementByName(time.ToString("mm")).Click();
-        popup.FindElement(WindowsByExtras.AutomationId("AcceptButton")).Click();
+        AppiumElement popup = this.Driver.FindElement(MobileBy.AccessibilityId("TimePickerFlyoutPresenter"));
+        popup.FindElement(MobileBy.AccessibilityId("HourLoopingSelector")).FindElement(By.Name(time.ToString("%h"))).Click();
+        popup.FindElement(MobileBy.AccessibilityId("MinuteLoopingSelector")).FindElement(By.Name(time.ToString("mm"))).Click();
+        popup.FindElement(MobileBy.AccessibilityId("AcceptButton")).Click();
     }
 }

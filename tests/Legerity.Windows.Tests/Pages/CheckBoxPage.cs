@@ -1,18 +1,18 @@
-namespace Legerity.Windows.Tests.Pages;
 
-using Elements.Core;
+using Legerity.Windows.Elements.Core;
 using OpenQA.Selenium;
-using OpenQA.Selenium.Remote;
+
+namespace Legerity.Windows.Tests.Pages;
 
 internal class CheckBoxPage : BaseNavigationPage
 {
-    public CheckBoxPage(RemoteWebDriver app) : base(app)
+    public CheckBoxPage(WebDriver app) : base(app)
     {
     }
 
-    public CheckBox TwoStateCheckBox => this.FindElement(By.Name("Two-state CheckBox"));
+    public CheckBox TwoStateCheckBox => this.FindElement(By.XPath(".//*[@Name='Two-state' or @Name='Two-state CheckBox']"));
 
-    public CheckBox ThreeStateCheckBox => this.FindElement(By.Name("Three-state CheckBox"));
+    public CheckBox ThreeStateCheckBox => this.FindElement(By.XPath(".//*[@Name='Three-state' or @Name='Three-state CheckBox']"));
 
     public CheckBoxPage CheckOnTwoStateCheckBox()
     {

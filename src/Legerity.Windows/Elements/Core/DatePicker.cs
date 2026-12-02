@@ -1,15 +1,17 @@
-namespace Legerity.Windows.Elements.Core;
+// MADE Apps licenses this file to you under the MIT license.
+// See the LICENSE file in the project root for more information.
 
-using System;
+using System.Globalization;
 using System.Text.RegularExpressions;
 using Legerity.Extensions;
+using Legerity.Windows.Extensions;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Appium;
-using OpenQA.Selenium.Appium.Windows;
-using OpenQA.Selenium.Remote;
+using OpenQA.Selenium.Support.UI;
 
+namespace Legerity.Windows.Elements.Core;
 /// <summary>
-/// Defines a <see cref="WindowsElement"/> wrapper for the core UWP DatePicker control.
+/// Defines a <see cref="AppiumElement"/> wrapper for the core UWP DatePicker control.
 /// </summary>
 public class DatePicker : WindowsElementWrapper
 {
@@ -17,9 +19,9 @@ public class DatePicker : WindowsElementWrapper
     /// Initializes a new instance of the <see cref="DatePicker"/> class.
     /// </summary>
     /// <param name="element">
-    /// The <see cref="WindowsElement"/> reference.
+    /// The <see cref="AppiumElement"/> reference.
     /// </param>
-    public DatePicker(WindowsElement element)
+    public DatePicker(AppiumElement element)
         : base(element)
     {
     }
@@ -37,45 +39,17 @@ public class DatePicker : WindowsElementWrapper
     public virtual DateTime? SelectedDate => this.GetSelectedDate();
 
     /// <summary>
-    /// Allows conversion of a <see cref="WindowsElement"/> to the <see cref="DatePicker"/> without direct casting.
+    /// Allows conversion of a <see cref="WebElement"/> to the <see cref="DatePicker"/> without direct casting.
     /// </summary>
     /// <param name="element">
-    /// The <see cref="WindowsElement"/>.
+    /// The <see cref="WebElement"/>.
     /// </param>
     /// <returns>
     /// The <see cref="DatePicker"/>.
     /// </returns>
-    public static implicit operator DatePicker(WindowsElement element)
+    public static implicit operator DatePicker(WebElement element)
     {
-        return new DatePicker(element);
-    }
-
-    /// <summary>
-    /// Allows conversion of a <see cref="AppiumWebElement"/> to the <see cref="DatePicker"/> without direct casting.
-    /// </summary>
-    /// <param name="element">
-    /// The <see cref="AppiumWebElement"/>.
-    /// </param>
-    /// <returns>
-    /// The <see cref="DatePicker"/>.
-    /// </returns>
-    public static implicit operator DatePicker(AppiumWebElement element)
-    {
-        return new DatePicker(element as WindowsElement);
-    }
-
-    /// <summary>
-    /// Allows conversion of a <see cref="RemoteWebElement"/> to the <see cref="DatePicker"/> without direct casting.
-    /// </summary>
-    /// <param name="element">
-    /// The <see cref="RemoteWebElement"/>.
-    /// </param>
-    /// <returns>
-    /// The <see cref="DatePicker"/>.
-    /// </returns>
-    public static implicit operator DatePicker(RemoteWebElement element)
-    {
-        return new DatePicker(element as WindowsElement);
+        return new DatePicker(element as AppiumElement);
     }
 
     /// <summary>
@@ -83,59 +57,76 @@ public class DatePicker : WindowsElementWrapper
     /// </summary>
     /// <param name="date">The date to set.</param>
     /// <exception cref="InvalidElementStateException">Thrown when an element is not enabled.</exception>
-    /// <exception cref="ElementNotVisibleException">Thrown when an element is not visible.</exception>
     /// <exception cref="StaleElementReferenceException">Thrown when an element is no longer valid in the document DOM.</exception>
     /// <exception cref="NoSuchElementException">Thrown when no element matches the expected locator.</exception>
+    /// <exception cref="WebDriverTimeoutException">Thrown when a date component does not settle on the requested value.</exception>
     public virtual void SetDate(DateTime date)
     {
+        var element = this.Element;
         DateTime? selectedDate = this.SelectedDate;
         if (selectedDate.HasValue && selectedDate.Value.Date == date.Date)
         {
             return;
         }
 
-        string selectedDay = selectedDate?.ToString("%d");
-        string selectedMonth = selectedDate?.ToString("MMMM");
-        string selectedYear = selectedDate?.ToString("yyyy");
+        var selectedDay = selectedDate?.ToString("%d");
+        var selectedMonth = selectedDate?.ToString("MMMM");
+        var selectedYear = selectedDate?.ToString("yyyy");
 
         // Taps the date picker to show the popup.
         this.Click();
 
-        // Finds the popup and changes the date.
-        WindowsElementWrapper popup = this.Driver.FindElement(WindowsByExtras.AutomationId("DatePickerFlyoutPresenter"));
+        // Native accessibility IDs avoid serializing the flyout's looping selectors for XPath.
+        var driver = this.Driver;
+        var popup = driver.FindElement(MobileBy.AccessibilityId("DatePickerFlyoutPresenter"));
 
-        if (selectedDay != date.ToString("%d"))
+        AppiumElement FindPart(string id) => popup.FindElement(MobileBy.AccessibilityId(id));
+        void SelectPart(string id, string value)
         {
-            popup.FindElement(WindowsByExtras.AutomationId("DayLoopingSelector")).FindElementByName(date.ToString("%d")).Click();
-        }
-
-        if (selectedMonth != date.ToString("MMMM"))
-        {
-            popup.FindElement(WindowsByExtras.AutomationId("MonthLoopingSelector")).FindElementByName(date.ToString("MMMM")).Click();
+            var item = FindPart(id).FindElement(By.Name(value));
+            item.Click();
+            new WebDriverWait(driver, TimeSpan.FromSeconds(3)).Until(_ => item.Selected);
         }
 
         if (selectedYear != date.ToString("yyyy"))
         {
-            popup.FindElement(WindowsByExtras.AutomationId("YearLoopingSelector")).FindElementByName(date.ToString("yyyy")).Click();
+            SelectPart("YearLoopingSelector", date.ToString("yyyy"));
         }
 
-        popup.FindElement(WindowsByExtras.AutomationId("AcceptButton")).Click();
+        if (selectedMonth != date.ToString("MMMM"))
+        {
+            SelectPart("MonthLoopingSelector", date.ToString("MMMM"));
+        }
+
+        if (selectedDay != date.ToString("%d"))
+        {
+            SelectPart("DayLoopingSelector", date.ToString("%d"));
+        }
+
+        FindPart("AcceptButton").Click();
+        GC.KeepAlive(element);
+    }
+
+    /// <inheritdoc/>
+    public override void Click()
+    {
+        this.Element.FindElementByAutomationId("FlyoutButton").Click();
     }
 
     /// <exception cref="NoSuchElementException">Thrown when no element matches the expected locator.</exception>
     /// <exception cref="StaleElementReferenceException">Thrown when an element is no longer valid in the document DOM.</exception>
     private string GetValue()
     {
-        AppiumWebElement button = this.FindElement(WindowsByExtras.AutomationId("FlyoutButton"));
-        string name = button.GetName().RemoveUnicodeCharacters();
+        AppiumElement button = this.FindElement(WindowsByExtras.AutomationId("FlyoutButton"));
+        var name = button.GetName().RemoveUnicodeCharacters();
         Match match = Regex.Match(name, @"\w+\s\d{1,2},\s\d{4}");
         return match.Success ? match.Value : null;
     }
 
     private DateTime? GetSelectedDate()
     {
-        string value = this.Value;
+        var value = this.Value;
         return string.IsNullOrEmpty(value) ? default :
-            DateTime.TryParse(value, out DateTime date) ? date : default(DateTime?);
+            DateTime.TryParse(value, CultureInfo.CurrentCulture, DateTimeStyles.AllowWhiteSpaces, out DateTime date) ? date : default(DateTime?);
     }
 }

@@ -1,13 +1,12 @@
-namespace Legerity.Core.Tests.Tests;
+// MADE Apps licenses this file to you under the MIT license.
+// See the LICENSE file in the project root for more information.
 
-using System;
 using System.Collections.ObjectModel;
-using System.IO;
+using Legerity.Core.Tests.Pages;
 using OpenQA.Selenium;
-using OpenQA.Selenium.Chrome;
-using OpenQA.Selenium.Remote;
-using Pages;
 using Shouldly;
+
+namespace Legerity.Core.Tests.Tests;
 
 [TestFixture]
 [Parallelizable(ParallelScope.All)]
@@ -17,23 +16,10 @@ internal class ByAllTests : BaseTestClass
     public void ShouldFindElementByAll()
     {
         // Arrange
-        var options = new WebAppManagerOptions(
-            WebAppDriverType.Chrome,
-            Path.Combine(Environment.CurrentDirectory))
-        {
-            Url = "https://www.w3schools.com/tags/tryit.asp?filename=tryhtml5_input_type_radio",
-            ImplicitWait = ImplicitWait,
-            DriverOptions = new ChromeOptions()
-        };
-
-        RemoteWebDriver app = this.StartApp(options);
-
-        W3SchoolsPage page = new W3SchoolsPage(app)
-            .AcceptCookies<W3SchoolsPage>()
-            .SwitchToContentFrame<W3SchoolsPage>();
+        RadioFormPage page = this.StartRadioForm();
 
         // Act
-        RemoteWebElement element = page.FindElement(new ByAll(By.TagName("p"), ByExtras.PartialText("Please select")));
+        WebElement element = page.FindElement(new ByAll(By.TagName("p"), ByExtras.PartialText("Please select")));
 
         // Assert
         element.ShouldNotBeNull();
@@ -44,23 +30,10 @@ internal class ByAllTests : BaseTestClass
     public void ShouldFindElementsByAll()
     {
         // Arrange
-        var options = new WebAppManagerOptions(
-            WebAppDriverType.Chrome,
-            Path.Combine(Environment.CurrentDirectory))
-        {
-            Url = "https://www.w3schools.com/tags/tryit.asp?filename=tryhtml5_input_type_radio",
-            ImplicitWait = ImplicitWait,
-            DriverOptions = new ChromeOptions()
-        };
-
-        RemoteWebDriver app = this.StartApp(options);
-
-        W3SchoolsPage page = new W3SchoolsPage(app)
-            .AcceptCookies<W3SchoolsPage>()
-            .SwitchToContentFrame<W3SchoolsPage>();
+        RadioFormPage page = this.StartRadioForm();
 
         // Act
-        ReadOnlyCollection<RemoteWebElement> elements =
+        ReadOnlyCollection<WebElement> elements =
             page.FindElements(new ByAll(By.TagName("p"), ByExtras.PartialText("Please select")));
 
         // Assert
@@ -69,23 +42,62 @@ internal class ByAllTests : BaseTestClass
     }
 
     [Test]
+    public void ShouldPreserveTheFirstLocatorsOrderAndDuplicates()
+    {
+        var page = this.StartRadioForm();
+        var paragraphs = page.App.FindElements(By.TagName("p"));
+        var first = new ReorderedLocator(By.TagName("p"));
+        var second = new ReorderedLocator(ByExtras.PartialText("Please select"));
+
+        var result = new ByAll(first, second).FindElements(page.App);
+
+        result.ShouldBe(new[] { paragraphs[1], paragraphs[0], paragraphs[1] });
+        first.Calls.ShouldBe(1);
+        second.Calls.ShouldBe(1);
+    }
+
+    [Test]
+    public void ShouldPreserveElementEqualityForCustomWrappers()
+    {
+        var page = this.StartRadioForm();
+        var realElement = page.App.FindElements(By.TagName("p"))[0];
+        var wrapper = new WrappedParagraph(page.App, realElement);
+        var wrapped = new SingleElementLocator(wrapper);
+
+        var result = new ByAll(wrapped, By.TagName("p")).FindElements(page.App);
+
+        result.Count.ShouldBe(1);
+        result[0].ShouldBeSameAs(wrapper);
+    }
+
+    private sealed class WrappedParagraph(WebDriver driver, IWebElement element) : WebElement(driver, "wrapper"), IWrapsElement
+    {
+        public IWebElement WrappedElement => element;
+    }
+
+    private sealed class SingleElementLocator(IWebElement element) : By
+    {
+        public override ReadOnlyCollection<IWebElement> FindElements(ISearchContext context) =>
+            Array.AsReadOnly(new[] { element });
+    }
+
+    private sealed class ReorderedLocator(By locator) : By
+    {
+        public int Calls { get; private set; }
+
+        public override ReadOnlyCollection<IWebElement> FindElements(ISearchContext context)
+        {
+            this.Calls++;
+            var matches = locator.FindElements(context);
+            return Array.AsReadOnly(new[] { matches[1], matches[0], matches[1] });
+        }
+    }
+
+    [Test]
     public void ShouldThrowNoSuchElementExceptionIfFindElementReturnsNoResult()
     {
         // Arrange
-        var options = new WebAppManagerOptions(
-            WebAppDriverType.Chrome,
-            Path.Combine(Environment.CurrentDirectory))
-        {
-            Url = "https://www.w3schools.com/tags/tryit.asp?filename=tryhtml5_input_type_radio",
-            ImplicitWait = ImplicitWait,
-            DriverOptions = new ChromeOptions()
-        };
-
-        RemoteWebDriver app = this.StartApp(options);
-
-        W3SchoolsPage page = new W3SchoolsPage(app)
-            .AcceptCookies<W3SchoolsPage>()
-            .SwitchToContentFrame<W3SchoolsPage>();
+        RadioFormPage page = this.StartRadioForm();
 
         // Act & Assert
         Should.Throw<NoSuchElementException>(() =>
@@ -96,23 +108,10 @@ internal class ByAllTests : BaseTestClass
     public void ShouldReturnEmptyCollectionIfFindElementsReturnsNoResult()
     {
         // Arrange
-        var options = new WebAppManagerOptions(
-            WebAppDriverType.Chrome,
-            Path.Combine(Environment.CurrentDirectory))
-        {
-            Url = "https://www.w3schools.com/tags/tryit.asp?filename=tryhtml5_input_type_radio",
-            ImplicitWait = ImplicitWait,
-            DriverOptions = new ChromeOptions()
-        };
-
-        RemoteWebDriver app = this.StartApp(options);
-
-        W3SchoolsPage page = new W3SchoolsPage(app)
-            .AcceptCookies<W3SchoolsPage>()
-            .SwitchToContentFrame<W3SchoolsPage>();
+        RadioFormPage page = this.StartRadioForm();
 
         // Act
-        ReadOnlyCollection<RemoteWebElement> elements =
+        ReadOnlyCollection<WebElement> elements =
             page.FindElements(new ByAll(By.TagName("p"), ByExtras.PartialText("This text does not exist")));
 
         // Assert

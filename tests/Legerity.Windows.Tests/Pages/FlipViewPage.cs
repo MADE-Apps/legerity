@@ -1,19 +1,18 @@
-namespace Legerity.Windows.Tests.Pages;
-
-using System.Linq;
 using Legerity.Windows.Elements.Core;
 using OpenQA.Selenium;
-using OpenQA.Selenium.Remote;
+
+namespace Legerity.Windows.Tests.Pages;
 
 internal class FlipViewPage : BaseNavigationPage
 {
     private readonly By flipViewLocator = By.ClassName(nameof(FlipView));
 
-    public FlipViewPage(RemoteWebDriver app) : base(app)
+    public FlipViewPage(WebDriver app) : base(app)
     {
     }
 
-    public FlipView XamlFlipView => this.FindElements(this.flipViewLocator).LastOrDefault();
+    // Both Gallery versions declare the horizontal image example before the vertical one.
+    public FlipView XamlFlipView => this.FindElement(this.flipViewLocator);
 
     public FlipViewPage SelectXamlFlipViewItem(string name)
     {
