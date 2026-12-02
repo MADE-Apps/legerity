@@ -12,17 +12,7 @@ on:
     - tools/Legerity.WindowsDriver/**
     - tests/Legerity.Windows.Tests/**
     - .github/workflows/windows-driver.yml
-  pull_request:
-    branches:
-    - main
-    paths:
-    - build/**
-    - src/Legerity.Core/**
-    - src/Directory.Build.props
-    - tests/Directory.Build.props
-    - tools/Legerity.WindowsDriver/**
-    - tests/Legerity.Windows.Tests/**
-    - .github/workflows/windows-driver.yml
+    - .github/workflows/build-windows-driver.yml
   workflow_dispatch:
   workflow_call:
     inputs:
@@ -39,119 +29,11 @@ permissions:
 
 jobs:
   build:
-    name: Windows Driver - Build
-    runs-on: windows-latest
-
-    env:
-      PROJECT: 'tools/Legerity.WindowsDriver/Legerity.WindowsDriver.csproj'
-      BUILD_CONFIG: 'Release'
-
-    steps:
-    - uses: actions/checkout@v7
-      with:
-        fetch-depth: 0
-
-    - name: Get Build Version
-      run: |
-        Import-Module .\build\GetBuildVersion.psm1
-        Write-Host $Env:GITHUB_REF
-        $version = GetBuildVersion -VersionString $Env:GITHUB_REF
-        echo "BUILD_VERSION=$version" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf-8 -Append
-      shell: pwsh
-
-    - name: Setup .NET 10.0
-      uses: actions/setup-dotnet@v6
-      with:
-        dotnet-version: 10.0.x
-
-    - name: Restore
-      run: dotnet restore $env:PROJECT
-
-    - name: Build
-      run: dotnet build $env:PROJECT --configuration $env:BUILD_CONFIG --no-restore -p:Version=$env:BUILD_VERSION
-
-    - name: Publish (win-x64)
-      run: dotnet publish $env:PROJECT --configuration $env:BUILD_CONFIG --runtime win-x64 --self-contained -p:Version=$env:BUILD_VERSION -p:PublishSingleFile=true -o publish/win-x64
-
-    - name: Publish (win-arm64)
-      run: dotnet publish $env:PROJECT --configuration $env:BUILD_CONFIG --runtime win-arm64 --self-contained -p:Version=$env:BUILD_VERSION -p:PublishSingleFile=true -o publish/win-arm64
-
-    - name: Package artifacts
-      run: |
-        Compress-Archive -Path publish/win-x64/* -DestinationPath publish/Legerity.WindowsDriver-$env:BUILD_VERSION-win-x64.zip
-        Compress-Archive -Path publish/win-arm64/* -DestinationPath publish/Legerity.WindowsDriver-$env:BUILD_VERSION-win-arm64.zip
-      shell: pwsh
-
-    - name: Upload build artifacts
-      uses: actions/upload-artifact@v7
-      with:
-        name: windows-driver
-        path: publish/*.zip
-
-  smoke:
-    name: Windows Driver - Smoke (${{ matrix.rid }})
-    needs: build
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-        - runner: windows-latest
-          rid: win-x64
-        - runner: windows-11-arm
-          rid: win-arm64
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 10
-    env:
-      DRIVER_RID: ${{ matrix.rid }}
-
-    steps:
-    - uses: actions/checkout@v7
-
-    - uses: actions/setup-dotnet@v6
-      with:
-        dotnet-version: 10.0.x
-
-    - uses: actions/download-artifact@v8
-      with:
-        name: windows-driver
-        path: artifacts
-
-    - name: Extract the matching driver
-      run: |
-        $archive = Get-ChildItem artifacts -Filter "*-$env:DRIVER_RID.zip" -File
-        if (@($archive).Count -ne 1) { throw "Expected one driver archive for $env:DRIVER_RID." }
-        Expand-Archive -LiteralPath $archive.FullName -DestinationPath driver
-        $expectedArchitecture, $expectedMachine = if ($env:DRIVER_RID -eq 'win-arm64') { 'Arm64', 0xAA64 } else { 'X64', 0x8664 }
-        if ([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString() -ne $expectedArchitecture) {
-          throw "Expected a native $expectedArchitecture runner."
-        }
-        $binary = [System.IO.BinaryReader]::new([System.IO.File]::OpenRead((Resolve-Path driver/Legerity.WindowsDriver.exe).Path))
-        try {
-          $binary.BaseStream.Position = 0x3c
-          $binary.BaseStream.Position = $binary.ReadInt32() + 4
-          if ($binary.ReadUInt16() -ne $expectedMachine) { throw "The driver is not a native $expectedArchitecture executable." }
-        } finally {
-          $binary.Dispose()
-        }
-        (Resolve-Path driver).Path >> $env:GITHUB_PATH
-
-    - name: Test native driver launch, UI Automation and attach
-      if: matrix.rid == 'win-x64'
-      run: dotnet test tests/Legerity.Windows.Tests --configuration Release --filter FullyQualifiedName~WindowsDriverSmokeTests
-
-    - name: Build ARM64 native driver tests
-      if: matrix.rid == 'win-arm64'
-      run: dotnet build tests/Legerity.Windows.Tests --configuration Release
-
-    - name: Test ARM64 native input on an isolated desktop
-      if: matrix.rid == 'win-arm64'
-      env:
-        LEGERITY_NATIVE_INPUT_TRACE_FILE: ${{ runner.temp }}/legerity-mouse.log
-      run: .\tests\Legerity.Windows.Tests\Fixtures\RunOnIsolatedDesktop.ps1 -Project tests\Legerity.Windows.Tests\Legerity.Windows.Tests.csproj
+    uses: ./.github/workflows/build-windows-driver.yml
 
   release:
     name: Windows Driver - Release
-    needs: [build, smoke]
+    needs: build
     if: inputs.publish-release && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
