@@ -36,6 +36,7 @@ permissions:
 
 jobs:
   build:
+    name: CI - Build and test
     runs-on: windows-latest
 
     env:
@@ -84,6 +85,7 @@ jobs:
       run: dotnet test tests/Legerity.Web.Tests --configuration $env:BUILD_CONFIG --no-build --no-restore -- NUnit.NumberOfTestWorkers=2
 
   windows-driver:
+    name: CI - Windows driver
     needs: build
     if: startsWith(github.ref, 'refs/tags/v')
     permissions:
@@ -93,6 +95,7 @@ jobs:
       publish-release: true
 
   publish:
+    name: CI - Publish NuGet
     needs: [build, windows-driver]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: windows-latest

@@ -39,6 +39,7 @@ permissions:
 
 jobs:
   build:
+    name: Windows Driver - Build
     runs-on: windows-latest
 
     env:
@@ -88,6 +89,7 @@ jobs:
         path: publish/*.zip
 
   smoke:
+    name: Windows Driver - Smoke (${{ matrix.rid }})
     needs: build
     strategy:
       fail-fast: false
@@ -148,6 +150,7 @@ jobs:
       run: .\tests\Legerity.Windows.Tests\Fixtures\RunOnIsolatedDesktop.ps1 -Project tests\Legerity.Windows.Tests\Legerity.Windows.Tests.csproj
 
   release:
+    name: Windows Driver - Release
     needs: [build, smoke]
     if: inputs.publish-release && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
