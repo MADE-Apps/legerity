@@ -91,7 +91,7 @@ GitHub Actions workflows in `.github/workflows/`:
 | `docs.yml` | `docs/**` | Build DocFX site, deploy to GitHub Pages |
 | `windows-driver.yml` | `tools/Legerity.WindowsDriver/**` | Build driver executables; create GitHub Release on `v*` tags |
 
-NuGet packages are published to nuget.org using the `NUGET_API_KEY` secret. The publish step uses `--skip-duplicate` for idempotence.
+NuGet packages are published to nuget.org through Trusted Publishing in the `nuget-release` environment. The publish job uses OIDC to obtain a short-lived API key, and the push step uses `--skip-duplicate` for idempotence.
 
 ## Dependencies to Understand
 
