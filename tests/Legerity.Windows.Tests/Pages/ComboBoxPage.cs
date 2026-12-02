@@ -6,13 +6,15 @@ namespace Legerity.Windows.Tests.Pages;
 
 internal class ComboBoxPage : BaseNavigationPage
 {
-    private readonly By colorComboBox = By.Name("Colors");
+    private static readonly By ColorComboBoxLocator = By.Name("Colors");
 
     public ComboBoxPage(WebDriver app) : base(app)
     {
     }
 
-    public ComboBox ColorComboBox => this.FindElement(this.colorComboBox);
+    protected override By Trait => ColorComboBoxLocator;
+
+    public ComboBox ColorComboBox => this.FindElement(ColorComboBoxLocator);
 
     public ComboBoxPage SelectColorByName(string name)
     {

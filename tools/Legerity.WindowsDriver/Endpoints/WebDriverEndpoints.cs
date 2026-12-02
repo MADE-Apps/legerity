@@ -35,9 +35,7 @@ public static class WebDriverEndpoints
             var body = await ReadBody<NewSessionRequest>(context);
             var capabilities = MergeCapabilities(body);
 
-            var session = sessionManager.CreateSession(capabilities);
-
-            try
+            var session = sessionManager.CreateSession(capabilities, session =>
             {
                 var app2 = GetCapabilityString(capabilities, "app")
                     ?? GetCapabilityString(capabilities, "appium:app")
@@ -73,25 +71,18 @@ public static class WebDriverEndpoints
                 {
                     session.LaunchApp(app2, appArguments);
                 }
+            });
 
-                var response = new NewSessionResponse
-                {
-                    SessionId = session.Id,
-                    Capabilities = session.Capabilities
-                };
-
-                return Results.Json(new WebDriverResponse { Value = response });
-            }
-            catch
+            var response = new NewSessionResponse
             {
-                sessionManager.DeleteSession(session.Id);
-                throw;
-            }
+                SessionId = session.Id,
+                Capabilities = session.Capabilities
+            };
+            return Results.Json(new WebDriverResponse { Value = response });
         });
 
         app.MapDelete("/session/{sessionId}", (string sessionId) =>
         {
-            sessionManager.GetSession(sessionId); // Validates session exists
             sessionManager.DeleteSession(sessionId);
 
             return Results.Json(new WebDriverResponse { Value = null });

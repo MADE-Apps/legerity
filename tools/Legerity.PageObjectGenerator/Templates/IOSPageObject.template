@@ -30,12 +30,12 @@ namespace {{namespace}}
         /// <summary>
         /// Gets a given trait of the page to verify that the page is in view.
         /// </summary>
-        protected override By Trait => {{- if string.contains trait.by "AccessibilityId"}} By.Name("{{trait.value}}"); {{- else if string.contains trait.by "Label"}} IOSByExtras.Label("{{trait.value}}"); {{- end}}
+        protected override By Trait => {{- if string.contains trait.by "AccessibilityId"}} By.Name({{trait.locator_literal}}); {{- else if string.contains trait.by "Label"}} IOSByExtras.Label({{trait.locator_literal}}); {{- end}}
         {{~ for element in elements }}
         /// <summary>
         /// Gets the {{element.type}} that represents the {{element.name}} UI element of the page.
         /// </summary>
-        public {{element.type}} {{element.name}} => FindElement({{- if string.contains element.by "AccessibilityId"}}By.Name("{{element.value}}") {{- else if string.contains element.by "Label"}}IOSByExtras.Label("{{element.value}}") {{- end}});
+        public {{element.type}} {{element.name}} => FindElement({{- if string.contains element.by "AccessibilityId"}}By.Name({{element.locator_literal}}) {{- else if string.contains element.by "Label"}}IOSByExtras.Label({{element.locator_literal}}) {{- end}});
         {{~ end ~}}
     }
 }

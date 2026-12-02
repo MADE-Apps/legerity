@@ -1,3 +1,5 @@
+using System.Text.Json;
+
 namespace Legerity.Features.Generators.Models;
 
 internal class UiElement
@@ -17,6 +19,8 @@ internal class UiElement
     public string By { get; set; }
 
     public string Value { get; set; }
+
+    public string LocatorLiteral => JsonSerializer.Serialize(this.Value);
 
     public override string ToString()
     {

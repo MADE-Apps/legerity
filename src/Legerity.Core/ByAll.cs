@@ -3,6 +3,7 @@
 
 using System.Collections.ObjectModel;
 using OpenQA.Selenium;
+using OpenQA.Selenium.Appium;
 
 namespace Legerity;
 /// <summary>
@@ -69,6 +70,11 @@ public class ByAll : By
             {
                 elements = new List<IWebElement>(foundElements);
             }
+            else if (elements.All(HasStandardIdentity) && foundElements.All(HasStandardIdentity))
+            {
+                var matching = foundElements.ToHashSet();
+                elements.RemoveAll(element => !matching.Contains(element));
+            }
             else
             {
                 elements.RemoveAll(e => !foundElements.Any(f => f.Equals(e)));
@@ -77,4 +83,8 @@ public class ByAll : By
 
         return (elements ?? new List<IWebElement>()).AsReadOnly();
     }
+
+    // Custom wrappers may compare equal to a WebElement without sharing its hash code.
+    private static bool HasStandardIdentity(IWebElement element) =>
+        element.GetType() == typeof(WebElement) || element.GetType() == typeof(AppiumElement);
 }

@@ -55,11 +55,13 @@ using var driver = new WindowsDriver(new Uri("http://localhost:4723"), options);
 var result = driver.FindElement(By.Name("Display is 0"));
 ```
 
+The server accepts loopback HTTP hosts only and rejects requests carrying an `Origin` header. Use a native WebDriver client rather than browser JavaScript to send commands.
+
 ### Options
 
 | Option | Description | Default |
 |--------|-------------|---------|
-| `--port` | The port to listen on. | `4723` |
+| `--port`, `-p` | The port to listen on. | `4723` |
 
 ## Key features
 

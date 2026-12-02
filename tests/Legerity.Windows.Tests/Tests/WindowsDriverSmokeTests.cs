@@ -1,6 +1,9 @@
 // MADE Apps licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using System.Diagnostics;
+using System.Net;
+using System.Net.Sockets;
 using System.Text;
 using Legerity.Windows.Elements.Core;
 using Legerity.Windows.Extensions;
@@ -136,6 +139,110 @@ internal class WindowsDriverSmokeTests : BaseTestClass
             if (!string.IsNullOrEmpty(trace) && File.Exists(trace))
             {
                 TestContext.Out.WriteLine(File.ReadAllText(trace));
+            }
+        }
+    }
+
+    [Test]
+    public async Task ShouldSerializeSameSessionCommandsAndDeletion()
+    {
+        var first = this.StartApp(DesktopOptions(DriverUri));
+        WebDriver? second = null;
+        try
+        {
+            second = this.StartApp(DesktopOptions(DriverUri));
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+            using var http = new HttpClient { BaseAddress = new Uri(DriverUri) };
+            using var connection = new TcpClient();
+            await connection.ConnectAsync("127.0.0.1", 4723, timeout.Token);
+            await using var stream = connection.GetStream();
+            using var reader = new StreamReader(stream);
+            const string body = """{"implicit":300}""";
+            var path = $"/session/{first.SessionId}/timeouts";
+            await stream.WriteAsync(Encoding.ASCII.GetBytes(
+                $"POST {path} HTTP/1.1\r\nHost: localhost:4723\r\nContent-Type: application/json\r\n" +
+                $"Content-Length: {body.Length}\r\nExpect: 100-continue\r\nConnection: close\r\n\r\n"), timeout.Token);
+
+            // Kestrel sends 100 Continue when the endpoint starts reading its body.
+            (await reader.ReadLineAsync(timeout.Token)).ShouldStartWith("HTTP/1.1 100");
+            (await reader.ReadLineAsync(timeout.Token)).ShouldBeEmpty();
+
+            var sameSession = http.GetAsync(path, timeout.Token);
+            var deletion = http.DeleteAsync($"/session/{first.SessionId}", timeout.Token);
+            using var independent = await http.GetAsync($"/session/{second.SessionId}/timeouts", timeout.Token);
+            independent.StatusCode.ShouldBe(HttpStatusCode.OK);
+            await Task.WhenAny(sameSession, deletion, Task.Delay(500, timeout.Token));
+            sameSession.IsCompleted.ShouldBeFalse("Commands on the same session must not overlap.");
+            deletion.IsCompleted.ShouldBeFalse("DELETE should wait for the in-flight command on the same session.");
+
+            await stream.WriteAsync(Encoding.ASCII.GetBytes(body), timeout.Token);
+            (await reader.ReadLineAsync(timeout.Token)).ShouldStartWith("HTTP/1.1 200");
+            using var deleted = await deletion;
+            deleted.StatusCode.ShouldBe(HttpStatusCode.OK);
+            using var queued = await sameSession;
+            (queued.StatusCode is HttpStatusCode.OK or HttpStatusCode.NotFound).ShouldBeTrue();
+            using var after = await http.GetAsync(path, timeout.Token);
+            after.StatusCode.ShouldBe(HttpStatusCode.NotFound);
+        }
+        finally
+        {
+            this.StopApp(first, second is null);
+            if (second is not null)
+            {
+                this.StopApp(second, true);
+            }
+        }
+    }
+
+    [Test]
+    public async Task ShouldStartWithShortPortAliasAndRestrictHttpRequestHeaders()
+    {
+        const int port = 4739;
+        using var driver = Process.Start(new ProcessStartInfo
+        {
+            FileName = LegerityWindowsDriverHelper.DriverPath ?? "Legerity.WindowsDriver.exe",
+            Arguments = $"-p {port}",
+            UseShellExecute = false,
+            CreateNoWindow = true,
+        }) ?? throw new InvalidOperationException("The Windows driver did not start.");
+        try
+        {
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+            using var http = new HttpClient { BaseAddress = new Uri($"http://127.0.0.1:{port}") };
+            while (true)
+            {
+                if (driver.HasExited)
+                {
+                    throw new InvalidOperationException($"The Windows driver exited with code {driver.ExitCode}.");
+                }
+
+                try
+                {
+                    using var status = await http.GetAsync("/status", timeout.Token);
+                    status.StatusCode.ShouldBe(HttpStatusCode.OK);
+                    break;
+                }
+                catch (HttpRequestException)
+                {
+                    await Task.Delay(100, timeout.Token);
+                }
+            }
+
+            using var foreignHost = new HttpRequestMessage(HttpMethod.Get, "/status");
+            foreignHost.Headers.Host = "example.invalid";
+            using var hostResponse = await http.SendAsync(foreignHost, timeout.Token);
+            hostResponse.StatusCode.ShouldBe(HttpStatusCode.Forbidden);
+            using var browser = new HttpRequestMessage(HttpMethod.Get, "/status");
+            browser.Headers.Add("Origin", "https://example.invalid");
+            using var originResponse = await http.SendAsync(browser, timeout.Token);
+            originResponse.StatusCode.ShouldBe(HttpStatusCode.Forbidden);
+        }
+        finally
+        {
+            if (!driver.HasExited)
+            {
+                driver.Kill(entireProcessTree: true);
+                await driver.WaitForExitAsync();
             }
         }
     }

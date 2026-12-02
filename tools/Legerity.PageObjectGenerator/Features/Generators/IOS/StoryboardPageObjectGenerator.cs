@@ -3,7 +3,6 @@ using System.Xml.Linq;
 using Legerity.Features.Generators.Models;
 using Legerity.Infrastructure.Extensions;
 using Legerity.Infrastructure.IO;
-using MADE.Collections.Compare;
 using MADE.Data.Validation.Extensions;
 using Scriban;
 using Serilog;
@@ -13,8 +12,6 @@ namespace Legerity.Features.Generators.IOS;
 internal class StoryboardPageObjectGenerator : IPageObjectGenerator
 {
     private const string BaseElementType = "IOSElementWrapper";
-
-    private static readonly GenericEqualityComparer<string> SimpleStringComparer = new(s => s.ToLower());
 
     public static IEnumerable<string> SupportedCoreIOSElements => new List<string>
     {
@@ -95,6 +92,10 @@ internal class StoryboardPageObjectGenerator : IPageObjectGenerator
     private static async Task ProcessElementTree(string ns, string pageName, XElement root, string outputPath)
     {
         var templateData = new GeneratorTemplateData(ns, pageName.Capitalize(), BaseElementType);
+        var memberNames = new HashSet<string>(StringComparer.Ordinal)
+        {
+            templateData.Page, "Trait", "App", "WaitTimeout", "WindowsApp", "AndroidApp", "IOSApp", "WebApp", "FindElement", "FindElements"
+        };
 
         Log.Information($"Generating template for {templateData}...");
 
@@ -118,7 +119,7 @@ internal class StoryboardPageObjectGenerator : IPageObjectGenerator
             }
             else
             {
-                byQueryValue = label ?? text;
+                byQueryValue = string.IsNullOrWhiteSpace(label) ? text : label;
             }
 
             if (byQueryValue == null || byQueryValue.IsNullOrWhiteSpace())
@@ -128,7 +129,7 @@ internal class StoryboardPageObjectGenerator : IPageObjectGenerator
 
             var uiElement = new UiElement(
                 GetElementWrapperType(element.Name.LocalName),
-                byQueryValue.Capitalize(),
+                GetMemberName(byQueryValue, memberNames),
                 byLocatorType,
                 byQueryValue);
 
@@ -146,6 +147,41 @@ internal class StoryboardPageObjectGenerator : IPageObjectGenerator
         {
             Log.Warning($"Skipping {pageName} as no identifiable elements were found");
         }
+    }
+
+    private static string GetMemberName(string value, HashSet<string> memberNames)
+    {
+        var name = new StringBuilder();
+        var capitalize = true;
+        foreach (var character in value)
+        {
+            if (!char.IsAsciiLetterOrDigit(character))
+            {
+                capitalize = true;
+                continue;
+            }
+
+            name.Append(capitalize ? char.ToUpperInvariant(character) : character);
+            capitalize = false;
+        }
+
+        if (name.Length == 0)
+        {
+            name.Append("Element");
+        }
+        else if (char.IsAsciiDigit(name[0]))
+        {
+            name.Insert(0, "Element");
+        }
+
+        var baseName = name.ToString();
+        var candidate = baseName;
+        for (var suffix = 2; !memberNames.Add(candidate); suffix++)
+        {
+            candidate = baseName + suffix.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        }
+
+        return candidate;
     }
 
     private static async Task GeneratePageObjectClassFileAsync(
