@@ -44,7 +44,7 @@ jobs:
       CHROME_TEST_VERSION: '148.0.7778.167'
 
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
       with:
         fetch-depth: 0
 
@@ -102,7 +102,7 @@ jobs:
       SOLUTION: 'src/Legerity.sln'
 
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
       with:
         fetch-depth: 0
 
