@@ -32,7 +32,7 @@ dotnet build src/Legerity.sln --configuration Release
 dotnet publish tools/Legerity.WindowsDriver/Legerity.WindowsDriver.csproj --configuration Release --runtime win-x64 -p:PublishSingleFile=true --self-contained
 ```
 
-Versioning is derived from `vMAJOR.MINOR.PATCH` tags (optionally with a SemVer prerelease) via `build/GetBuildVersion.psm1`. A tag release builds the solution, runs browser and native Windows smoke tests, and gates NuGet publishing on their success.
+Versioning is derived from `vMAJOR.MINOR.PATCH` tags (optionally with a SemVer prerelease) via `build/GetBuildVersion.psm1`. A tag release validates its changelog notes, builds the solution, and runs browser and native Windows smoke tests before publishing NuGet packages and then the GitHub release. See [Publishing a release](CONTRIBUTING.md#publishing-a-release) for setup and release behavior.
 
 ## Development Workflow
 
@@ -86,10 +86,10 @@ GitHub Actions workflows in `.github/workflows/`:
 
 | Workflow | Trigger Paths | Purpose |
 |----------|--------------|---------|
-| `ci.yml` | `src/**`, `tests/**`, `build/**`, `tools/**` | Build + run Core and Web tests with headless Chrome; publish NuGet on `v*` tags |
+| `ci.yml` | `src/**`, `tests/**`, `build/**`, `tools/**` | Build + run Core and Web tests with headless Chrome; publish NuGet and then the GitHub release on `v*` tag pushes |
 | `ios-smoke.yml` | Manual only | Run the real iOS simulator smoke without gating standard CI or release publishing |
 | `docs.yml` | `docs/**` | Build DocFX site, deploy to GitHub Pages |
-| `windows-driver.yml` | `tools/Legerity.WindowsDriver/**` | Build driver executables; create GitHub Release on `v*` tags |
+| `windows-driver.yml` | `tools/Legerity.WindowsDriver/**` | Build and smoke-test native driver executables; upload x64 and ARM64 ZIPs as workflow artifacts |
 
 NuGet packages are published to nuget.org through Trusted Publishing in the `nuget-release` environment. The publish job uses OIDC to obtain a short-lived API key, and the push step uses `--skip-duplicate` for idempotence.
 
