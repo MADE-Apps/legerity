@@ -20,6 +20,10 @@ _layout: landing
 
 <div class="feature-grid">
   <div class="feature-card">
+    <h3><a href="articles/tools/windows-driver.md">Legerity Windows Driver</a></h3>
+    <p>Launch or attach to Windows desktop apps and automate native controls through Windows UI Automation. The self-contained x64 and ARM64 driver runs without the Legerity framework or an Appium server.</p>
+  </div>
+  <div class="feature-card">
     <h3>Element wrappers</h3>
     <p>Typed wrappers for native platform controls that expose rich interaction APIs like <code>SetText()</code>, <code>SelectItem()</code>, and <code>SetValue()</code>.</p>
   </div>

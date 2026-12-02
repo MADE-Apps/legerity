@@ -5,7 +5,7 @@ title: Windows Driver
 
 # Windows Driver
 
-`Legerity.WindowsDriver` is an HTTP server that uses the W3C WebDriver protocol for native Windows desktop UI testing. It uses ASP.NET Core and [FlaUI](https://github.com/FlaUI/FlaUI) (UIA3).
+`Legerity.WindowsDriver` is a standalone WebDriver server for native Windows desktop automation. It uses [FlaUI](https://github.com/FlaUI/FlaUI) (UIA3) to launch applications, attach to existing windows, and interact with native controls. The self-contained Windows x64 and ARM64 executable does not require the Legerity framework or a separate Appium server.
 
 Use Legerity or Appium's `WindowsDriver` for native controls. Browser-only features such as JavaScript execution and DOM APIs are not supported; for example, Selenium's generic `RemoteWebDriver` uses a browser script for `WebElement.Displayed`, while Appium's Windows client uses the native element endpoint.
 
@@ -20,28 +20,39 @@ Download the latest release from the [GitHub Releases page](https://github.com/M
 
 Extract the zip to a folder (e.g. `C:\tools\Legerity.WindowsDriver`) and add it to your system `PATH`.
 
-> [!TIP]
-> When `Legerity.WindowsDriver.exe` is on the PATH, the `LegerityWindowsDriverHelper` will automatically find and launch it during tests.
-
 > [!NOTE]
 > The driver is self-contained and does not require a .NET runtime to be installed. It requires Windows 10 or later.
 
-## Usage
+## Use the standalone driver with Appium .NET
 
-Start the driver server:
+Start the downloaded executable on the Windows machine running the app:
 
-```bash
-Legerity.WindowsDriver --port 4723
+```powershell
+Legerity.WindowsDriver.exe --port 4723
 ```
 
-The server listens on `http://localhost:4723` and accepts W3C WebDriver commands. Point your test project's `DriverUri` at this address:
+In your .NET test project, install the [Appium .NET client](https://www.nuget.org/packages/Appium.WebDriver/). The client is a NuGet package, not an Appium server.
+
+```powershell
+dotnet add package Appium.WebDriver --version 9.0.0
+```
+
+Connect Appium's `WindowsDriver` client directly to `http://localhost:4723`:
 
 ```csharp
-new WindowsAppManagerOptions
+using System;
+using OpenQA.Selenium;
+using OpenQA.Selenium.Appium;
+using OpenQA.Selenium.Appium.Windows;
+
+var options = new AppiumOptions
 {
-    AppId = "Microsoft.WindowsCalculator_8wekyb3d8bbwe!App",
-    DriverUri = "http://localhost:4723",
-}
+    PlatformName = "Windows",
+    App = "Microsoft.WindowsCalculator_8wekyb3d8bbwe!App",
+};
+
+using var driver = new WindowsDriver(new Uri("http://localhost:4723"), options);
+var result = driver.FindElement(By.Name("Display is 0"));
 ```
 
 ### Options
@@ -52,7 +63,7 @@ new WindowsAppManagerOptions
 
 ## Key features
 
-- **W3C WebDriver protocol** for compatibility with modern Selenium and Appium clients.
+- **W3C WebDriver protocol** for the native Windows commands listed below.
 - **No Developer Mode required** on the Windows machine.
 - **Built on FlaUI/UIA3** which provides reliable access to the Windows UI Automation tree.
 - **Included in the repository** and distributed as a self-contained executable via [GitHub Releases](https://github.com/MADE-Apps/legerity/releases).
@@ -105,7 +116,7 @@ Deleting the last session does not stop the server. Stop a manually launched ser
 
 ## Using with Legerity
 
-The Windows Driver works with Legerity's `WindowsAppManagerOptions`. Your test code doesn't change:
+If you use the Legerity framework, point `WindowsAppManagerOptions` at the running driver:
 
 ```csharp
 public abstract class BaseTestClass : LegerityTestClass
@@ -122,20 +133,7 @@ public abstract class BaseTestClass : LegerityTestClass
 }
 ```
 
-## Using with the Appium .NET client
-
-For native Windows tests without Legerity:
-
-```csharp
-var options = new AppiumOptions
-{
-    PlatformName = "Windows",
-    App = "Microsoft.WindowsCalculator_8wekyb3d8bbwe!App",
-};
-
-using var driver = new WindowsDriver(new Uri("http://localhost:4723"), options);
-var result = driver.FindElement(By.Name("Display is 0"));
-```
+To let Legerity launch the server instead, set `LaunchDriver = true`. When `Legerity.WindowsDriver.exe` is on your `PATH`, Legerity can find it automatically.
 
 ## Running in CI
 

@@ -43,6 +43,7 @@ Legerity also provides a best practice page object pattern for building UI tests
 
 ## Features ⭐
 
+- **[Legerity Windows Driver](docs/articles/tools/windows-driver.md)** - Launch Windows desktop apps or attach to existing windows and automate native controls through Windows UI Automation. The self-contained x64 and ARM64 executable runs without the Legerity framework or an Appium server.
 - **AppManager** - A wrapper around the [Selenium WebDriver](https://github.com/SeleniumHQ/selenium) and [Appium WebDrivers](https://github.com/appium/appium-dotnet-driver) to simplify starting your UI tests. Supports running a single set of UI tests across multiple platforms or browsers.
 - **Page Object Pattern** - Provides a `BasePage` that can be used to create page objects associated with pages in your application that are easy to implement and maintain.
 - **[Page Object Generator](tools/Legerity.PageObjectGenerator)** - A dotnet CLI tool that automatically generates page objects from your application's XAML, AXML, HTML, and Storyboard/XIB layout files.
