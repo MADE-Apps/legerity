@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Web - Element wrappers | Legerity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Web - Element wrappers | Legerity ">
+      
+      
+      <link rel="icon" href="../../images/Logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/MADE-Apps/legerity/blob/main/docs/articles/web/element-wrappers.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/Logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="web-element-wrappers">
+<h1 id="web-element-wrappers">Web element wrappers</h1>
+
+<p><code>Legerity.Web</code> provides typed wrappers for standard HTML form controls. Each wrapper extends <a class="xref" href="../../api/Legerity.Web.Elements.WebElementWrapper.html"><code>WebElementWrapper</code></a> and adds properties and methods specific to the HTML element it represents.</p>
+<p>All web wrappers use implicit operators, so you can assign the result of <code>FindElement</code> directly to the wrapper type:</p>
+<pre><code class="lang-csharp">TextInput email = app.FindElement(By.Id(&quot;email&quot;));
+Select country = app.FindElement(By.Id(&quot;country&quot;));
+CheckBox terms = app.FindElement(By.Id(&quot;acceptTerms&quot;));
+</code></pre>
+<h2 id="textinput">TextInput</h2>
+<p>Wraps <code>&lt;input type=&quot;text&quot;&gt;</code>, <code>&lt;input type=&quot;email&quot;&gt;</code>, <code>&lt;input type=&quot;password&quot;&gt;</code>, and similar text-based inputs.</p>
+<pre><code class="lang-csharp">TextInput email = app.FindElement(By.Id(&quot;email&quot;));
+
+// Read the current value
+string currentText = email.Text;
+
+// Set text (clears existing content first)
+email.SetText(&quot;user@example.com&quot;);
+
+// Append text to existing content
+email.AppendText(&quot; additional text&quot;);
+
+// Clear the field
+email.ClearText();
+</code></pre>
+<h2 id="textarea">TextArea</h2>
+<p>Wraps <code>&lt;textarea&gt;</code> elements. Same API as <code>TextInput</code>:</p>
+<pre><code class="lang-csharp">TextArea comments = app.FindElement(By.Id(&quot;comments&quot;));
+comments.SetText(&quot;This is my feedback.&quot;);
+string value = comments.Text;
+</code></pre>
+<h2 id="numberinput">NumberInput</h2>
+<p>Wraps <code>&lt;input type=&quot;number&quot;&gt;</code>. Provides numeric-aware interactions:</p>
+<pre><code class="lang-csharp">NumberInput quantity = app.FindElement(By.Id(&quot;quantity&quot;));
+quantity.SetText(&quot;5&quot;);
+string value = quantity.Text;
+</code></pre>
+<h2 id="dateinput">DateInput</h2>
+<p>Wraps <code>&lt;input type=&quot;date&quot;&gt;</code>:</p>
+<pre><code class="lang-csharp">DateInput birthDate = app.FindElement(By.Id(&quot;dob&quot;));
+birthDate.SetDate(new DateTime(1990, 6, 15));
+</code></pre>
+<h2 id="select">Select</h2>
+<p>Wraps <code>&lt;select&gt;</code> elements with single and multi-select support:</p>
+<pre><code class="lang-csharp">Select country = app.FindElement(By.Id(&quot;country&quot;));
+
+// Check if multi-select
+bool isMultiple = country.IsMultiple;
+
+// Get all available options
+IReadOnlyCollection&lt;Option&gt; options = country.Options;
+
+// Get currently selected option(s)
+Option selected = country.SelectedOption;
+IReadOnlyCollection&lt;Option&gt; allSelected = country.SelectedOptions;
+
+// Select by visible text
+country.SelectOptionByDisplayValue(&quot;United Kingdom&quot;);
+</code></pre>
+<h2 id="option">Option</h2>
+<p>Wraps individual <code>&lt;option&gt;</code> elements within a <code>&lt;select&gt;</code>:</p>
+<pre><code class="lang-csharp">Option firstOption = app.FindElement(By.CssSelector(&quot;select#country option:first-child&quot;));
+string text = firstOption.Text;
+bool isSelected = firstOption.Selected;
+</code></pre>
+<h2 id="checkbox">CheckBox</h2>
+<p>Wraps <code>&lt;input type=&quot;checkbox&quot;&gt;</code>:</p>
+<pre><code class="lang-csharp">CheckBox terms = app.FindElement(By.Id(&quot;acceptTerms&quot;));
+bool isChecked = terms.IsChecked;
+
+terms.Check();    // Ensures checked
+terms.Uncheck();  // Ensures unchecked
+</code></pre>
+<h2 id="radiobutton">RadioButton</h2>
+<p>Wraps <code>&lt;input type=&quot;radio&quot;&gt;</code>:</p>
+<pre><code class="lang-csharp">RadioButton option = app.FindElement(By.Id(&quot;optionA&quot;));
+bool isSelected = option.IsSelected;
+option.Click();
+</code></pre>
+<h2 id="button">Button</h2>
+<p>Wraps <code>&lt;button&gt;</code> and <code>&lt;input type=&quot;button&quot;&gt;</code>:</p>
+<pre><code class="lang-csharp">Button submit = app.FindElement(By.Id(&quot;submit&quot;));
+submit.Click();
+bool isEnabled = submit.IsEnabled;
+</code></pre>
+<h2 id="fileinput">FileInput</h2>
+<p>Wraps <code>&lt;input type=&quot;file&quot;&gt;</code> for file upload:</p>
+<pre><code class="lang-csharp">FileInput upload = app.FindElement(By.Id(&quot;fileUpload&quot;));
+upload.SetFilePath(@&quot;C:\Documents\report.pdf&quot;);
+</code></pre>
+<h2 id="rangeinput">RangeInput</h2>
+<p>Wraps <code>&lt;input type=&quot;range&quot;&gt;</code> (slider):</p>
+<pre><code class="lang-csharp">RangeInput volume = app.FindElement(By.Id(&quot;volume&quot;));
+volume.SetValue(75);
+</code></pre>
+<h2 id="image">Image</h2>
+<p>Wraps <code>&lt;img&gt;</code> elements:</p>
+<pre><code class="lang-csharp">Image logo = app.FindElement(By.Id(&quot;logo&quot;));
+string src = logo.Source;
+string alt = logo.AltText;
+</code></pre>
+<h2 id="list">List</h2>
+<p>Wraps <code>&lt;ul&gt;</code> and <code>&lt;ol&gt;</code> elements:</p>
+<pre><code class="lang-csharp">List navMenu = app.FindElement(By.Id(&quot;mainNav&quot;));
+IReadOnlyCollection&lt;WebElement&gt; items = navMenu.Items;
+int count = navMenu.Items.Count;
+</code></pre>
+<h2 id="table">Table</h2>
+<p>Wraps <code>&lt;table&gt;</code> elements:</p>
+<pre><code class="lang-csharp">Table dataTable = app.FindElement(By.Id(&quot;results&quot;));
+IReadOnlyCollection&lt;TableRow&gt; rows = dataTable.Rows;
+IReadOnlyCollection&lt;WebElement&gt; headers = dataTable.Headers;
+</code></pre>
+<h2 id="tablerow">TableRow</h2>
+<p>Wraps <code>&lt;tr&gt;</code> elements:</p>
+<pre><code class="lang-csharp">TableRow firstRow = app.FindElement(By.CssSelector(&quot;table#results tr:first-child&quot;));
+IReadOnlyCollection&lt;WebElement&gt; cells = firstRow.Cells;
+</code></pre>
+<h2 id="form">Form</h2>
+<p>Wraps <code>&lt;form&gt;</code> elements:</p>
+<pre><code class="lang-csharp">Form loginForm = app.FindElement(By.Id(&quot;loginForm&quot;));
+loginForm.Submit();
+</code></pre>
+<h2 id="webelementwrapper-base">WebElementWrapper base</h2>
+<p>All web wrappers inherit from <code>WebElementWrapper</code>, which provides:</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Element</code></td>
+<td>The underlying <code>WebElement</code>.</td>
+</tr>
+<tr>
+<td><code>ElementDriver</code></td>
+<td>The <code>WebDriver</code> instance.</td>
+</tr>
+<tr>
+<td><code>Driver</code></td>
+<td>Typed <code>WebDriver</code> reference.</td>
+</tr>
+<tr>
+<td><code>IsVisible</code></td>
+<td>Whether the element is displayed.</td>
+</tr>
+<tr>
+<td><code>IsEnabled</code></td>
+<td>Whether the element is interactive.</td>
+</tr>
+<tr>
+<td><code>Click()</code></td>
+<td>Click the element.</td>
+</tr>
+<tr>
+<td><code>GetAttribute(name)</code></td>
+<td>Read an HTML attribute.</td>
+</tr>
+<tr>
+<td><code>FindElement(locator)</code></td>
+<td>Find a child element.</td>
+</tr>
+<tr>
+<td><code>FindElements(locator)</code></td>
+<td>Find all matching child elements.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="creating-custom-web-wrappers">Creating custom web wrappers</h2>
+<p>For components not covered by the built-in wrappers (e.g., custom dropdown menus, modal dialogs, card components), create your own by extending <code>WebElementWrapper</code>:</p>
+<pre><code class="lang-csharp">public class DropdownMenu : WebElementWrapper
+{
+    public DropdownMenu(WebElement element) : base(element) { }
+
+    public static implicit operator DropdownMenu(WebElement e) =&gt; new(e);
+
+    public bool IsOpen =&gt; FindElement(By.ClassName(&quot;dropdown-content&quot;)).Displayed;
+
+    public IReadOnlyCollection&lt;WebElement&gt; MenuItems =&gt;
+        FindElements(By.ClassName(&quot;dropdown-item&quot;));
+
+    public void Open()
+    {
+        if (!IsOpen) FindElement(By.ClassName(&quot;dropdown-trigger&quot;)).Click();
+    }
+
+    public void SelectItem(string text)
+    {
+        Open();
+        FindElements(By.ClassName(&quot;dropdown-item&quot;))
+            .First(item =&gt; item.Text == text)
+            .Click();
+    }
+}
+</code></pre>
+<p>For more details on creating custom wrappers, see <a class="xref" href="../core/element-wrappers.html">Element wrappers</a>.</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/MADE-Apps/legerity/blob/main/docs/articles/web/element-wrappers.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright (c) MADE Apps
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

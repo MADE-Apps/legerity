@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Wait conditions | Legerity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Wait conditions | Legerity ">
+      
+      
+      <link rel="icon" href="../../images/Logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/MADE-Apps/legerity/blob/main/docs/articles/core/wait-conditions.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/Logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="core-wait-conditions">
+<h1 id="wait-conditions">Wait conditions</h1>
+
+<p>UI tests frequently need to wait for something to happen before proceeding: a page to load, an element to appear, a spinner to disappear, a URL to change. Raw Selenium provides <code>WebDriverWait</code> for this, but the API requires boilerplate setup every time you use it.</p>
+<p>Legerity provides <code>WaitUntil</code> and <code>TryWaitUntil</code> extension methods on drivers, page objects, and element wrappers, plus a library of pre-built condition functions that cover the most common scenarios.</p>
+<h2 id="waituntil-and-trywaituntil">WaitUntil and TryWaitUntil</h2>
+<p>Both methods take a condition delegate, an optional timeout, and an optional retry count. The difference is in failure behavior:</p>
+<ul>
+<li><strong><code>WaitUntil</code></strong> throws an exception if the condition isn't met within the timeout.</li>
+<li><strong><code>TryWaitUntil</code></strong> returns <code>false</code> if the condition isn't met, without throwing.</li>
+</ul>
+<h3 id="on-a-driver">On a driver</h3>
+<pre><code class="lang-csharp">// Wait for the page title to change
+app.WaitUntil(
+    driver =&gt; driver.Title == &quot;Dashboard&quot;,
+    TimeSpan.FromSeconds(5),
+    retries: 3);
+
+// Check without throwing
+bool loaded = app.TryWaitUntil(
+    driver =&gt; driver.FindElement(By.Id(&quot;content&quot;)).Displayed,
+    TimeSpan.FromSeconds(5));
+</code></pre>
+<h3 id="on-a-page-object">On a page object</h3>
+<pre><code class="lang-csharp">var homePage = new HomePage();
+homePage.WaitUntil(
+    page =&gt; page.SearchBox.Displayed,
+    TimeSpan.FromSeconds(5));
+</code></pre>
+<h3 id="on-an-element-wrapper">On an element wrapper</h3>
+<pre><code class="lang-csharp">TextInput searchBox = app.FindElement(By.Id(&quot;search&quot;));
+searchBox.SetText(&quot;Legerity&quot;);
+
+searchBox.WaitUntil(
+    element =&gt; element.Text == &quot;Legerity&quot;,
+    TimeSpan.FromSeconds(3));
+</code></pre>
+<h3 id="parameters">Parameters</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>condition</code></td>
+<td>A delegate that returns <code>true</code> when the condition is met. Receives the target object (driver, page, or element).</td>
+<td>Required</td>
+</tr>
+<tr>
+<td><code>timeout</code></td>
+<td>How long to wait before giving up.</td>
+<td><code>null</code> (immediate check)</td>
+</tr>
+<tr>
+<td><code>retries</code></td>
+<td>How many times to retry the full wait cycle if it fails.</td>
+<td><code>0</code></td>
+</tr>
+</tbody>
+</table>
+<div class="NOTE">
+<h5>Note</h5>
+<p>If you omit the timeout, the condition is evaluated once immediately. If it fails, the method either throws (<code>WaitUntil</code>) or returns <code>false</code> (<code>TryWaitUntil</code>). Always provide a timeout when waiting for asynchronous UI changes.</p>
+</div>
+<h2 id="pre-built-wait-conditions">Pre-built wait conditions</h2>
+<p><a class="xref" href="../../api/Legerity.Helpers.WaitUntilConditions.html"><code>WaitUntilConditions</code></a> provides ready-to-use condition functions for common scenarios. These are designed to be passed directly to <code>WaitUntil</code> and <code>TryWaitUntil</code>.</p>
+<h3 id="title-conditions">Title conditions</h3>
+<p>Wait for the browser or application title to match:</p>
+<pre><code class="lang-csharp">// Exact title match
+app.WaitUntil(WaitUntilConditions.TitleIs(&quot;Dashboard&quot;), TimeSpan.FromSeconds(5));
+
+// Partial title match
+app.WaitUntil(WaitUntilConditions.TitleContains(&quot;Dash&quot;), TimeSpan.FromSeconds(5));
+</code></pre>
+<h3 id="url-conditions">URL conditions</h3>
+<p>Wait for the browser URL to change (useful after navigation or redirects):</p>
+<pre><code class="lang-csharp">// Exact URL match
+app.WaitUntil(WaitUntilConditions.UrlIs(&quot;https://myapp.com/dashboard&quot;), TimeSpan.FromSeconds(5));
+
+// Partial URL match
+app.WaitUntil(WaitUntilConditions.UrlContains(&quot;/dashboard&quot;), TimeSpan.FromSeconds(5));
+</code></pre>
+<h3 id="element-exists">Element exists</h3>
+<p>Wait for an element to exist in the DOM (it may or may not be visible):</p>
+<pre><code class="lang-csharp">// On a driver
+app.WaitUntil(WaitUntilConditions.ElementExists(By.Id(&quot;results&quot;)), TimeSpan.FromSeconds(5));
+
+// On a page object
+page.WaitUntil(
+    WaitUntilConditions.ElementExistsInPage&lt;SearchResultsPage&gt;(By.Id(&quot;results&quot;)),
+    TimeSpan.FromSeconds(5));
+
+// On an element wrapper
+wrapper.WaitUntil(
+    WaitUntilConditions.ElementExistsInElementWrapper&lt;TextInput&gt;(By.ClassName(&quot;suggestion&quot;)),
+    TimeSpan.FromSeconds(3));
+</code></pre>
+<h3 id="element-visible">Element visible</h3>
+<p>Wait for an element to be both present and visible:</p>
+<pre><code class="lang-csharp">// On a driver
+app.WaitUntil(WaitUntilConditions.ElementIsVisible(By.Id(&quot;modal&quot;)), TimeSpan.FromSeconds(5));
+
+// On a page object
+page.WaitUntil(
+    WaitUntilConditions.ElementIsVisibleInPage&lt;HomePage&gt;(By.Id(&quot;welcomeBanner&quot;)),
+    TimeSpan.FromSeconds(5));
+</code></pre>
+<h3 id="element-not-visible">Element not visible</h3>
+<p>Wait for an element to disappear (useful for loading spinners and overlays):</p>
+<pre><code class="lang-csharp">// On a driver
+app.WaitUntil(
+    WaitUntilConditions.ElementIsNotVisible(By.Id(&quot;loadingSpinner&quot;)),
+    TimeSpan.FromSeconds(10));
+
+// On a page object
+page.WaitUntil(
+    WaitUntilConditions.ElementIsNotVisibleInPage&lt;DashboardPage&gt;(By.ClassName(&quot;overlay&quot;)),
+    TimeSpan.FromSeconds(10));
+</code></pre>
+<h2 id="complete-conditions-reference">Complete conditions reference</h2>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Scope</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TitleIs(title)</code></td>
+<td>Driver</td>
+<td>Title equals the given string.</td>
+</tr>
+<tr>
+<td><code>TitleContains(text)</code></td>
+<td>Driver</td>
+<td>Title contains the given substring.</td>
+</tr>
+<tr>
+<td><code>UrlIs(url)</code></td>
+<td>Driver</td>
+<td>URL equals the given string.</td>
+</tr>
+<tr>
+<td><code>UrlContains(text)</code></td>
+<td>Driver</td>
+<td>URL contains the given substring.</td>
+</tr>
+<tr>
+<td><code>ElementExists(locator)</code></td>
+<td>Driver</td>
+<td>Element is present in the DOM.</td>
+</tr>
+<tr>
+<td><code>ElementExistsInElement&lt;T&gt;(locator)</code></td>
+<td>Element</td>
+<td>Child element exists within an element.</td>
+</tr>
+<tr>
+<td><code>ElementExistsInElementWrapper&lt;T&gt;(locator)</code></td>
+<td>Element wrapper</td>
+<td>Child element exists within a wrapper.</td>
+</tr>
+<tr>
+<td><code>ElementExistsInPage&lt;T&gt;(locator)</code></td>
+<td>Page object</td>
+<td>Element exists within a page.</td>
+</tr>
+<tr>
+<td><code>ElementIsVisible(locator)</code></td>
+<td>Driver</td>
+<td>Element is present and visible.</td>
+</tr>
+<tr>
+<td><code>ElementIsVisibleInElement&lt;T&gt;(locator)</code></td>
+<td>Element</td>
+<td>Child element is visible within an element.</td>
+</tr>
+<tr>
+<td><code>ElementIsVisibleInElementWrapper&lt;T&gt;(locator)</code></td>
+<td>Element wrapper</td>
+<td>Child element is visible within a wrapper.</td>
+</tr>
+<tr>
+<td><code>ElementIsVisibleInPage&lt;T&gt;(locator)</code></td>
+<td>Page object</td>
+<td>Element is visible within a page.</td>
+</tr>
+<tr>
+<td><code>ElementIsNotVisible(locator)</code></td>
+<td>Driver</td>
+<td>Element is not visible (or not present).</td>
+</tr>
+<tr>
+<td><code>ElementIsNotVisibleInElement&lt;T&gt;(locator)</code></td>
+<td>Element</td>
+<td>Child element is not visible within an element.</td>
+</tr>
+<tr>
+<td><code>ElementIsNotVisibleInElementWrapper&lt;T&gt;(locator)</code></td>
+<td>Element wrapper</td>
+<td>Child element is not visible within a wrapper.</td>
+</tr>
+<tr>
+<td><code>ElementIsNotVisibleInPage&lt;T&gt;(locator)</code></td>
+<td>Page object</td>
+<td>Element is not visible within a page.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="custom-conditions">Custom conditions</h2>
+<p>You can write any condition inline:</p>
+<pre><code class="lang-csharp">// Wait for a list to have at least 5 items
+app.WaitUntil(
+    driver =&gt; driver.FindElements(By.ClassName(&quot;result-item&quot;)).Count &gt;= 5,
+    TimeSpan.FromSeconds(10));
+
+// Wait for a specific element wrapper state
+TextInput input = app.FindElement(By.Id(&quot;email&quot;));
+input.WaitUntil(
+    el =&gt; el.Text.Contains(&quot;@&quot;) &amp;&amp; el.Text.Contains(&quot;.&quot;),
+    TimeSpan.FromSeconds(5));
+</code></pre>
+<h2 id="best-practices">Best practices</h2>
+<ul>
+<li><strong>Always provide a timeout for async waits.</strong> Without a timeout, the condition is checked once and immediately fails if not met.</li>
+<li><strong>Use <code>TryWaitUntil</code> for optional conditions.</strong> If the element might not appear (e.g., a conditional tooltip), use <code>TryWaitUntil</code> to avoid exceptions.</li>
+<li><strong>Wait for elements to disappear before proceeding.</strong> Loading spinners, overlays, and toasts can interfere with subsequent interactions. Use <code>ElementIsNotVisible</code> to wait for them to clear.</li>
+<li><strong>Prefer built-in conditions over inline delegates.</strong> They're tested, handle edge cases, and make your intent clear.</li>
+<li><strong>Set reasonable timeouts.</strong> 5-10 seconds covers most UI transitions. Longer timeouts (15-30 seconds) are appropriate for initial page loads or network-dependent operations. Avoid very short timeouts (&lt;1 second) that cause flaky tests.</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/MADE-Apps/legerity/blob/main/docs/articles/core/wait-conditions.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright (c) MADE Apps
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

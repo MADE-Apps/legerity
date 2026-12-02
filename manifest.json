@@ -1,0 +1,2797 @@
+{
+  "docfx_version": "2.81.0+ba844df625370a6bd7c1ecab0d0ec4d1d9128ac4",
+  "source_base_path": "/home/runner/work/legerity/legerity/docs",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "Resource",
+      "output": {
+        "resource": {
+          "relative_path": "index.json"
+        }
+      }
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "README.md",
+      "output": {
+        ".html": {
+          "relative_path": "README.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Android.AndroidAppManagerOptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Android.AndroidAppManagerOptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Android.AndroidAppManagerOptions",
+      "Summary": "<p sourcefile=\"api/Legerity.Android.AndroidAppManagerOptions.yml\" sourcestartlinenumber=\"1\">Defines a specific <xref href=\"Legerity.AppiumManagerOptions\" data-throw-if-not-resolved=\"false\"></xref> for an Android application.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Android.AndroidByExtras.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Android.AndroidByExtras.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Android.AndroidByExtras",
+      "Summary": "<p sourcefile=\"api/Legerity.Android.AndroidByExtras.yml\" sourcestartlinenumber=\"1\">Defines a collection of extra locator constraints for <xref href=\"OpenQA.Selenium.By\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Android.Elements.AndroidElementWrapper.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Android.Elements.AndroidElementWrapper.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Android.Elements.AndroidElementWrapper",
+      "Summary": "<p sourcefile=\"api/Legerity.Android.Elements.AndroidElementWrapper.yml\" sourcestartlinenumber=\"1\">Defines an element wrapper for a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Android.Elements.Core.Button.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Android.Elements.Core.Button.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Android.Elements.Core.Button",
+      "Summary": "<p sourcefile=\"api/Legerity.Android.Elements.Core.Button.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core Android Button control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Android.Elements.Core.CheckBox.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Android.Elements.Core.CheckBox.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Android.Elements.Core.CheckBox",
+      "Summary": "<p sourcefile=\"api/Legerity.Android.Elements.Core.CheckBox.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core Android CheckBox control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Android.Elements.Core.DatePicker.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Android.Elements.Core.DatePicker.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Android.Elements.Core.DatePicker",
+      "Summary": "<p sourcefile=\"api/Legerity.Android.Elements.Core.DatePicker.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core Android DatePicker control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Android.Elements.Core.EditText.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Android.Elements.Core.EditText.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Android.Elements.Core.EditText",
+      "Summary": "<p sourcefile=\"api/Legerity.Android.Elements.Core.EditText.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core Android EditText control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Android.Elements.Core.RadioButton.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Android.Elements.Core.RadioButton.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Android.Elements.Core.RadioButton",
+      "Summary": "<p sourcefile=\"api/Legerity.Android.Elements.Core.RadioButton.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core Android RadioButton control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Android.Elements.Core.Spinner.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Android.Elements.Core.Spinner.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Android.Elements.Core.Spinner",
+      "Summary": "<p sourcefile=\"api/Legerity.Android.Elements.Core.Spinner.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core Android Spinner control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Android.Elements.Core.Switch.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Android.Elements.Core.Switch.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Android.Elements.Core.Switch",
+      "Summary": "<p sourcefile=\"api/Legerity.Android.Elements.Core.Switch.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core Android Switch control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Android.Elements.Core.TextView.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Android.Elements.Core.TextView.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Android.Elements.Core.TextView",
+      "Summary": "<p sourcefile=\"api/Legerity.Android.Elements.Core.TextView.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core Android TextView control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Android.Elements.Core.ToggleButton.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Android.Elements.Core.ToggleButton.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Android.Elements.Core.ToggleButton",
+      "Summary": "<p sourcefile=\"api/Legerity.Android.Elements.Core.ToggleButton.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core Android ToggleButton control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Android.Elements.Core.View.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Android.Elements.Core.View.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Android.Elements.Core.View",
+      "Summary": "<p sourcefile=\"api/Legerity.Android.Elements.Core.View.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core Android View base control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Android.Elements.Core.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Android.Elements.Core.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Android.Elements.Core",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Android.Elements.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Android.Elements.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Android.Elements",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Android.Extensions.AndroidByExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Android.Extensions.AndroidByExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Android.Extensions.AndroidByExtensions",
+      "Summary": "<p sourcefile=\"api/Legerity.Android.Extensions.AndroidByExtensions.yml\" sourcestartlinenumber=\"1\">Defines Android-specific fluent chaining extensions for <xref href=\"OpenQA.Selenium.By\" data-throw-if-not-resolved=\"false\"></xref> locators and <xref href=\"Legerity.ByBuilder\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Android.Extensions.AndroidElementWrapperExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Android.Extensions.AndroidElementWrapperExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Android.Extensions.AndroidElementWrapperExtensions",
+      "Summary": "<p sourcefile=\"api/Legerity.Android.Extensions.AndroidElementWrapperExtensions.yml\" sourcestartlinenumber=\"1\">Defines a collection of extensions for <xref href=\"Legerity.Android.Elements.AndroidElementWrapper\" data-throw-if-not-resolved=\"false\"></xref> objects.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Android.Extensions.AttributeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Android.Extensions.AttributeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Android.Extensions.AttributeExtensions",
+      "Summary": "<p sourcefile=\"api/Legerity.Android.Extensions.AttributeExtensions.yml\" sourcestartlinenumber=\"1\">Defines a collection of extensions for retrieving element attributes.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Android.Extensions.LegerityTestClassExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Android.Extensions.LegerityTestClassExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Android.Extensions.LegerityTestClassExtensions",
+      "Summary": "<p sourcefile=\"api/Legerity.Android.Extensions.LegerityTestClassExtensions.yml\" sourcestartlinenumber=\"1\">Defines a collection of extensions for <xref href=\"Legerity.LegerityTestClass\" data-throw-if-not-resolved=\"false\"></xref> instances.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Android.Extensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Android.Extensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Android.Extensions",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Android.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Android.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Android",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.AppExclusionAttribute.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.AppExclusionAttribute.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.AppExclusionAttribute",
+      "Summary": "<p sourcefile=\"api/Legerity.AppExclusionAttribute.yml\" sourcestartlinenumber=\"1\">Specifies that a test class or method should be excluded when running against apps whose identifier contains any of the specified values.</p>\n<p>\nThe matching is case-insensitive and uses substring comparison, so <code>\"Microsoft.WinUI3ControlsGallery\"</code>\nwill match an app ID of <code>\"Microsoft.WinUI3ControlsGallery_8wekyb3d8bbwe!App\"</code>.\n</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.AppManager.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.AppManager.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.AppManager",
+      "Summary": "<p sourcefile=\"api/Legerity.AppManager.yml\" sourcestartlinenumber=\"1\">Defines a manager for the application under test.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.AppManagerOptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.AppManagerOptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.AppManagerOptions",
+      "Summary": "<p sourcefile=\"api/Legerity.AppManagerOptions.yml\" sourcestartlinenumber=\"1\">Defines a base model that represents configuration options for the <xref href=\"Legerity.AppManager\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.AppiumManagerOptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.AppiumManagerOptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.AppiumManagerOptions",
+      "Summary": "<p sourcefile=\"api/Legerity.AppiumManagerOptions.yml\" sourcestartlinenumber=\"1\">Defines a base model that represents Appium specific configuration options for the <xref href=\"Legerity.AppManager\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.ByAll.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.ByAll.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.ByAll",
+      "Summary": "<p sourcefile=\"api/Legerity.ByAll.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.By\" data-throw-if-not-resolved=\"false\"></xref> locator that can be used to find all elements that match all locators in sequence.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.ByBuilder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.ByBuilder.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.ByBuilder",
+      "Summary": "<p sourcefile=\"api/Legerity.ByBuilder.yml\" sourcestartlinenumber=\"1\">Defines a fluent builder for composing complex <xref href=\"OpenQA.Selenium.By\" data-throw-if-not-resolved=\"false\"></xref> locator queries.</p>\n<p>\nUse <xref href=\"Legerity.ByBuilder\" data-throw-if-not-resolved=\"false\"></xref> to build element queries with same-element constraints (intersection)\nand nested/scoped constraints (hierarchy) in a clear, composable way.\n</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.ByExtras.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.ByExtras.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.ByExtras",
+      "Summary": "<p sourcefile=\"api/Legerity.ByExtras.yml\" sourcestartlinenumber=\"1\">Defines a collection of extra locator constraints for <xref href=\"OpenQA.Selenium.By\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.ByNested.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.ByNested.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.ByNested",
+      "Summary": "<p sourcefile=\"api/Legerity.ByNested.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.By\" data-throw-if-not-resolved=\"false\"></xref> locator that can be used to find elements using a sequence of locators that are continuously nested until the final locator is run.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.ElementWrapper-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.ElementWrapper-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.ElementWrapper<TElement>",
+      "Summary": "<p sourcefile=\"api/Legerity.ElementWrapper-1.yml\" sourcestartlinenumber=\"1\">Defines a base wrapper for elements to expose platform element logic.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Exceptions.AppExcludedException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Exceptions.AppExcludedException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Exceptions.AppExcludedException",
+      "Summary": "<p sourcefile=\"api/Legerity.Exceptions.AppExcludedException.yml\" sourcestartlinenumber=\"1\">Defines an exception thrown when a test is excluded for the current application based on an <xref href=\"Legerity.AppExclusionAttribute\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Exceptions.AppiumServerLoadFailedException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Exceptions.AppiumServerLoadFailedException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Exceptions.AppiumServerLoadFailedException",
+      "Summary": "<p sourcefile=\"api/Legerity.Exceptions.AppiumServerLoadFailedException.yml\" sourcestartlinenumber=\"1\">Defines an exception for when the Appium sever could not be loaded.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Exceptions.DriverLoadFailedException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Exceptions.DriverLoadFailedException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Exceptions.DriverLoadFailedException",
+      "Summary": "<p sourcefile=\"api/Legerity.Exceptions.DriverLoadFailedException.yml\" sourcestartlinenumber=\"1\">Defines an exception thrown if the Appium driver fails to load the requested application.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Exceptions.DriverNotInitializedException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Exceptions.DriverNotInitializedException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Exceptions.DriverNotInitializedException",
+      "Summary": "<p sourcefile=\"api/Legerity.Exceptions.DriverNotInitializedException.yml\" sourcestartlinenumber=\"1\">Defines an exception thrown when an attempt is made to access a driver which has not been initialized.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Exceptions.ElementNotShownException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Exceptions.ElementNotShownException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Exceptions.ElementNotShownException",
+      "Summary": "<p sourcefile=\"api/Legerity.Exceptions.ElementNotShownException.yml\" sourcestartlinenumber=\"1\">Defines an exception for when an element is not shown.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Exceptions.ElementShownException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Exceptions.ElementShownException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Exceptions.ElementShownException",
+      "Summary": "<p sourcefile=\"api/Legerity.Exceptions.ElementShownException.yml\" sourcestartlinenumber=\"1\">Defines an exception for when an element is shown when it shouldn't be.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Exceptions.ElementsNotShownException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Exceptions.ElementsNotShownException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Exceptions.ElementsNotShownException",
+      "Summary": "<p sourcefile=\"api/Legerity.Exceptions.ElementsNotShownException.yml\" sourcestartlinenumber=\"1\">Defines an exception for when expected elements are not shown.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Exceptions.PageNotShownException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Exceptions.PageNotShownException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Exceptions.PageNotShownException",
+      "Summary": "<p sourcefile=\"api/Legerity.Exceptions.PageNotShownException.yml\" sourcestartlinenumber=\"1\">Defines an exception for when a page is not shown.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Exceptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Exceptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Exceptions",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Extensions.AttributeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Extensions.AttributeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Extensions.AttributeExtensions",
+      "Summary": "<p sourcefile=\"api/Legerity.Extensions.AttributeExtensions.yml\" sourcestartlinenumber=\"1\">Defines a collection of extensions for retrieving element attributes.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Extensions.ByExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Extensions.ByExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Extensions.ByExtensions",
+      "Summary": "<p sourcefile=\"api/Legerity.Extensions.ByExtensions.yml\" sourcestartlinenumber=\"1\">Defines fluent chaining extensions for <xref href=\"OpenQA.Selenium.By\" data-throw-if-not-resolved=\"false\"></xref> locators.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Extensions.DriverExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Extensions.DriverExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Extensions.DriverExtensions",
+      "Summary": "<p sourcefile=\"api/Legerity.Extensions.DriverExtensions.yml\" sourcestartlinenumber=\"1\">Defines a collection of extensions for a driver.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Extensions.ElementExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Extensions.ElementExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Extensions.ElementExtensions",
+      "Summary": "<p sourcefile=\"api/Legerity.Extensions.ElementExtensions.yml\" sourcestartlinenumber=\"1\">Defines a collection of extensions for elements.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Extensions.ElementWrapperExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Extensions.ElementWrapperExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Extensions.ElementWrapperExtensions",
+      "Summary": "<p sourcefile=\"api/Legerity.Extensions.ElementWrapperExtensions.yml\" sourcestartlinenumber=\"1\">Defines a collection of extensions for <xref href=\"Legerity.IElementWrapper%601\" data-throw-if-not-resolved=\"false\"></xref> objects.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Extensions.InteractionExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Extensions.InteractionExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Extensions.InteractionExtensions",
+      "Summary": "<p sourcefile=\"api/Legerity.Extensions.InteractionExtensions.yml\" sourcestartlinenumber=\"1\">Defines a collection of extensions for performing interactions with elements.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Extensions.PageExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Extensions.PageExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Extensions.PageExtensions",
+      "Summary": "<p sourcefile=\"api/Legerity.Extensions.PageExtensions.yml\" sourcestartlinenumber=\"1\">Defines a collection of extensions for page objects.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Extensions.StringExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Extensions.StringExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Extensions.StringExtensions",
+      "Summary": "<p sourcefile=\"api/Legerity.Extensions.StringExtensions.yml\" sourcestartlinenumber=\"1\">Defines a collection of extensions for <xref href=\"System.String\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Extensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Extensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Extensions",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Helpers.AppiumServerHelper.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Helpers.AppiumServerHelper.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Helpers.AppiumServerHelper",
+      "Summary": "<p sourcefile=\"api/Legerity.Helpers.AppiumServerHelper.yml\" sourcestartlinenumber=\"1\">Defines a helper class for launching a local Appium server.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Helpers.WaitUntilConditions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Helpers.WaitUntilConditions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Helpers.WaitUntilConditions",
+      "Summary": "<p sourcefile=\"api/Legerity.Helpers.WaitUntilConditions.yml\" sourcestartlinenumber=\"1\">Defines a set of conditions that can be used with the WaitUntil methods of elements and pages.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Helpers.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Helpers.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Helpers",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.IElementWrapper-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.IElementWrapper-1.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.IElementWrapper<TElement>",
+      "Summary": "<p sourcefile=\"api/Legerity.IElementWrapper-1.yml\" sourcestartlinenumber=\"1\">Defines an interface for a Selenium/Appium element wrapper.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.IOS.Elements.Core.Button.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.IOS.Elements.Core.Button.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.IOS.Elements.Core.Button",
+      "Summary": "<p sourcefile=\"api/Legerity.IOS.Elements.Core.Button.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core iOS Button control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.IOS.Elements.Core.Label.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.IOS.Elements.Core.Label.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.IOS.Elements.Core.Label",
+      "Summary": "<p sourcefile=\"api/Legerity.IOS.Elements.Core.Label.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core iOS Label control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.IOS.Elements.Core.ProgressView.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.IOS.Elements.Core.ProgressView.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.IOS.Elements.Core.ProgressView",
+      "Summary": "<p sourcefile=\"api/Legerity.IOS.Elements.Core.ProgressView.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core iOS ProgressView control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.IOS.Elements.Core.Slider.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.IOS.Elements.Core.Slider.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.IOS.Elements.Core.Slider",
+      "Summary": "<p sourcefile=\"api/Legerity.IOS.Elements.Core.Slider.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core iOS Slider control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.IOS.Elements.Core.Switch.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.IOS.Elements.Core.Switch.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.IOS.Elements.Core.Switch",
+      "Summary": "<p sourcefile=\"api/Legerity.IOS.Elements.Core.Switch.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core iOS Switch control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.IOS.Elements.Core.TextField.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.IOS.Elements.Core.TextField.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.IOS.Elements.Core.TextField",
+      "Summary": "<p sourcefile=\"api/Legerity.IOS.Elements.Core.TextField.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core iOS TextField control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.IOS.Elements.Core.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.IOS.Elements.Core.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.IOS.Elements.Core",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.IOS.Elements.IOSElementWrapper.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.IOS.Elements.IOSElementWrapper.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.IOS.Elements.IOSElementWrapper",
+      "Summary": "<p sourcefile=\"api/Legerity.IOS.Elements.IOSElementWrapper.yml\" sourcestartlinenumber=\"1\">Defines an element wrapper for a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.IOS.Elements.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.IOS.Elements.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.IOS.Elements",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.IOS.Extensions.AttributeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.IOS.Extensions.AttributeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.IOS.Extensions.AttributeExtensions",
+      "Summary": "<p sourcefile=\"api/Legerity.IOS.Extensions.AttributeExtensions.yml\" sourcestartlinenumber=\"1\">Defines a collection of extensions for retrieving element attributes.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.IOS.Extensions.IOSByExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.IOS.Extensions.IOSByExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.IOS.Extensions.IOSByExtensions",
+      "Summary": "<p sourcefile=\"api/Legerity.IOS.Extensions.IOSByExtensions.yml\" sourcestartlinenumber=\"1\">Defines iOS-specific fluent chaining extensions for <xref href=\"OpenQA.Selenium.By\" data-throw-if-not-resolved=\"false\"></xref> locators and <xref href=\"Legerity.ByBuilder\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.IOS.Extensions.IOSElementWrapperExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.IOS.Extensions.IOSElementWrapperExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.IOS.Extensions.IOSElementWrapperExtensions",
+      "Summary": "<p sourcefile=\"api/Legerity.IOS.Extensions.IOSElementWrapperExtensions.yml\" sourcestartlinenumber=\"1\">Defines a collection of extensions for <xref href=\"Legerity.IOS.Elements.IOSElementWrapper\" data-throw-if-not-resolved=\"false\"></xref> objects.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.IOS.Extensions.LegerityTestClassExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.IOS.Extensions.LegerityTestClassExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.IOS.Extensions.LegerityTestClassExtensions",
+      "Summary": "<p sourcefile=\"api/Legerity.IOS.Extensions.LegerityTestClassExtensions.yml\" sourcestartlinenumber=\"1\">Defines a collection of extensions for <xref href=\"Legerity.LegerityTestClass\" data-throw-if-not-resolved=\"false\"></xref> instances.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.IOS.Extensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.IOS.Extensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.IOS.Extensions",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.IOS.IOSAppManagerOptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.IOS.IOSAppManagerOptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.IOS.IOSAppManagerOptions",
+      "Summary": "<p sourcefile=\"api/Legerity.IOS.IOSAppManagerOptions.yml\" sourcestartlinenumber=\"1\">Defines a specific <xref href=\"Legerity.AppiumManagerOptions\" data-throw-if-not-resolved=\"false\"></xref> for an iOS application.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.IOS.IOSByExtras.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.IOS.IOSByExtras.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.IOS.IOSByExtras",
+      "Summary": "<p sourcefile=\"api/Legerity.IOS.IOSByExtras.yml\" sourcestartlinenumber=\"1\">Defines a collection of extra locator constraints for <xref href=\"OpenQA.Selenium.By\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.IOS.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.IOS.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.IOS",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.LegerityException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.LegerityException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.LegerityException",
+      "Summary": "<p sourcefile=\"api/Legerity.LegerityException.yml\" sourcestartlinenumber=\"1\">Defines a framework specific base exception.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.LegerityTestClass.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.LegerityTestClass.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.LegerityTestClass",
+      "Summary": "<p sourcefile=\"api/Legerity.LegerityTestClass.yml\" sourcestartlinenumber=\"1\">Defines a base class for running tests with the Legerity framework.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Pages.BasePage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Pages.BasePage.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Pages.BasePage",
+      "Summary": "<p sourcefile=\"api/Legerity.Pages.BasePage.yml\" sourcestartlinenumber=\"1\">Defines a base page for creating tests following the page object pattern.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Pages.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Pages.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Pages",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Authentication.Pages.AzureAdLoginPage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Authentication.Pages.AzureAdLoginPage.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Authentication.Pages.AzureAdLoginPage",
+      "Summary": "<p sourcefile=\"api/Legerity.Web.Authentication.Pages.AzureAdLoginPage.yml\" sourcestartlinenumber=\"1\">Defines a page object for the Azure Active Directory login page.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Authentication.Pages.FacebookLoginPage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Authentication.Pages.FacebookLoginPage.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Authentication.Pages.FacebookLoginPage",
+      "Summary": "<p sourcefile=\"api/Legerity.Web.Authentication.Pages.FacebookLoginPage.yml\" sourcestartlinenumber=\"1\">Defines a page object for the Facebook login page.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Authentication.Pages.GoogleLoginPage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Authentication.Pages.GoogleLoginPage.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Authentication.Pages.GoogleLoginPage",
+      "Summary": "<p sourcefile=\"api/Legerity.Web.Authentication.Pages.GoogleLoginPage.yml\" sourcestartlinenumber=\"1\">Defines a page object for the Google login page.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Authentication.Pages.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Authentication.Pages.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Authentication.Pages",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Elements.Core.Button.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Elements.Core.Button.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Elements.Core.Button",
+      "Summary": "<p sourcefile=\"api/Legerity.Web.Elements.Core.Button.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.IWebElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core web Button control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Elements.Core.CheckBox.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Elements.Core.CheckBox.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Elements.Core.CheckBox",
+      "Summary": "<p sourcefile=\"api/Legerity.Web.Elements.Core.CheckBox.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.IWebElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core web Input checkbox control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Elements.Core.DateInput.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Elements.Core.DateInput.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Elements.Core.DateInput",
+      "Summary": "<p sourcefile=\"api/Legerity.Web.Elements.Core.DateInput.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.IWebElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core web Input date control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Elements.Core.FileInput.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Elements.Core.FileInput.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Elements.Core.FileInput",
+      "Summary": "<p sourcefile=\"api/Legerity.Web.Elements.Core.FileInput.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.IWebElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core web Input file control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Elements.Core.Form.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Elements.Core.Form.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Elements.Core.Form",
+      "Summary": "<p sourcefile=\"api/Legerity.Web.Elements.Core.Form.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.IWebElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core web Form control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Elements.Core.Image.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Elements.Core.Image.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Elements.Core.Image",
+      "Summary": "<p sourcefile=\"api/Legerity.Web.Elements.Core.Image.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.IWebElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core web Image control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Elements.Core.List.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Elements.Core.List.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Elements.Core.List",
+      "Summary": "<p sourcefile=\"api/Legerity.Web.Elements.Core.List.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.IWebElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core web ol or ul control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Elements.Core.NumberInput.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Elements.Core.NumberInput.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Elements.Core.NumberInput",
+      "Summary": "<p sourcefile=\"api/Legerity.Web.Elements.Core.NumberInput.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.IWebElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core web Input number control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Elements.Core.Option.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Elements.Core.Option.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Elements.Core.Option",
+      "Summary": "<p sourcefile=\"api/Legerity.Web.Elements.Core.Option.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.IWebElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core web Option control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Elements.Core.RadioButton.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Elements.Core.RadioButton.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Elements.Core.RadioButton",
+      "Summary": "<p sourcefile=\"api/Legerity.Web.Elements.Core.RadioButton.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.IWebElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core web Input radio control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Elements.Core.RangeInput.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Elements.Core.RangeInput.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Elements.Core.RangeInput",
+      "Summary": "<p sourcefile=\"api/Legerity.Web.Elements.Core.RangeInput.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.IWebElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core web Input range control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Elements.Core.Select.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Elements.Core.Select.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Elements.Core.Select",
+      "Summary": "<p sourcefile=\"api/Legerity.Web.Elements.Core.Select.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.IWebElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core web Select control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Elements.Core.Table.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Elements.Core.Table.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Elements.Core.Table",
+      "Summary": "<p sourcefile=\"api/Legerity.Web.Elements.Core.Table.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.IWebElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core web Table control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Elements.Core.TableRow.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Elements.Core.TableRow.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Elements.Core.TableRow",
+      "Summary": "<p sourcefile=\"api/Legerity.Web.Elements.Core.TableRow.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.IWebElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core web Table Row (tr) control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Elements.Core.TextArea.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Elements.Core.TextArea.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Elements.Core.TextArea",
+      "Summary": "<p sourcefile=\"api/Legerity.Web.Elements.Core.TextArea.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.IWebElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core web TextArea control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Elements.Core.TextInput.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Elements.Core.TextInput.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Elements.Core.TextInput",
+      "Summary": "<p sourcefile=\"api/Legerity.Web.Elements.Core.TextInput.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.IWebElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core web Input text control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Elements.Core.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Elements.Core.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Elements.Core",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Elements.WebElementWrapper.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Elements.WebElementWrapper.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Elements.WebElementWrapper",
+      "Summary": "<p sourcefile=\"api/Legerity.Web.Elements.WebElementWrapper.yml\" sourcestartlinenumber=\"1\">Defines an element wrapper for a <xref href=\"OpenQA.Selenium.WebElement\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Elements.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Elements.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Elements",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Extensions.AttributeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Extensions.AttributeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Extensions.AttributeExtensions",
+      "Summary": "<p sourcefile=\"api/Legerity.Web.Extensions.AttributeExtensions.yml\" sourcestartlinenumber=\"1\">Defines a collection of extensions for retrieving element attributes.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Extensions.IWebElementExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Extensions.IWebElementExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Extensions.IWebElementExtensions",
+      "Summary": "<p sourcefile=\"api/Legerity.Web.Extensions.IWebElementExtensions.yml\" sourcestartlinenumber=\"1\">Defines a collection of extensions for the <xref href=\"OpenQA.Selenium.IWebElement\" data-throw-if-not-resolved=\"false\"></xref> class.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Extensions.WebByExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Extensions.WebByExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Extensions.WebByExtensions",
+      "Summary": "<p sourcefile=\"api/Legerity.Web.Extensions.WebByExtensions.yml\" sourcestartlinenumber=\"1\">Defines web-specific fluent chaining extensions for <xref href=\"OpenQA.Selenium.By\" data-throw-if-not-resolved=\"false\"></xref> locators and <xref href=\"Legerity.ByBuilder\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Extensions.WebElementWrapperExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Extensions.WebElementWrapperExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Extensions.WebElementWrapperExtensions",
+      "Summary": "<p sourcefile=\"api/Legerity.Web.Extensions.WebElementWrapperExtensions.yml\" sourcestartlinenumber=\"1\">Defines a collection of extensions for <xref href=\"Legerity.Web.Elements.WebElementWrapper\" data-throw-if-not-resolved=\"false\"></xref> objects.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.Extensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.Extensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.Extensions",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.WebAppDriverType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.WebAppDriverType.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.WebAppDriverType",
+      "Summary": "<p sourcefile=\"api/Legerity.Web.WebAppDriverType.yml\" sourcestartlinenumber=\"1\">Defines the values associated with the web app driver type.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.WebAppManagerOptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.WebAppManagerOptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.WebAppManagerOptions",
+      "Summary": "<p sourcefile=\"api/Legerity.Web.WebAppManagerOptions.yml\" sourcestartlinenumber=\"1\">Defines a specific <xref href=\"Legerity.AppManagerOptions\" data-throw-if-not-resolved=\"false\"></xref> for a Web application.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.WebByExtras.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.WebByExtras.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web.WebByExtras",
+      "Summary": "<p sourcefile=\"api/Legerity.Web.WebByExtras.yml\" sourcestartlinenumber=\"1\">Defines a collection of extra locator constraints for <xref href=\"OpenQA.Selenium.By\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Web.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Web.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Web",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.AppBarButton.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.AppBarButton.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.AppBarButton",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.AppBarButton.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core UWP AppBarButton control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.AppBarToggleButton.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.AppBarToggleButton.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.AppBarToggleButton",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.AppBarToggleButton.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core UWP AppBarToggleButton control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.AutoSuggestBox.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.AutoSuggestBox.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.AutoSuggestBox",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.AutoSuggestBox.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core UWP AutoSuggestBox control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.Button.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.Button.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.Button",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.Button.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core UWP Button control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.CalendarDatePicker.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.CalendarDatePicker.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.CalendarDatePicker",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.CalendarDatePicker.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core UWP CalendarDatePicker control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.CalendarView.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.CalendarView.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.CalendarView",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.CalendarView.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core UWP CalendarView control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.CheckBox.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.CheckBox.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.CheckBox",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.CheckBox.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core UWP CheckBox control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.ComboBox.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.ComboBox.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.ComboBox",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.ComboBox.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core UWP ComboBox control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.CommandBar.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.CommandBar.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.CommandBar",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.CommandBar.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core UWP CommandBar control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.DatePicker.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.DatePicker.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.DatePicker",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.DatePicker.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core UWP DatePicker control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.FlipView.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.FlipView.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.FlipView",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.FlipView.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core UWP FlipView control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.GridView.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.GridView.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.GridView",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.GridView.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core UWP GridView control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.Hub.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.Hub.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.Hub",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.Hub.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core UWP Hub control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.HyperlinkButton.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.HyperlinkButton.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.HyperlinkButton",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.HyperlinkButton.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core UWP HyperlinkButton control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.InkToolbar.InkToolbarBallpointPenFlyout.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.InkToolbar.InkToolbarBallpointPenFlyout.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.InkToolbar.InkToolbarBallpointPenFlyout",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.InkToolbar.InkToolbarBallpointPenFlyout.yml\" sourcestartlinenumber=\"1\">Defines a color flyout for the ballpoint pen in the <xref href=\"Legerity.Windows.Elements.Core.InkToolbar\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.InkToolbar.InkToolbarColorFlyoutBase.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.InkToolbar.InkToolbarColorFlyoutBase.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.InkToolbar.InkToolbarColorFlyoutBase",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.InkToolbar.InkToolbarColorFlyoutBase.yml\" sourcestartlinenumber=\"1\">Defines a base for a color flyout in the <xref href=\"Legerity.Windows.Elements.Core.InkToolbar\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.InkToolbar.InkToolbarHighlighterFlyout.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.InkToolbar.InkToolbarHighlighterFlyout.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.InkToolbar.InkToolbarHighlighterFlyout",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.InkToolbar.InkToolbarHighlighterFlyout.yml\" sourcestartlinenumber=\"1\">Defines a color flyout for the highlighter in the <xref href=\"Legerity.Windows.Elements.Core.InkToolbar\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.InkToolbar.InkToolbarPencilFlyout.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.InkToolbar.InkToolbarPencilFlyout.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.InkToolbar.InkToolbarPencilFlyout",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.InkToolbar.InkToolbarPencilFlyout.yml\" sourcestartlinenumber=\"1\">Defines a color flyout for the pencil in the <xref href=\"Legerity.Windows.Elements.Core.InkToolbar\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.InkToolbar.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.InkToolbar.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.InkToolbar",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.InkToolbar.yml\" sourcestartlinenumber=\"1\">Defines the ballpoint pen flyout components of the <xref href=\"Legerity.Windows.Elements.Core.InkToolbar\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.ListBox.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.ListBox.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.ListBox",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.ListBox.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core UWP ListBox control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.ListView.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.ListView.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.ListView",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.ListView.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core UWP ListView control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.MenuFlyoutItem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.MenuFlyoutItem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.MenuFlyoutItem",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.MenuFlyoutItem.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the UWP MenuFlyoutItem control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.MenuFlyoutSubItem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.MenuFlyoutSubItem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.MenuFlyoutSubItem",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.MenuFlyoutSubItem.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the UWP MenuFlyoutSubItem control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.PasswordBox.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.PasswordBox.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.PasswordBox",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.PasswordBox.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core UWP PasswordBox control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.Pivot.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.Pivot.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.Pivot",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.Pivot.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core UWP Pivot control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.ProgressBar.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.ProgressBar.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.ProgressBar",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.ProgressBar.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core UWP ProgressBar control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.ProgressRing.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.ProgressRing.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.ProgressRing",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.ProgressRing.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core UWP ProgressRing control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.RadioButton.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.RadioButton.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.RadioButton",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.RadioButton.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core UWP RadioButton control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.ScrollViewer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.ScrollViewer.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.ScrollViewer",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.ScrollViewer.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the Windows ScrollViewer control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.Slider.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.Slider.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.Slider",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.Slider.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core UWP Slider control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.TextBlock.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.TextBlock.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.TextBlock",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.TextBlock.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core UWP TextBlock control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.TextBox.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.TextBox.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.TextBox",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.TextBox.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core UWP TextBox control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.TimePicker.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.TimePicker.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.TimePicker",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.TimePicker.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core UWP TimePicker control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.ToggleButton.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.ToggleButton.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.ToggleButton",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.ToggleButton.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core UWP ToggleButton control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.ToggleState.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.ToggleState.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.ToggleState",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.ToggleState.yml\" sourcestartlinenumber=\"1\">Defines the states of a toggle in a Windows element.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.ToggleSwitch.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.ToggleSwitch.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core.ToggleSwitch",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.Core.ToggleSwitch.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the core UWP ToggleSwitch control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.Core.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.Core.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.Core",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.WinUI.InfoBar.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.WinUI.InfoBar.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.WinUI.InfoBar",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.WinUI.InfoBar.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the WinUI InfoBar control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.WinUI.MenuBar.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.WinUI.MenuBar.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.WinUI.MenuBar",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.WinUI.MenuBar.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the WinUI UWP MenuBar control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.WinUI.MenuBarItem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.WinUI.MenuBarItem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.WinUI.MenuBarItem",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.WinUI.MenuBarItem.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the WinUI MenuBarItem control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.WinUI.NavigationView.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.WinUI.NavigationView.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.WinUI.NavigationView",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.WinUI.NavigationView.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the WinUI NavigationView control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.WinUI.NavigationViewItem.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.WinUI.NavigationViewItem.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.WinUI.NavigationViewItem",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.WinUI.NavigationViewItem.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the WinUI NavigationViewItem control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.WinUI.NumberBox.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.WinUI.NumberBox.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.WinUI.NumberBox",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.WinUI.NumberBox.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the WinUI NumberBox control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.WinUI.RatingControl.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.WinUI.RatingControl.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.WinUI.RatingControl",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.WinUI.RatingControl.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the WinUI Rating control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.WinUI.TabView.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.WinUI.TabView.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.WinUI.TabView",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.WinUI.TabView.yml\" sourcestartlinenumber=\"1\">Defines a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> wrapper for the WinUI TabView control.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.WinUI.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.WinUI.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.WinUI",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.WindowsElementWrapper.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.WindowsElementWrapper.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements.WindowsElementWrapper",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Elements.WindowsElementWrapper.yml\" sourcestartlinenumber=\"1\">Defines an element wrapper for a <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Elements.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Elements.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Elements",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Exceptions.WindowsDriverLoadFailedException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Exceptions.WindowsDriverLoadFailedException.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Exceptions.WindowsDriverLoadFailedException",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Exceptions.WindowsDriverLoadFailedException.yml\" sourcestartlinenumber=\"1\">Defines an exception for when the Legerity Windows Driver could not be loaded.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Exceptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Exceptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Exceptions",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Extensions.AttributeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Extensions.AttributeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Extensions.AttributeExtensions",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Extensions.AttributeExtensions.yml\" sourcestartlinenumber=\"1\">Defines a collection of extensions for retrieving element attributes.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Extensions.LegerityTestClassExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Extensions.LegerityTestClassExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Extensions.LegerityTestClassExtensions",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Extensions.LegerityTestClassExtensions.yml\" sourcestartlinenumber=\"1\">Defines a collection of extensions for <xref href=\"Legerity.LegerityTestClass\" data-throw-if-not-resolved=\"false\"></xref> instances.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Extensions.WindowsByExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Extensions.WindowsByExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Extensions.WindowsByExtensions",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Extensions.WindowsByExtensions.yml\" sourcestartlinenumber=\"1\">Defines Windows-specific fluent chaining extensions for <xref href=\"OpenQA.Selenium.By\" data-throw-if-not-resolved=\"false\"></xref> locators and <xref href=\"Legerity.ByBuilder\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Extensions.WindowsElementExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Extensions.WindowsElementExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Extensions.WindowsElementExtensions",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Extensions.WindowsElementExtensions.yml\" sourcestartlinenumber=\"1\">Defines a collection of extensions for <xref href=\"OpenQA.Selenium.Appium.AppiumElement\" data-throw-if-not-resolved=\"false\"></xref> objects.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Extensions.WindowsElementWrapperExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Extensions.WindowsElementWrapperExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Extensions.WindowsElementWrapperExtensions",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Extensions.WindowsElementWrapperExtensions.yml\" sourcestartlinenumber=\"1\">Defines a collection of extensions for <xref href=\"Legerity.Windows.Elements.WindowsElementWrapper\" data-throw-if-not-resolved=\"false\"></xref> objects.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Extensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Extensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Extensions",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Helpers.LegerityWindowsDriverHelper.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Helpers.LegerityWindowsDriverHelper.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Helpers.LegerityWindowsDriverHelper",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.Helpers.LegerityWindowsDriverHelper.yml\" sourcestartlinenumber=\"1\">Defines a helper class for the Legerity Windows Driver.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.Helpers.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.Helpers.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.Helpers",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.WindowsAppManagerOptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.WindowsAppManagerOptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.WindowsAppManagerOptions",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.WindowsAppManagerOptions.yml\" sourcestartlinenumber=\"1\">Defines a specific <xref href=\"Legerity.AppiumManagerOptions\" data-throw-if-not-resolved=\"false\"></xref> for a Windows application.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.WindowsByExtras.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.WindowsByExtras.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows.WindowsByExtras",
+      "Summary": "<p sourcefile=\"api/Legerity.Windows.WindowsByExtras.yml\" sourcestartlinenumber=\"1\">Defines a collection of extra locator constraints for <xref href=\"OpenQA.Selenium.By\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.Windows.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.Windows.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity.Windows",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Legerity.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Legerity.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Legerity",
+      "Summary": null
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "api/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "api/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/android/element-wrappers.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/android/element-wrappers.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/android/getting-started.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/android/getting-started.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/android/overview.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/android/overview.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/core/app-manager.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/core/app-manager.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/core/element-wrappers.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/core/element-wrappers.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/core/locators.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/core/locators.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/core/overview.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/core/overview.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/core/page-objects.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/core/page-objects.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/core/test-classes.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/core/test-classes.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/core/wait-conditions.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/core/wait-conditions.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/get-started/migration/v0-to-v1.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/get-started/migration/v0-to-v1.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/get-started/overview.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/get-started/overview.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/get-started/quickstart.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/get-started/quickstart.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/get-started/whats-new/v1.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/get-started/whats-new/v1.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/ios/element-wrappers.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/ios/element-wrappers.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/ios/getting-started.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/ios/getting-started.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/ios/overview.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/ios/overview.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "articles/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "articles/toc.html"
+        },
+        ".json": {
+          "relative_path": "articles/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/tools/overview.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/tools/overview.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/tools/page-object-generator.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/tools/page-object-generator.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/tools/templates.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/tools/templates.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/tools/windows-driver.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/tools/windows-driver.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/web/authentication.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/web/authentication.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/web/element-wrappers.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/web/element-wrappers.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/web/getting-started.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/web/getting-started.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/web/overview.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/web/overview.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/windows/element-wrappers.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/windows/element-wrappers.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/windows/getting-started.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/windows/getting-started.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/windows/overview.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/windows/overview.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/windows/winui.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/windows/winui.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/Logo.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/Logo.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/ProjectBanner.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/ProjectBanner.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/icons/element-wrapper.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/icons/element-wrapper.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/icons/extensible.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/icons/extensible.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/icons/github.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/icons/github.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/icons/page-object.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/icons/page-object.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/icons/support.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/icons/support.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/icons/testing.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/icons/testing.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}

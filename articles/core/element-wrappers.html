@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Element wrappers | Legerity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Element wrappers | Legerity ">
+      
+      
+      <link rel="icon" href="../../images/Logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/MADE-Apps/legerity/blob/main/docs/articles/core/element-wrappers.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/Logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="core-element-wrappers">
+<h1 id="element-wrappers">Element wrappers</h1>
+
+<p>Element wrappers are Legerity's primary abstraction for interacting with UI controls. They wrap a raw driver element (<code>AppiumElement</code> or <code>WebElement</code>) with a typed class that exposes the control's properties and actions as first-class methods.</p>
+<p>The difference is stark. Here's what setting a value on a Windows slider looks like without a wrapper:</p>
+<pre><code class="lang-csharp">WebElement slider = app.FindElement(By.Id(&quot;VolumeSlider&quot;));
+slider.Click();
+var current = double.Parse(slider.GetAttribute(&quot;RangeValue.Value&quot;));
+while (Math.Abs(current - 75) &gt; double.Epsilon)
+{
+    slider.SendKeys(current &lt; 75 ? Keys.ArrowRight : Keys.ArrowLeft);
+    current = double.Parse(slider.GetAttribute(&quot;RangeValue.Value&quot;));
+}
+</code></pre>
+<p>And with the Legerity <code>Slider</code> wrapper:</p>
+<pre><code class="lang-csharp">Slider slider = app.FindElement(By.Id(&quot;VolumeSlider&quot;));
+slider.SetValue(75);
+</code></pre>
+<p>The wrapper encapsulates the interaction model, boundary checking, and attribute parsing. Your test code expresses intent, not implementation.</p>
+<h2 id="how-element-wrappers-work">How element wrappers work</h2>
+<p>Every element wrapper uses <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/user-defined-conversion-operators">implicit operators</a> to enable seamless casting from the raw element type. When you assign the result of <code>FindElement</code> to a wrapper type, C# automatically invokes the implicit operator to construct the wrapper:</p>
+<pre><code class="lang-csharp">// FindElement returns WebElement, but the implicit operator
+// converts it to a TextInput wrapper automatically
+TextInput username = app.FindElement(By.Id(&quot;usernameInput&quot;));
+</code></pre>
+<p>This means you can use wrappers anywhere you would use raw elements. No factory methods, no explicit casts, no boilerplate.</p>
+<p>Each wrapper maintains a reference to the underlying element via the <code>Element</code> property and to the creating driver via <code>ElementDriver</code>. The wrapper is always in sync with the live DOM/UI tree.</p>
+<h2 id="built-in-element-wrappers">Built-in element wrappers</h2>
+<p>Legerity ships wrappers for common controls on each platform:</p>
+<ul>
+<li><strong>Web</strong> - TextInput, Select, CheckBox, RadioButton, Button, NumberInput, DateInput, RangeInput, FileInput, TextArea, Table, List, Image, Form, Option, TableRow. See <a class="xref" href="../web/element-wrappers.html">Web element wrappers</a>.</li>
+<li><strong>Windows</strong> - TextBox, ComboBox, Slider, DatePicker, TimePicker, ListView, GridView, CheckBox, RadioButton, ToggleSwitch, Button, and 20+ more. See <a class="xref" href="../windows/element-wrappers.html">Windows element wrappers</a>.</li>
+<li><strong>Android</strong> - EditText, Spinner, DatePicker, CheckBox, RadioButton, Switch, ToggleButton, Button, TextView, View. See <a class="xref" href="../android/element-wrappers.html">Android element wrappers</a>.</li>
+<li><strong>iOS</strong> - TextField, Slider, Switch, Button, Label, ProgressView. See <a class="xref" href="../ios/element-wrappers.html">iOS element wrappers</a>.</li>
+<li><strong>WinUI</strong> - NavigationView, NumberBox, TabView, RatingControl, InfoBar, MenuBar. See <a class="xref" href="../windows/winui.html">WinUI</a>.</li>
+</ul>
+<h2 id="common-wrapper-api">Common wrapper API</h2>
+<p>All element wrappers share a base set of properties and methods inherited from <a class="xref" href="../../api/Legerity.ElementWrapper-1.html"><code>ElementWrapper&lt;T&gt;</code></a> (for Appium-based platforms) or <code>WebElementWrapper</code> (for web):</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Element</code></td>
+<td>The underlying raw element.</td>
+</tr>
+<tr>
+<td><code>ElementDriver</code></td>
+<td>The driver that created this element.</td>
+</tr>
+<tr>
+<td><code>IsVisible</code></td>
+<td>Whether the element is currently visible.</td>
+</tr>
+<tr>
+<td><code>IsEnabled</code></td>
+<td>Whether the element is currently enabled for interaction.</td>
+</tr>
+<tr>
+<td><code>Click()</code></td>
+<td>Click the element.</td>
+</tr>
+<tr>
+<td><code>GetAttribute(name)</code></td>
+<td>Get an attribute value from the element.</td>
+</tr>
+<tr>
+<td><code>FindElement(locator)</code></td>
+<td>Find a child element within this wrapper.</td>
+</tr>
+<tr>
+<td><code>VerifyElementShown(locator, timeout?)</code></td>
+<td>Assert a child element is visible, with optional timeout.</td>
+</tr>
+<tr>
+<td><code>VerifyElementNotShown(locator)</code></td>
+<td>Assert a child element is not visible.</td>
+</tr>
+<tr>
+<td><code>VerifyElementsShown(locator, timeout?)</code></td>
+<td>Assert multiple child elements are visible.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="finding-elements-within-wrappers">Finding elements within wrappers</h2>
+<p>Element wrappers expose <code>FindElement</code> for locating child elements. This is essential for composite controls that contain other interactive elements:</p>
+<pre><code class="lang-csharp">ComboBox combo = app.FindElement(By.Id(&quot;CountrySelector&quot;));
+WebElement selectedText = combo.FindElement(By.ClassName(&quot;ComboBoxItem&quot;));
+</code></pre>
+<p>The child element can itself be cast to another wrapper:</p>
+<pre><code class="lang-csharp">ListView list = app.FindElement(By.Id(&quot;ItemList&quot;));
+TextBlock firstItem = list.FindElement(By.ClassName(&quot;ListViewItem&quot;));
+</code></pre>
+<h2 id="creating-custom-element-wrappers">Creating custom element wrappers</h2>
+<p>When your application uses custom controls or controls not covered by the built-in wrappers, you can create your own. A custom wrapper is a class that extends one of the platform-specific base types and adds properties and methods for the control's behavior.</p>
+<h3 id="base-types">Base types</h3>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Base class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><a class="xref" href="../../api/Legerity.Windows.Elements.WindowsElementWrapper.html"><code>WindowsElementWrapper</code></a></td>
+</tr>
+<tr>
+<td>Android</td>
+<td><a class="xref" href="../../api/Legerity.Android.Elements.AndroidElementWrapper.html"><code>AndroidElementWrapper</code></a></td>
+</tr>
+<tr>
+<td>iOS</td>
+<td><a class="xref" href="../../api/Legerity.IOS.Elements.IOSElementWrapper.html"><code>IOSElementWrapper</code></a></td>
+</tr>
+<tr>
+<td>Web</td>
+<td><a class="xref" href="../../api/Legerity.Web.Elements.WebElementWrapper.html"><code>WebElementWrapper</code></a></td>
+</tr>
+<tr>
+<td>Cross-platform</td>
+<td><a class="xref" href="../../api/Legerity.ElementWrapper-1.html"><code>ElementWrapper&lt;T&gt;</code></a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="example-a-custom-toggle-card-wrapper">Example: a custom toggle card wrapper</h3>
+<p>Suppose your web app has a custom card component with a title, description, and toggle switch. Here's how you'd wrap it:</p>
+<pre><code class="lang-csharp">public class ToggleCard : WebElementWrapper
+{
+    public ToggleCard(WebElement element) : base(element)
+    {
+    }
+
+    public static implicit operator ToggleCard(WebElement element)
+    {
+        return new ToggleCard(element);
+    }
+
+    public string Title =&gt; FindElement(By.ClassName(&quot;card-title&quot;)).Text;
+
+    public string Description =&gt; FindElement(By.ClassName(&quot;card-description&quot;)).Text;
+
+    public bool IsToggled =&gt; FindElement(By.CssSelector(&quot;input[type='checkbox']&quot;)).Selected;
+
+    public void Toggle()
+    {
+        FindElement(By.CssSelector(&quot;input[type='checkbox']&quot;)).Click();
+    }
+
+    public void Enable()
+    {
+        if (!IsToggled) Toggle();
+    }
+
+    public void Disable()
+    {
+        if (IsToggled) Toggle();
+    }
+}
+</code></pre>
+<p>Use it in your tests exactly like the built-in wrappers:</p>
+<pre><code class="lang-csharp">ToggleCard notificationsCard = app.FindElement(By.Id(&quot;notifications-card&quot;));
+Assert.That(notificationsCard.Title, Is.EqualTo(&quot;Notifications&quot;));
+notificationsCard.Enable();
+Assert.That(notificationsCard.IsToggled, Is.True);
+</code></pre>
+<h3 id="example-a-custom-windows-control-wrapper">Example: a custom Windows control wrapper</h3>
+<pre><code class="lang-csharp">public class RatingStars : WindowsElementWrapper
+{
+    public RatingStars(AppiumElement element) : base(element)
+    {
+    }
+
+    public static implicit operator RatingStars(WebElement element)
+    {
+        return new RatingStars(element as AppiumElement);
+    }
+
+    public int CurrentRating =&gt;
+        int.Parse(Element.GetAttribute(&quot;RangeValue.Value&quot;));
+
+    public void SetRating(int stars)
+    {
+        // Click the Nth star child element
+        var starElements = FindElements(By.ClassName(&quot;RatingStar&quot;));
+        if (stars &gt; 0 &amp;&amp; stars &lt;= starElements.Count)
+        {
+            starElements.ElementAt(stars - 1).Click();
+        }
+    }
+}
+</code></pre>
+<h3 id="the-implicit-operator-pattern">The implicit operator pattern</h3>
+<p>The implicit operator is what enables seamless casting from <code>FindElement</code> results. The pattern is:</p>
+<ol>
+<li>For <strong>Appium-based wrappers</strong> (Windows, Android, iOS): the constructor takes <code>AppiumElement</code>, and the implicit operator converts from <code>WebElement</code> via a cast to <code>AppiumElement</code>.</li>
+<li>For <strong>web wrappers</strong>: the constructor takes <code>WebElement</code>, and the implicit operator converts from <code>WebElement</code> directly.</li>
+</ol>
+<pre><code class="lang-csharp">// Appium platforms
+public static implicit operator MyWrapper(WebElement e) =&gt; new(e as AppiumElement);
+
+// Web
+public static implicit operator MyWrapper(WebElement e) =&gt; new(e);
+</code></pre>
+<h2 id="best-practices">Best practices</h2>
+<ul>
+<li><strong>Wrap controls at the right granularity.</strong> Wrap individual controls (buttons, inputs, selectors), not entire page sections. Use page objects for page-level composition.</li>
+<li><strong>Expose meaningful properties and methods.</strong> A <code>Select</code> wrapper should have <code>SelectedOption</code> and <code>SelectOptionByDisplayValue()</code>, not generic <code>GetAttribute()</code> calls.</li>
+<li><strong>Always implement the implicit operator.</strong> Without it, you lose the seamless casting from <code>FindElement</code> and have to construct wrappers manually.</li>
+<li><strong>Delegate to the underlying element for standard operations.</strong> Don't reimplement <code>Click()</code> or <code>SendKeys()</code> unless you need platform-specific behavior.</li>
+<li><strong>Use <code>FindElement</code> within wrappers for child elements.</strong> This scopes the search to the wrapper's element subtree, avoiding false matches from other parts of the UI.</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/MADE-Apps/legerity/blob/main/docs/articles/core/element-wrappers.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright (c) MADE Apps
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

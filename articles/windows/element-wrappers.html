@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Windows - Element wrappers | Legerity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Windows - Element wrappers | Legerity ">
+      
+      
+      <link rel="icon" href="../../images/Logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/MADE-Apps/legerity/blob/main/docs/articles/windows/element-wrappers.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/Logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="windows-element-wrappers">
+<h1 id="windows-element-wrappers">Windows element wrappers</h1>
+
+<p><code>Legerity.Windows</code> provides typed wrappers for 36 standard UWP/WinUI XAML controls. Each wrapper extends <a class="xref" href="../../api/Legerity.Windows.Elements.WindowsElementWrapper.html"><code>WindowsElementWrapper</code></a> and exposes control-specific properties and methods.</p>
+<p>All wrappers use implicit operators for seamless casting:</p>
+<pre><code class="lang-csharp">TextBox name = app.FindElement(WindowsByExtras.AutomationId(&quot;NameInput&quot;));
+ComboBox country = app.FindElement(WindowsByExtras.AutomationId(&quot;CountrySelector&quot;));
+Slider volume = app.FindElement(WindowsByExtras.AutomationId(&quot;VolumeSlider&quot;));
+</code></pre>
+<h2 id="text-controls">Text controls</h2>
+<h3 id="textbox">TextBox</h3>
+<p>Wraps the UWP <code>TextBox</code> control:</p>
+<pre><code class="lang-csharp">TextBox input = app.FindElement(WindowsByExtras.AutomationId(&quot;NameInput&quot;));
+
+string text = input.Text;
+bool isReadonly = input.IsReadonly;
+
+input.SetText(&quot;John Doe&quot;);
+input.AppendText(&quot; Jr.&quot;);
+input.ClearText();
+</code></pre>
+<h3 id="passwordbox">PasswordBox</h3>
+<p>Wraps the UWP <code>PasswordBox</code> control:</p>
+<pre><code class="lang-csharp">PasswordBox password = app.FindElement(WindowsByExtras.AutomationId(&quot;PasswordInput&quot;));
+password.SetText(&quot;securepassword&quot;);
+</code></pre>
+<h3 id="textblock">TextBlock</h3>
+<p>Wraps the UWP <code>TextBlock</code> (read-only display text):</p>
+<pre><code class="lang-csharp">TextBlock header = app.FindElement(WindowsByExtras.AutomationId(&quot;PageHeader&quot;));
+string displayText = header.Text;
+</code></pre>
+<h3 id="autosuggestbox">AutoSuggestBox</h3>
+<p>Wraps the UWP <code>AutoSuggestBox</code> with suggestion list support:</p>
+<pre><code class="lang-csharp">AutoSuggestBox search = app.FindElement(WindowsByExtras.AutomationId(&quot;SearchBox&quot;));
+search.SetText(&quot;hello&quot;);
+search.SelectSuggestion(&quot;Hello World&quot;);
+</code></pre>
+<h2 id="selection-controls">Selection controls</h2>
+<h3 id="combobox">ComboBox</h3>
+<p>Wraps the UWP <code>ComboBox</code> control:</p>
+<pre><code class="lang-csharp">ComboBox combo = app.FindElement(WindowsByExtras.AutomationId(&quot;CountrySelector&quot;));
+
+string selected = combo.SelectedItem;
+combo.SelectItem(&quot;United Kingdom&quot;);
+combo.SelectItemByPartialName(&quot;United&quot;);
+</code></pre>
+<h3 id="listbox">ListBox</h3>
+<p>Wraps the UWP <code>ListBox</code> control:</p>
+<pre><code class="lang-csharp">ListBox list = app.FindElement(WindowsByExtras.AutomationId(&quot;ItemList&quot;));
+list.SelectItem(&quot;Option A&quot;);
+</code></pre>
+<h3 id="listview">ListView</h3>
+<p>Wraps the UWP <code>ListView</code> control:</p>
+<pre><code class="lang-csharp">ListView listView = app.FindElement(WindowsByExtras.AutomationId(&quot;ItemList&quot;));
+listView.ClickItem(&quot;Item 1&quot;);
+</code></pre>
+<h3 id="gridview">GridView</h3>
+<p>Wraps the UWP <code>GridView</code> control:</p>
+<pre><code class="lang-csharp">GridView gridView = app.FindElement(WindowsByExtras.AutomationId(&quot;PhotoGrid&quot;));
+gridView.ClickItem(&quot;Photo 1&quot;);
+</code></pre>
+<h3 id="flipview">FlipView</h3>
+<p>Wraps the UWP <code>FlipView</code> control:</p>
+<pre><code class="lang-csharp">FlipView flipView = app.FindElement(WindowsByExtras.AutomationId(&quot;Carousel&quot;));
+flipView.SelectItem(&quot;Slide 2&quot;);
+</code></pre>
+<h2 id="toggle-controls">Toggle controls</h2>
+<h3 id="checkbox">CheckBox</h3>
+<pre><code class="lang-csharp">CheckBox check = app.FindElement(WindowsByExtras.AutomationId(&quot;AcceptTerms&quot;));
+check.Check();
+check.Uncheck();
+bool isChecked = check.IsChecked;
+</code></pre>
+<h3 id="radiobutton">RadioButton</h3>
+<pre><code class="lang-csharp">RadioButton option = app.FindElement(WindowsByExtras.AutomationId(&quot;OptionA&quot;));
+option.Click();
+bool isSelected = option.IsSelected;
+</code></pre>
+<h3 id="toggleswitch">ToggleSwitch</h3>
+<pre><code class="lang-csharp">ToggleSwitch toggle = app.FindElement(WindowsByExtras.AutomationId(&quot;DarkMode&quot;));
+toggle.Toggle();
+toggle.On();
+toggle.Off();
+bool isOn = toggle.IsOn;
+</code></pre>
+<h3 id="togglebutton">ToggleButton</h3>
+<pre><code class="lang-csharp">ToggleButton toggleBtn = app.FindElement(WindowsByExtras.AutomationId(&quot;BoldButton&quot;));
+toggleBtn.Toggle();
+</code></pre>
+<h3 id="appbartogglebutton">AppBarToggleButton</h3>
+<pre><code class="lang-csharp">AppBarToggleButton appBarToggle = app.FindElement(WindowsByExtras.AutomationId(&quot;MuteToggle&quot;));
+appBarToggle.Toggle();
+</code></pre>
+<h2 id="input-controls">Input controls</h2>
+<h3 id="slider">Slider</h3>
+<pre><code class="lang-csharp">Slider slider = app.FindElement(WindowsByExtras.AutomationId(&quot;VolumeSlider&quot;));
+double value = slider.Value;
+double min = slider.Minimum;
+double max = slider.Maximum;
+
+slider.SetValue(75);
+</code></pre>
+<h3 id="datepicker">DatePicker</h3>
+<pre><code class="lang-csharp">DatePicker datePicker = app.FindElement(WindowsByExtras.AutomationId(&quot;BirthDate&quot;));
+datePicker.SetDate(new DateTime(1990, 6, 15));
+</code></pre>
+<h3 id="timepicker">TimePicker</h3>
+<pre><code class="lang-csharp">TimePicker timePicker = app.FindElement(WindowsByExtras.AutomationId(&quot;AlarmTime&quot;));
+timePicker.SetTime(new TimeSpan(8, 30, 0));
+</code></pre>
+<h3 id="calendardatepicker">CalendarDatePicker</h3>
+<pre><code class="lang-csharp">CalendarDatePicker calendarPicker = app.FindElement(WindowsByExtras.AutomationId(&quot;EventDate&quot;));
+calendarPicker.SetDate(new DateTime(2026, 12, 25));
+</code></pre>
+<h3 id="calendarview">CalendarView</h3>
+<pre><code class="lang-csharp">CalendarView calendar = app.FindElement(WindowsByExtras.AutomationId(&quot;Calendar&quot;));
+calendar.SelectDate(new DateTime(2026, 12, 25));
+</code></pre>
+<h2 id="button-controls">Button controls</h2>
+<h3 id="button">Button</h3>
+<pre><code class="lang-csharp">Button submit = app.FindElement(WindowsByExtras.AutomationId(&quot;SubmitButton&quot;));
+submit.Click();
+</code></pre>
+<h3 id="hyperlinkbutton">HyperlinkButton</h3>
+<pre><code class="lang-csharp">HyperlinkButton link = app.FindElement(WindowsByExtras.AutomationId(&quot;LearnMoreLink&quot;));
+link.Click();
+</code></pre>
+<h3 id="appbarbutton">AppBarButton</h3>
+<pre><code class="lang-csharp">AppBarButton appBarBtn = app.FindElement(WindowsByExtras.AutomationId(&quot;SaveButton&quot;));
+appBarBtn.Click();
+</code></pre>
+<h2 id="navigation-and-layout">Navigation and layout</h2>
+<h3 id="pivot">Pivot</h3>
+<pre><code class="lang-csharp">Pivot pivot = app.FindElement(WindowsByExtras.AutomationId(&quot;MainPivot&quot;));
+pivot.SelectItem(&quot;Settings&quot;);
+</code></pre>
+<h3 id="hub">Hub</h3>
+<pre><code class="lang-csharp">Hub hub = app.FindElement(WindowsByExtras.AutomationId(&quot;MainHub&quot;));
+hub.SelectSection(&quot;Featured&quot;);
+</code></pre>
+<h3 id="commandbar">CommandBar</h3>
+<pre><code class="lang-csharp">CommandBar commandBar = app.FindElement(WindowsByExtras.AutomationId(&quot;MainCommandBar&quot;));
+commandBar.ClickPrimaryButton(&quot;Save&quot;);
+commandBar.OpenSecondaryMenu();
+</code></pre>
+<h3 id="scrollviewer">ScrollViewer</h3>
+<pre><code class="lang-csharp">ScrollViewer scrollViewer = app.FindElement(WindowsByExtras.AutomationId(&quot;ContentScroll&quot;));
+scrollViewer.ScrollToBottom();
+scrollViewer.ScrollToTop();
+</code></pre>
+<h2 id="other-controls">Other controls</h2>
+<h3 id="progressbar">ProgressBar</h3>
+<pre><code class="lang-csharp">ProgressBar progress = app.FindElement(WindowsByExtras.AutomationId(&quot;LoadingBar&quot;));
+double value = progress.Value;
+bool isIndeterminate = progress.IsIndeterminate;
+</code></pre>
+<h3 id="progressring">ProgressRing</h3>
+<pre><code class="lang-csharp">ProgressRing ring = app.FindElement(WindowsByExtras.AutomationId(&quot;LoadingRing&quot;));
+bool isActive = ring.IsActive;
+</code></pre>
+<h3 id="inktoolbar">InkToolbar</h3>
+<pre><code class="lang-csharp">InkToolbar inkToolbar = app.FindElement(WindowsByExtras.AutomationId(&quot;InkToolbar&quot;));
+inkToolbar.SelectTool(&quot;Pencil&quot;);
+inkToolbar.OpenStencilFlyout();
+</code></pre>
+<h3 id="menuflyoutitem--menuflyoutsubitem">MenuFlyoutItem / MenuFlyoutSubItem</h3>
+<pre><code class="lang-csharp">MenuFlyoutItem menuItem = app.FindElement(By.Name(&quot;Cut&quot;));
+menuItem.Click();
+
+MenuFlyoutSubItem subMenu = app.FindElement(By.Name(&quot;Alignment&quot;));
+subMenu.Click(); // Opens submenu
+</code></pre>
+<h2 id="windowselementwrapper-base">WindowsElementWrapper base</h2>
+<p>All Windows wrappers inherit from <code>WindowsElementWrapper</code>, which provides:</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Element</code></td>
+<td>The underlying <code>AppiumElement</code>.</td>
+</tr>
+<tr>
+<td><code>Driver</code></td>
+<td>Typed <code>WindowsDriver</code> reference.</td>
+</tr>
+<tr>
+<td><code>IsVisible</code></td>
+<td>Whether the element is displayed.</td>
+</tr>
+<tr>
+<td><code>IsEnabled</code></td>
+<td>Whether the element is interactive.</td>
+</tr>
+<tr>
+<td><code>Click()</code></td>
+<td>Click the element.</td>
+</tr>
+<tr>
+<td><code>GetAttribute(name)</code></td>
+<td>Read a UI Automation property.</td>
+</tr>
+<tr>
+<td><code>FindElement(locator)</code></td>
+<td>Find a child element within this control.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="creating-custom-windows-wrappers">Creating custom Windows wrappers</h2>
+<p>For custom or third-party controls, extend <code>WindowsElementWrapper</code>:</p>
+<pre><code class="lang-csharp">public class CustomColorPicker : WindowsElementWrapper
+{
+    public CustomColorPicker(AppiumElement element) : base(element) { }
+
+    public static implicit operator CustomColorPicker(WebElement e) =&gt; new(e as AppiumElement);
+
+    public string SelectedColor =&gt; Element.GetAttribute(&quot;Value.Value&quot;);
+
+    public void SelectColor(string colorName)
+    {
+        var colorSwatch = FindElement(By.Name(colorName));
+        colorSwatch.Click();
+    }
+}
+</code></pre>
+<p>For more details on creating custom wrappers, see <a class="xref" href="../core/element-wrappers.html">Element wrappers</a>.</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/MADE-Apps/legerity/blob/main/docs/articles/windows/element-wrappers.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright (c) MADE Apps
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

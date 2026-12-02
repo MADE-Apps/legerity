@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Windows Driver | Legerity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Windows Driver | Legerity ">
+      
+      
+      <link rel="icon" href="../../images/Logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/MADE-Apps/legerity/blob/main/docs/articles/tools/windows-driver.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/Logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="tools-windows-driver">
+<h1 id="windows-driver">Windows Driver</h1>
+
+<p><code>Legerity.WindowsDriver</code> is a standalone WebDriver server for native Windows desktop automation. It uses <a href="https://github.com/FlaUI/FlaUI">FlaUI</a> (UIA3) to launch applications, attach to existing windows, and interact with native controls. The self-contained Windows x64 and ARM64 executable does not require the Legerity framework or a separate Appium server.</p>
+<p>Use Legerity or Appium's <code>WindowsDriver</code> for native controls. Browser-only features such as JavaScript execution and DOM APIs are not supported; for example, Selenium's generic <code>RemoteWebDriver</code> uses a browser script for <code>WebElement.Displayed</code>, while Appium's Windows client uses the native element endpoint.</p>
+<h2 id="installation">Installation</h2>
+<p>Download the latest release from the <a href="https://github.com/MADE-Apps/legerity/releases">GitHub Releases page</a> for your platform:</p>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Download</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows x64</td>
+<td><code>Legerity.WindowsDriver-{version}-win-x64.zip</code></td>
+</tr>
+<tr>
+<td>Windows ARM64</td>
+<td><code>Legerity.WindowsDriver-{version}-win-arm64.zip</code></td>
+</tr>
+</tbody>
+</table>
+<p>Extract the zip to a folder (e.g. <code>C:\tools\Legerity.WindowsDriver</code>) and add it to your system <code>PATH</code>.</p>
+<div class="NOTE">
+<h5>Note</h5>
+<p>The driver is self-contained and does not require a .NET runtime to be installed. It requires Windows 10 or later.</p>
+</div>
+<h2 id="use-the-standalone-driver-with-appium-net">Use the standalone driver with Appium .NET</h2>
+<p>Start the downloaded executable on the Windows machine running the app:</p>
+<pre><code class="lang-powershell">Legerity.WindowsDriver.exe --port 4723
+</code></pre>
+<p>In your .NET test project, install the <a href="https://www.nuget.org/packages/Appium.WebDriver/">Appium .NET client</a>. The client is a NuGet package, not an Appium server.</p>
+<pre><code class="lang-powershell">dotnet add package Appium.WebDriver --version 9.0.0
+</code></pre>
+<p>Connect Appium's <code>WindowsDriver</code> client directly to <code>http://localhost:4723</code>:</p>
+<pre><code class="lang-csharp">using System;
+using OpenQA.Selenium;
+using OpenQA.Selenium.Appium;
+using OpenQA.Selenium.Appium.Windows;
+
+var options = new AppiumOptions
+{
+    PlatformName = &quot;Windows&quot;,
+    App = &quot;Microsoft.WindowsCalculator_8wekyb3d8bbwe!App&quot;,
+};
+
+using var driver = new WindowsDriver(new Uri(&quot;http://localhost:4723&quot;), options);
+var result = driver.FindElement(By.Name(&quot;Display is 0&quot;));
+</code></pre>
+<p>The server accepts loopback HTTP hosts only and rejects requests carrying an <code>Origin</code> header. Use a native WebDriver client rather than browser JavaScript to send commands.</p>
+<h3 id="options">Options</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--port</code>, <code>-p</code></td>
+<td>The port to listen on.</td>
+<td><code>4723</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="key-features">Key features</h2>
+<ul>
+<li><strong>W3C WebDriver protocol</strong> for the native Windows commands listed below.</li>
+<li><strong>No Developer Mode required</strong> on the Windows machine.</li>
+<li><strong>Built on FlaUI/UIA3</strong> which provides reliable access to the Windows UI Automation tree.</li>
+<li><strong>Included in the repository</strong> and distributed as a self-contained executable via <a href="https://github.com/MADE-Apps/legerity/releases">GitHub Releases</a>.</li>
+</ul>
+<h2 id="supported-capabilities">Supported capabilities</h2>
+<h3 id="session-management">Session management</h3>
+<ul>
+<li>Create sessions (launch applications by AUMID or executable path)</li>
+<li>Attach to an exact existing window with <code>appium:appTopLevelWindow</code> (a hexadecimal HWND)</li>
+<li>Delete sessions (applications launched by the driver are closed; attached applications are left running)</li>
+</ul>
+<p>Deleting the last session does not stop the server. Stop a manually launched server with Ctrl+C. When Legerity owns the server, a stop request waits for the last session to finish, or the owning test process cleans it up on exit.</p>
+<h3 id="element-finding">Element finding</h3>
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AutomationId</code></td>
+<td>The primary identifier for Windows UI elements.</td>
+</tr>
+<tr>
+<td><code>Name</code></td>
+<td>The element's name/label.</td>
+</tr>
+<tr>
+<td><code>ClassName</code></td>
+<td>The UI control type (e.g., <code>Button</code>, <code>TextBox</code>).</td>
+</tr>
+<tr>
+<td><code>XPath</code></td>
+<td>XPath queries over the UI Automation tree.</td>
+</tr>
+<tr>
+<td><code>TagName</code></td>
+<td>The localized UI Automation control type.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="element-interaction">Element interaction</h3>
+<ul>
+<li><strong>Click</strong> - Click/tap elements.</li>
+<li><strong>SendKeys</strong> - Type text into elements.</li>
+<li><strong>Clear</strong> - Clear text fields.</li>
+<li><strong>Text</strong> - Read element text content.</li>
+<li><strong>Attributes</strong> - Read UI Automation properties (Name, AutomationId, Value.Value, etc.).</li>
+<li><strong>Password boxes</strong> - Use the reveal button to change the visual display. The driver masks returned text and value attributes even while the reveal button is held.</li>
+<li><strong>Displayed/Enabled/Selected</strong> - Check element state.</li>
+<li><strong>Rect</strong> - Get element bounding rectangle.</li>
+<li><strong>Pointer actions</strong> - Move, press, and release one mouse pointer, including click-and-hold. Touch, pen, and multi-source sequences are not supported.</li>
+</ul>
+<h3 id="window-management">Window management</h3>
+<ul>
+<li><strong>Window handle</strong> - Get the current window handle.</li>
+<li><strong>Switch window</strong> - Switch between application windows.</li>
+<li><strong>Maximize</strong> - Maximize the window.</li>
+<li><strong>Close</strong> - Close the current window.</li>
+<li><strong>Window rect</strong> - Get window position and size.</li>
+</ul>
+<h3 id="other-capabilities">Other capabilities</h3>
+<ul>
+<li><strong>Page source</strong> - Get the UI Automation tree as XML.</li>
+<li><strong>Screenshots</strong> - Capture screenshots of the current window.</li>
+<li><strong>Timeouts</strong> - Configure implicit wait timeouts.</li>
+</ul>
+<h2 id="using-with-legerity">Using with Legerity</h2>
+<p>If you use the Legerity framework, point <code>WindowsAppManagerOptions</code> at the running driver:</p>
+<pre><code class="lang-csharp">public abstract class BaseTestClass : LegerityTestClass
+{
+    public BaseTestClass()
+        : base(new WindowsAppManagerOptions
+        {
+            AppId = &quot;Microsoft.WindowsCalculator_8wekyb3d8bbwe!App&quot;,
+            DriverUri = &quot;http://localhost:4723&quot;,
+            ImplicitWait = TimeSpan.FromSeconds(5),
+        })
+    {
+    }
+}
+</code></pre>
+<p>To let Legerity launch the server instead, set <code>LaunchDriver = true</code>. When <code>Legerity.WindowsDriver.exe</code> is on your <code>PATH</code>, Legerity can find it automatically.</p>
+<h2 id="running-in-ci">Running in CI</h2>
+<p>Use an interactive Windows agent with the application under test installed. Download or publish the driver executable and add its directory to <code>PATH</code>:</p>
+<pre><code class="lang-yaml"># GitHub Actions example
+steps:
+  - name: Publish Windows Driver
+    run: |
+      dotnet publish tools/Legerity.WindowsDriver/Legerity.WindowsDriver.csproj -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o driver
+      (Resolve-Path driver).Path &gt;&gt; $env:GITHUB_PATH
+
+  - name: Run tests
+    run: dotnet test tests/Legerity.Windows.Tests --configuration Release
+</code></pre>
+<p>The full repository Windows and WinUI suites use both <a href="https://apps.microsoft.com/detail/9msvh128x2zt">WinUI 2 Gallery</a> and <a href="https://apps.microsoft.com/detail/9p3jfpwwdzrc">WinUI 3 Gallery</a>. Install both packages for the account running the tests, then run each suite sequentially on a dedicated, unlocked Windows test VM or desktop; the suites send real keyboard and mouse input. The hosted driver smoke uses a separate WinForms fixture and is not a substitute for these suites.</p>
+<pre><code class="lang-powershell">dotnet test tests/Legerity.Windows.Tests --configuration Release --logger 'trx;LogFileName=windows-gallery.trx'
+dotnet test tests/Legerity.WinUI.Tests --configuration Release --logger 'trx;LogFileName=winui-gallery.trx'
+</code></pre>
+<h2 id="best-practices">Best practices</h2>
+<ul>
+<li><strong>Use <code>LaunchDriver</code> for automatic lifecycle management.</strong> Set <code>LaunchDriver = true</code> on your <code>WindowsAppManagerOptions</code> and Legerity will start the driver on <code>StartApp()</code> and stop it on <code>StopApp()</code>. This is the recommended approach for both local development and CI.</li>
+<li><strong>Use a fixed port.</strong> The default <code>4723</code> is the conventional Appium port. Use a different port if you need to run multiple driver instances.</li>
+<li><strong>Use <code>AutomationId</code> as your primary locator.</strong> It's the most reliable identifier for Windows UI elements and maps directly to the <code>AutomationProperties.AutomationId</code> set in XAML.</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/MADE-Apps/legerity/blob/main/docs/articles/tools/windows-driver.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright (c) MADE Apps
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

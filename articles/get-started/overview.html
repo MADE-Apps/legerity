@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Overview | Legerity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Overview | Legerity ">
+      
+      
+      <link rel="icon" href="../../images/Logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/MADE-Apps/legerity/blob/main/docs/articles/get-started/overview.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/Logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="get-started-overview">
+<h1 id="legerity">Legerity</h1>
+
+<p>Legerity is a C# UI test framework built on <a href="https://www.selenium.dev/">Selenium</a> and <a href="https://appium.io/">Appium</a> that helps you write maintainable automated tests for Windows, Android, iOS, and Web applications.</p>
+<p>If you've ever written raw Selenium tests, you know the pain: brittle locators, duplicated interaction logic, and test suites that break every time the UI changes. Legerity solves this with two core abstractions, <strong>element wrappers</strong> and <strong>page objects</strong>, that let you interact with UI controls at a higher level while keeping your tests readable and resilient.</p>
+<h2 id="what-legerity-gives-you">What Legerity gives you</h2>
+<p><strong>Element wrappers</strong> encapsulate native platform controls (buttons, sliders, date pickers, selects) so you can interact with them using meaningful methods like <code>SetText()</code>, <code>SelectItem()</code>, and <code>SetValue()</code> instead of raw <code>SendKeys()</code> and <code>Click()</code> calls. Each wrapper handles the underlying complexity of the control for you.</p>
+<p><strong>Page objects</strong> provide a structured way to model your application's pages. You define the elements and interactions for each page once, then reuse them across all your tests. When the UI changes, you update the page object and every test that uses it stays green.</p>
+<p><strong>A fluent locator API</strong> lets you compose element queries with readable chaining syntax like <code>By.TagName(&quot;button&quot;).WithText(&quot;Submit&quot;)</code> instead of juggling XPath strings.</p>
+<p><strong>Thread-safe parallel test execution</strong> out of the box. Each test gets its own isolated driver instance via <code>AsyncLocal&lt;WebDriver&gt;</code>, so you can run your suite in parallel without driver conflicts.</p>
+<p><strong>Framework agnostic</strong> design means you can use NUnit, xUnit, MSTest, or any other .NET test framework. Legerity provides the infrastructure; you choose the test runner.</p>
+<h2 id="architecture">Architecture</h2>
+<p>Legerity is organized as a set of NuGet packages, each targeting a specific platform:</p>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Legerity.Core</code></td>
+<td>Core framework: <code>AppManager</code>, <code>BasePage</code>, <code>ElementWrapper&lt;T&gt;</code>, locators, wait conditions, and extensions. Required by all other packages.</td>
+</tr>
+<tr>
+<td><code>Legerity.Web</code></td>
+<td>Web element wrappers and browser driver management for Chrome, Firefox, Safari, and Edge.</td>
+</tr>
+<tr>
+<td><code>Legerity.Windows</code></td>
+<td>Windows (UWP/WinUI) element wrappers and Windows Driver integration.</td>
+</tr>
+<tr>
+<td><code>Legerity.WinUI</code></td>
+<td>Additional element wrappers for WinUI 2 controls (NavigationView, NumberBox, TabView, etc.).</td>
+</tr>
+<tr>
+<td><code>Legerity.Android</code></td>
+<td>Android element wrappers and Appium driver management.</td>
+</tr>
+<tr>
+<td><code>Legerity.IOS</code></td>
+<td>iOS element wrappers and Appium driver management.</td>
+</tr>
+<tr>
+<td><code>Legerity.Web.Authentication</code></td>
+<td>Pre-built page objects for common web login flows (Azure AD, Google, Facebook).</td>
+</tr>
+<tr>
+<td><code>Legerity</code></td>
+<td>Meta-package that pulls in all platform packages for convenience.</td>
+</tr>
+</tbody>
+</table>
+<p>There are also three developer tools:</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Legerity.Templates</code></td>
+<td><code>dotnet new</code> project templates for scaffolding test projects on each platform.</td>
+</tr>
+<tr>
+<td><code>Legerity.PageObjectGenerator</code></td>
+<td>CLI tool that generates page object classes from XAML and AXML layout files.</td>
+</tr>
+<tr>
+<td><code>Legerity.WindowsDriver</code></td>
+<td>A W3C WebDriver server for Windows UI Automation. Distributed as a standalone executable via NuGet.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="supported-platforms">Supported platforms</h2>
+<ul>
+<li><strong>.NET 10.0</strong> (required, .NET Standard 2.0 support was dropped in v1.0)</li>
+<li><strong>Selenium 4.54.0</strong> or later</li>
+<li><strong>Appium 9.0.0</strong> for mobile and Windows</li>
+<li><strong>Browsers:</strong> Chrome, Firefox, Safari, Edge</li>
+</ul>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a class="xref" href="quickstart.html">Quickstart</a> - Get your first test running in under 5 minutes.</li>
+<li><a class="xref" href="whats-new/v1.html">What's new in v1.0</a> - See what changed in the latest major release.</li>
+<li><a class="xref" href="migration/v0-to-v1.html">Migration guide: v0.x to v1.0</a> - Upgrade from the previous version.</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/MADE-Apps/legerity/blob/main/docs/articles/get-started/overview.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright (c) MADE Apps
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Test classes | Legerity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Test classes | Legerity ">
+      
+      
+      <link rel="icon" href="../../images/Logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/MADE-Apps/legerity/blob/main/docs/articles/core/test-classes.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/Logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="core-test-classes">
+<h1 id="test-classes">Test classes</h1>
+
+<p><a class="xref" href="../../api/Legerity.LegerityTestClass.html"><code>LegerityTestClass</code></a> is an abstract base class that manages the application driver lifecycle for your tests. It wraps <code>AppManager.StartApp()</code> and <code>AppManager.StopApp()</code> so you can focus on writing test logic instead of driver plumbing.</p>
+<p>You don't have to use <code>LegerityTestClass</code>. It's a convenience that eliminates boilerplate. If you prefer full control, you can call <code>AppManager</code> directly.</p>
+<h2 id="setting-up-a-base-test-class">Setting up a base test class</h2>
+<p>The recommended pattern is to create a project-level <code>BaseTestClass</code> that extends <code>LegerityTestClass</code> and configures your application options once:</p>
+<pre><code class="lang-csharp">public abstract class BaseTestClass : LegerityTestClass
+{
+    private const string WebApplication = &quot;https://myapp.example.com&quot;;
+
+    public BaseTestClass()
+        : base(new WebAppManagerOptions
+        {
+            DriverType = WebAppDriverType.Chrome,
+            Url = WebApplication,
+            ImplicitWait = TimeSpan.FromSeconds(5),
+        })
+    {
+    }
+}
+</code></pre>
+<p>All your test classes then inherit from <code>BaseTestClass</code> instead of <code>LegerityTestClass</code> directly. This centralizes configuration and makes it easy to change application settings in one place.</p>
+<h2 id="driver-lifecycle">Driver lifecycle</h2>
+<p><code>LegerityTestClass</code> exposes <code>StartApp()</code> and <code>StopApp()</code> methods that you call from your test framework's setup and teardown attributes.</p>
+<p>With NUnit:</p>
+<pre><code class="lang-csharp">public class LoginTests : BaseTestClass
+{
+    [SetUp]
+    public void SetUp()
+    {
+        StartApp();
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        StopApp();
+    }
+
+    [Test]
+    public void ShouldDisplayLoginForm()
+    {
+        var loginPage = new LoginPage();
+        loginPage.VerifyPageShown();
+        Assert.That(loginPage.UsernameInput.Displayed, Is.True);
+    }
+}
+</code></pre>
+<p>With xUnit:</p>
+<pre><code class="lang-csharp">public class LoginTests : BaseTestClass, IDisposable
+{
+    public LoginTests()
+    {
+        StartApp();
+    }
+
+    public void Dispose()
+    {
+        StopApp();
+    }
+
+    [Fact]
+    public void ShouldDisplayLoginForm()
+    {
+        var loginPage = new LoginPage();
+        loginPage.VerifyPageShown();
+        Assert.True(loginPage.UsernameInput.Displayed);
+    }
+}
+</code></pre>
+<h2 id="accessing-the-driver">Accessing the driver</h2>
+<p>Inside your test classes, use the <code>App</code> property to access the current driver:</p>
+<pre><code class="lang-csharp">WebElement element = App.FindElement(By.Id(&quot;username&quot;));
+</code></pre>
+<p>For platform-specific driver access:</p>
+<pre><code class="lang-csharp">WindowsDriver windowsApp = WindowsApp;
+AndroidDriver androidApp = AndroidApp;
+IOSDriver iosApp = IOSApp;
+WebDriver webApp = WebApp;
+</code></pre>
+<p>These properties are static and thread-safe (backed by <code>AsyncLocal&lt;WebDriver&gt;</code>), so they work correctly in parallel test execution.</p>
+<h2 id="cross-platform-testing">Cross-platform testing</h2>
+<p>For applications that run on multiple platforms (e.g., Uno Platform, .NET MAUI), you can configure multiple platform options using NUnit's <code>TestFixtureSource</code>:</p>
+<pre><code class="lang-csharp">public abstract class BaseTestClass : LegerityTestClass
+{
+    private const string WindowsApp = &quot;com.example.myapp_xxx!App&quot;;
+    private const string AndroidApp = &quot;com.example.myapp&quot;;
+    private const string AndroidActivity = &quot;crc64hash.MainActivity&quot;;
+
+    public static IEnumerable&lt;AppManagerOptions&gt; PlatformOptions =&gt; new List&lt;AppManagerOptions&gt;
+    {
+        new WindowsAppManagerOptions
+        {
+            AppId = WindowsApp,
+            DriverUri = &quot;http://localhost:4723&quot;,
+            ImplicitWait = TimeSpan.FromSeconds(5),
+        },
+        new AndroidAppManagerOptions
+        {
+            AppId = AndroidApp,
+            AppActivity = AndroidActivity,
+            DriverUri = &quot;http://localhost:4723&quot;,
+            DeviceName = &quot;Pixel_6_API_33&quot;,
+            LaunchAppiumServer = true,
+            ImplicitWait = TimeSpan.FromSeconds(10),
+        },
+    };
+}
+
+[TestFixtureSource(typeof(BaseTestClass), nameof(PlatformOptions))]
+public class LoginTests : BaseTestClass
+{
+    public LoginTests(AppManagerOptions options)
+        : base(options)
+    {
+    }
+
+    [SetUp]
+    public void SetUp() =&gt; StartApp();
+
+    [TearDown]
+    public void TearDown() =&gt; StopApp();
+
+    [Test]
+    public void ShouldDisplayLoginForm()
+    {
+        var loginPage = new LoginPage();
+        loginPage.VerifyPageShown();
+    }
+}
+</code></pre>
+<p>NUnit creates a separate test fixture for each set of options, running your entire test suite against each platform. Your test code and page objects stay the same because Legerity's abstractions work across all platforms.</p>
+<h2 id="excluding-tests-for-specific-apps">Excluding tests for specific apps</h2>
+<p>When testing against multiple applications, some tests may not apply to every app. For example, the WinUI 2 Gallery includes an InkToolbar control that doesn't exist in the WinUI 3 gallery. Use <code>AppExclusionAttribute</code> to skip tests for specific apps:</p>
+<pre><code class="lang-csharp">[TestFixtureSource(typeof(BaseTestClass), nameof(PlatformOptions))]
+[AppExclusion(&quot;Microsoft.WinUI3ControlsGallery&quot;)]
+public class InkToolbarTests : BaseTestClass
+{
+    public InkToolbarTests(AppManagerOptions options)
+        : base(options)
+    {
+    }
+
+    [Test]
+    public void ShouldSetBallpointPenColor()
+    {
+        var app = StartApp();
+        // This test only runs against apps that don't match the exclusion.
+    }
+}
+</code></pre>
+<p>The attribute accepts one or more app identifier substrings. Matching is case-insensitive and uses substring comparison, so <code>&quot;Microsoft.WinUI3ControlsGallery&quot;</code> matches an app ID of <code>&quot;Microsoft.WinUI3ControlsGallery_8wekyb3d8bbwe!App&quot;</code>.</p>
+<p>You can also apply the attribute to individual test methods:</p>
+<pre><code class="lang-csharp">[Test]
+[AppExclusion(&quot;com.example.legacyapp&quot;)]
+public void ShouldUseNewFeature()
+{
+    var app = StartApp();
+    // Skipped when running against the legacy app.
+}
+</code></pre>
+<p>The exclusion check runs automatically inside <code>StartApp()</code>. When an exclusion matches, <code>LegerityTestClass</code> calls its virtual <code>IgnoreTest(string reason)</code> method. Override this in your <code>BaseTestClass</code> to integrate with your test framework:</p>
+<pre><code class="lang-csharp">// NUnit
+protected override void IgnoreTest(string reason)
+{
+    Assert.Ignore(reason);
+}
+</code></pre>
+<pre><code class="lang-csharp">// xUnit
+protected override void IgnoreTest(string reason)
+{
+    throw new SkipException(reason);
+}
+</code></pre>
+<h2 id="overriding-options-per-test">Overriding options per test</h2>
+<p>You can start the app with different options for specific tests by passing options directly to <code>StartApp()</code>:</p>
+<pre><code class="lang-csharp">[Test]
+public void ShouldWorkInFirefox()
+{
+    StartApp(new WebAppManagerOptions
+    {
+        DriverType = WebAppDriverType.Firefox,
+        Url = &quot;https://myapp.example.com&quot;,
+        ImplicitWait = TimeSpan.FromSeconds(5),
+    });
+
+    // Test runs in Firefox instead of the default browser
+}
+</code></pre>
+<h2 id="best-practices">Best practices</h2>
+<ul>
+<li><strong>Create one <code>BaseTestClass</code> per project.</strong> Centralizing configuration avoids duplication and makes global changes trivial.</li>
+<li><strong>Always call <code>StopApp()</code> in teardown.</strong> This prevents leaked driver processes that consume resources and cause flaky tests.</li>
+<li><strong>Use <code>TestFixtureSource</code> for cross-platform suites.</strong> This is cleaner than duplicating test classes per platform.</li>
+<li><strong>Keep test classes focused.</strong> Each test class should cover one page or feature area. Use the page object pattern to keep interaction logic out of test methods.</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/MADE-Apps/legerity/blob/main/docs/articles/core/test-classes.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright (c) MADE Apps
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

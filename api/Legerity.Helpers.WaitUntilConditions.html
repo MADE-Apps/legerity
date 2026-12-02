@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class WaitUntilConditions | Legerity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class WaitUntilConditions | Legerity ">
+      
+      <meta name="description" content="Defines a set of conditions that can be used with the WaitUntil methods of elements and pages.">
+      <link rel="icon" href="../images/Logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/MADE-Apps/legerity/new/main/apiSpec/new?filename=Legerity_Helpers_WaitUntilConditions.md&amp;value=---%0Auid%3A%20Legerity.Helpers.WaitUntilConditions%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/Logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Legerity.Helpers.WaitUntilConditions">
+
+
+
+  <h1 id="Legerity_Helpers_WaitUntilConditions" data-uid="Legerity.Helpers.WaitUntilConditions" class="text-break">
+Class WaitUntilConditions  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Helpers/WaitUntilConditions.cs/#L11"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Legerity.html">Legerity</a>.<a class="xref" href="Legerity.Helpers.html">Helpers</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Legerity.Core.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Defines a set of conditions that can be used with the WaitUntil methods of elements and pages.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class WaitUntilConditions</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">WaitUntilConditions</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Legerity_Helpers_WaitUntilConditions_ElementExists_" data-uid="Legerity.Helpers.WaitUntilConditions.ElementExists*"></a>
+
+  <h3 id="Legerity_Helpers_WaitUntilConditions_ElementExists_OpenQA_Selenium_By_" data-uid="Legerity.Helpers.WaitUntilConditions.ElementExists(OpenQA.Selenium.By)">
+  ElementExists(By)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Helpers/WaitUntilConditions.cs/#L68"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A condition for validating whether a specified element found by a locator exists within the context of the page.</p>
+<p>
+Note, the element may exist but may not be visible.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Func&lt;IWebDriver, bool&gt; ElementExists(By locator)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>locator</code> <span class="xref">By</span></dt>
+    <dd><p>The locator to find the element.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<span class="xref">IWebDriver</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd><p>True if the element exists; otherwise, false.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">NoSuchElementException</span></dt>
+    <dd><p>Thrown when no element matches the expected locator.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Legerity_Helpers_WaitUntilConditions_ElementExistsInElementWrapper_" data-uid="Legerity.Helpers.WaitUntilConditions.ElementExistsInElementWrapper*"></a>
+
+  <h3 id="Legerity_Helpers_WaitUntilConditions_ElementExistsInElementWrapper__1_OpenQA_Selenium_By_" data-uid="Legerity.Helpers.WaitUntilConditions.ElementExistsInElementWrapper``1(OpenQA.Selenium.By)">
+  ElementExistsInElementWrapper&lt;TElement&gt;(By)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Helpers/WaitUntilConditions.cs/#L99"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A condition for validating whether a specified element found by a locator exists within the context of an element wrapper.</p>
+<p>
+Note, the element may exist but may not be visible.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Func&lt;IElementWrapper&lt;TElement&gt;, bool&gt; ElementExistsInElementWrapper&lt;TElement&gt;(By locator) where TElement : IWebElement</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>locator</code> <span class="xref">By</span></dt>
+    <dd><p>The locator to find the element.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<a class="xref" href="Legerity.IElementWrapper-1.html">IElementWrapper</a>&lt;TElement&gt;, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd><p>True if the element exists; otherwise, false.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TElement</code></dt>
+    <dd><p>The type of <span class="xref">OpenQA.Selenium.IWebElement</span>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">NoSuchElementException</span></dt>
+    <dd><p>Thrown when no element matches the expected locator.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Legerity_Helpers_WaitUntilConditions_ElementExistsInElement_" data-uid="Legerity.Helpers.WaitUntilConditions.ElementExistsInElement*"></a>
+
+  <h3 id="Legerity_Helpers_WaitUntilConditions_ElementExistsInElement__1_OpenQA_Selenium_By_" data-uid="Legerity.Helpers.WaitUntilConditions.ElementExistsInElement``1(OpenQA.Selenium.By)">
+  ElementExistsInElement&lt;TElement&gt;(By)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Helpers/WaitUntilConditions.cs/#L83"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A condition for validating whether a specified element found by a locator exists within the context of an element.</p>
+<p>
+Note, the element may exist but may not be visible.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Func&lt;TElement, bool&gt; ElementExistsInElement&lt;TElement&gt;(By locator) where TElement : IWebElement</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>locator</code> <span class="xref">By</span></dt>
+    <dd><p>The locator to find the element.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;TElement, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd><p>True if the element exists; otherwise, false.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TElement</code></dt>
+    <dd><p>The type of <span class="xref">OpenQA.Selenium.IWebElement</span>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">NoSuchElementException</span></dt>
+    <dd><p>Thrown when no element matches the expected locator.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Legerity_Helpers_WaitUntilConditions_ElementExistsInPage_" data-uid="Legerity.Helpers.WaitUntilConditions.ElementExistsInPage*"></a>
+
+  <h3 id="Legerity_Helpers_WaitUntilConditions_ElementExistsInPage__1_OpenQA_Selenium_By_" data-uid="Legerity.Helpers.WaitUntilConditions.ElementExistsInPage``1(OpenQA.Selenium.By)">
+  ElementExistsInPage&lt;TPage&gt;(By)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Helpers/WaitUntilConditions.cs/#L115"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A condition for validating whether a specified element found by a locator exists within the context of a page object.</p>
+<p>
+Note, the element may exist but may not be visible.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Func&lt;TPage, bool&gt; ElementExistsInPage&lt;TPage&gt;(By locator) where TPage : BasePage</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>locator</code> <span class="xref">By</span></dt>
+    <dd><p>The locator to find the element.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;TPage, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd><p>True if the element exists; otherwise, false.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TPage</code></dt>
+    <dd><p>The type of <a class="xref" href="Legerity.Pages.BasePage.html">BasePage</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">NoSuchElementException</span></dt>
+    <dd><p>Thrown when no element matches the expected locator.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Legerity_Helpers_WaitUntilConditions_ElementIsNotVisible_" data-uid="Legerity.Helpers.WaitUntilConditions.ElementIsNotVisible*"></a>
+
+  <h3 id="Legerity_Helpers_WaitUntilConditions_ElementIsNotVisible_OpenQA_Selenium_By_" data-uid="Legerity.Helpers.WaitUntilConditions.ElementIsNotVisible(OpenQA.Selenium.By)">
+  ElementIsNotVisible(By)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Helpers/WaitUntilConditions.cs/#L216"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A condition for validating whether a specified element found by a locator is hidden (not visible) within the context of the page.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Func&lt;IWebDriver, bool&gt; ElementIsNotVisible(By locator)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>locator</code> <span class="xref">By</span></dt>
+    <dd><p>The locator to find the element.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<span class="xref">IWebDriver</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd><p>True if the element is hidden (not visible); otherwise, false.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Legerity_Helpers_WaitUntilConditions_ElementIsNotVisibleInElementWrapper_" data-uid="Legerity.Helpers.WaitUntilConditions.ElementIsNotVisibleInElementWrapper*"></a>
+
+  <h3 id="Legerity_Helpers_WaitUntilConditions_ElementIsNotVisibleInElementWrapper__1_OpenQA_Selenium_By_" data-uid="Legerity.Helpers.WaitUntilConditions.ElementIsNotVisibleInElementWrapper``1(OpenQA.Selenium.By)">
+  ElementIsNotVisibleInElementWrapper&lt;TElement&gt;(By)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Helpers/WaitUntilConditions.cs/#L271"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A condition for validating whether a specified element found by a locator is hidden (not visible) within the context of an element wrapper.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Func&lt;IElementWrapper&lt;TElement&gt;, bool&gt; ElementIsNotVisibleInElementWrapper&lt;TElement&gt;(By locator) where TElement : IWebElement</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>locator</code> <span class="xref">By</span></dt>
+    <dd><p>The locator to find the element.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<a class="xref" href="Legerity.IElementWrapper-1.html">IElementWrapper</a>&lt;TElement&gt;, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd><p>True if the element is hidden (not visible); otherwise, false.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TElement</code></dt>
+    <dd><p>The type of <span class="xref">OpenQA.Selenium.IWebElement</span>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Legerity_Helpers_WaitUntilConditions_ElementIsNotVisibleInElement_" data-uid="Legerity.Helpers.WaitUntilConditions.ElementIsNotVisibleInElement*"></a>
+
+  <h3 id="Legerity_Helpers_WaitUntilConditions_ElementIsNotVisibleInElement__1_OpenQA_Selenium_By_" data-uid="Legerity.Helpers.WaitUntilConditions.ElementIsNotVisibleInElement``1(OpenQA.Selenium.By)">
+  ElementIsNotVisibleInElement&lt;TElement&gt;(By)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Helpers/WaitUntilConditions.cs/#L243"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A condition for validating whether a specified element found by a locator is hidden (not visible) within the context of an element.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Func&lt;TElement, bool&gt; ElementIsNotVisibleInElement&lt;TElement&gt;(By locator) where TElement : IWebElement</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>locator</code> <span class="xref">By</span></dt>
+    <dd><p>The locator to find the element.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;TElement, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd><p>True if the element is hidden (not visible); otherwise, false.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TElement</code></dt>
+    <dd><p>The type of <span class="xref">OpenQA.Selenium.IWebElement</span>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Legerity_Helpers_WaitUntilConditions_ElementIsNotVisibleInPage_" data-uid="Legerity.Helpers.WaitUntilConditions.ElementIsNotVisibleInPage*"></a>
+
+  <h3 id="Legerity_Helpers_WaitUntilConditions_ElementIsNotVisibleInPage__1_OpenQA_Selenium_By_" data-uid="Legerity.Helpers.WaitUntilConditions.ElementIsNotVisibleInPage``1(OpenQA.Selenium.By)">
+  ElementIsNotVisibleInPage&lt;TPage&gt;(By)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Helpers/WaitUntilConditions.cs/#L299"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A condition for validating whether a specified element found by a locator is hidden (not visible) within the context of a page object.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Func&lt;TPage, bool&gt; ElementIsNotVisibleInPage&lt;TPage&gt;(By locator) where TPage : BasePage</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>locator</code> <span class="xref">By</span></dt>
+    <dd><p>The locator to find the element.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;TPage, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd><p>True if the element is hidden (not visible); otherwise, false.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TPage</code></dt>
+    <dd><p>The type of <a class="xref" href="Legerity.Pages.BasePage.html">BasePage</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="Legerity_Helpers_WaitUntilConditions_ElementIsVisible_" data-uid="Legerity.Helpers.WaitUntilConditions.ElementIsVisible*"></a>
+
+  <h3 id="Legerity_Helpers_WaitUntilConditions_ElementIsVisible_OpenQA_Selenium_By_" data-uid="Legerity.Helpers.WaitUntilConditions.ElementIsVisible(OpenQA.Selenium.By)">
+  ElementIsVisible(By)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Helpers/WaitUntilConditions.cs/#L127"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A condition for validating whether a specified element found by a locator is visible within the context of the page.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Func&lt;IWebDriver, bool&gt; ElementIsVisible(By locator)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>locator</code> <span class="xref">By</span></dt>
+    <dd><p>The locator to find the element.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<span class="xref">IWebDriver</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd><p>True if the element is visible; otherwise, false.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">NoSuchElementException</span></dt>
+    <dd><p>Thrown when no element matches the expected locator.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Legerity_Helpers_WaitUntilConditions_ElementIsVisibleInElementWrapper_" data-uid="Legerity.Helpers.WaitUntilConditions.ElementIsVisibleInElementWrapper*"></a>
+
+  <h3 id="Legerity_Helpers_WaitUntilConditions_ElementIsVisibleInElementWrapper__1_OpenQA_Selenium_By_" data-uid="Legerity.Helpers.WaitUntilConditions.ElementIsVisibleInElementWrapper``1(OpenQA.Selenium.By)">
+  ElementIsVisibleInElementWrapper&lt;TElement&gt;(By)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Helpers/WaitUntilConditions.cs/#L172"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A condition for validating whether a specified element found by a locator is visible within the context of an element wrapper.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Func&lt;IElementWrapper&lt;TElement&gt;, bool&gt; ElementIsVisibleInElementWrapper&lt;TElement&gt;(By locator) where TElement : IWebElement</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>locator</code> <span class="xref">By</span></dt>
+    <dd><p>The locator to find the element.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<a class="xref" href="Legerity.IElementWrapper-1.html">IElementWrapper</a>&lt;TElement&gt;, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd><p>True if the element is visible; otherwise, false.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TElement</code></dt>
+    <dd><p>The type of <span class="xref">OpenQA.Selenium.IWebElement</span>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">NoSuchElementException</span></dt>
+    <dd><p>Thrown when no element matches the expected locator.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Legerity_Helpers_WaitUntilConditions_ElementIsVisibleInElement_" data-uid="Legerity.Helpers.WaitUntilConditions.ElementIsVisibleInElement*"></a>
+
+  <h3 id="Legerity_Helpers_WaitUntilConditions_ElementIsVisibleInElement__1_OpenQA_Selenium_By_" data-uid="Legerity.Helpers.WaitUntilConditions.ElementIsVisibleInElement``1(OpenQA.Selenium.By)">
+  ElementIsVisibleInElement&lt;TElement&gt;(By)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Helpers/WaitUntilConditions.cs/#L149"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A condition for validating whether a specified element found by a locator is visible within the context of an element.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Func&lt;TElement, bool&gt; ElementIsVisibleInElement&lt;TElement&gt;(By locator) where TElement : IWebElement</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>locator</code> <span class="xref">By</span></dt>
+    <dd><p>The locator to find the element.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;TElement, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd><p>True if the element is visible; otherwise, false.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TElement</code></dt>
+    <dd><p>The type of <span class="xref">OpenQA.Selenium.IWebElement</span>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">NoSuchElementException</span></dt>
+    <dd><p>Thrown when no element matches the expected locator.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Legerity_Helpers_WaitUntilConditions_ElementIsVisibleInPage_" data-uid="Legerity.Helpers.WaitUntilConditions.ElementIsVisibleInPage*"></a>
+
+  <h3 id="Legerity_Helpers_WaitUntilConditions_ElementIsVisibleInPage__1_OpenQA_Selenium_By_" data-uid="Legerity.Helpers.WaitUntilConditions.ElementIsVisibleInPage``1(OpenQA.Selenium.By)">
+  ElementIsVisibleInPage&lt;TPage&gt;(By)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Helpers/WaitUntilConditions.cs/#L195"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A condition for validating whether a specified element found by a locator is visible within the context of a page object.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Func&lt;TPage, bool&gt; ElementIsVisibleInPage&lt;TPage&gt;(By locator) where TPage : BasePage</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>locator</code> <span class="xref">By</span></dt>
+    <dd><p>The locator to find the element.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;TPage, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd><p>True if the element is visible; otherwise, false.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TPage</code></dt>
+    <dd><p>The type of <a class="xref" href="Legerity.Pages.BasePage.html">BasePage</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">NoSuchElementException</span></dt>
+    <dd><p>Thrown when no element matches the expected locator.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Legerity_Helpers_WaitUntilConditions_FrameAvailableToSwitchTo_" data-uid="Legerity.Helpers.WaitUntilConditions.FrameAvailableToSwitchTo*"></a>
+
+  <h3 id="Legerity_Helpers_WaitUntilConditions_FrameAvailableToSwitchTo_OpenQA_Selenium_By_" data-uid="Legerity.Helpers.WaitUntilConditions.FrameAvailableToSwitchTo(OpenQA.Selenium.By)">
+  FrameAvailableToSwitchTo(By)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Helpers/WaitUntilConditions.cs/#L348"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A condition for switching to a frame by its name when it is available.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Func&lt;IWebDriver, IWebDriver&gt; FrameAvailableToSwitchTo(By frameLocator)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>frameLocator</code> <span class="xref">By</span></dt>
+    <dd><p>The locator of the frame to switch to.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<span class="xref">IWebDriver</span>, <span class="xref">IWebDriver</span>&gt;</dt>
+    <dd><p>The <span class="xref">OpenQA.Selenium.IWebDriver</span> for the frame that has been switched to.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">NoSuchElementException</span></dt>
+    <dd><p>Thrown when no element matches the expected locator.</p>
+</dd>
+    <dt><span class="xref">StaleElementReferenceException</span></dt>
+    <dd><p>Thrown when an element is no longer valid.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Legerity_Helpers_WaitUntilConditions_FrameAvailableToSwitchTo_" data-uid="Legerity.Helpers.WaitUntilConditions.FrameAvailableToSwitchTo*"></a>
+
+  <h3 id="Legerity_Helpers_WaitUntilConditions_FrameAvailableToSwitchTo_System_String_" data-uid="Legerity.Helpers.WaitUntilConditions.FrameAvailableToSwitchTo(System.String)">
+  FrameAvailableToSwitchTo(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Helpers/WaitUntilConditions.cs/#L326"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A condition for switching to a frame by its name when it is available.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Func&lt;IWebDriver, IWebDriver&gt; FrameAvailableToSwitchTo(string frameName)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>frameName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The name of the frame to switch to.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<span class="xref">IWebDriver</span>, <span class="xref">IWebDriver</span>&gt;</dt>
+    <dd><p>The <span class="xref">OpenQA.Selenium.IWebDriver</span> for the frame that has been switched to.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Legerity_Helpers_WaitUntilConditions_TitleContains_" data-uid="Legerity.Helpers.WaitUntilConditions.TitleContains*"></a>
+
+  <h3 id="Legerity_Helpers_WaitUntilConditions_TitleContains_System_String_" data-uid="Legerity.Helpers.WaitUntilConditions.TitleContains(System.String)">
+  TitleContains(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Helpers/WaitUntilConditions.cs/#L31"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A condition for validating whether the title of the current Window contains a case-sensitive substring.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Func&lt;IWebDriver, bool&gt; TitleContains(string title)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>title</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The fragment of title expected.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<span class="xref">IWebDriver</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd><p>True if the title contains the text; otherwise, false.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Legerity_Helpers_WaitUntilConditions_TitleIs_" data-uid="Legerity.Helpers.WaitUntilConditions.TitleIs*"></a>
+
+  <h3 id="Legerity_Helpers_WaitUntilConditions_TitleIs_System_String_System_StringComparison_" data-uid="Legerity.Helpers.WaitUntilConditions.TitleIs(System.String,System.StringComparison)">
+  TitleIs(string, StringComparison)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Helpers/WaitUntilConditions.cs/#L19"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A condition for validating whether the title of the current Window matches the specified title.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Func&lt;IWebDriver, bool&gt; TitleIs(string title, StringComparison comparison = StringComparison.InvariantCultureIgnoreCase)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>title</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The expected title, which must be an exact match.</p>
+</dd>
+    <dt><code>comparison</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.stringcomparison">StringComparison</a></dt>
+    <dd><p>The comparison for validating equality.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<span class="xref">IWebDriver</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd><p>True if the title matches; otherwise, false.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Legerity_Helpers_WaitUntilConditions_UrlContains_" data-uid="Legerity.Helpers.WaitUntilConditions.UrlContains*"></a>
+
+  <h3 id="Legerity_Helpers_WaitUntilConditions_UrlContains_System_String_" data-uid="Legerity.Helpers.WaitUntilConditions.UrlContains(System.String)">
+  UrlContains(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Helpers/WaitUntilConditions.cs/#L54"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A condition for validating whether the URL of the current Window contains a case-sensitive substring.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Func&lt;IWebDriver, bool&gt; UrlContains(string url)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>url</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The fragment of URL expected.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<span class="xref">IWebDriver</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd><p>True if the URL contains the text; otherwise, false.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Legerity_Helpers_WaitUntilConditions_UrlIs_" data-uid="Legerity.Helpers.WaitUntilConditions.UrlIs*"></a>
+
+  <h3 id="Legerity_Helpers_WaitUntilConditions_UrlIs_System_String_System_StringComparison_" data-uid="Legerity.Helpers.WaitUntilConditions.UrlIs(System.String,System.StringComparison)">
+  UrlIs(string, StringComparison)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Helpers/WaitUntilConditions.cs/#L42"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A condition for validating whether the URL of the current Window matches the specified URL.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Func&lt;IWebDriver, bool&gt; UrlIs(string url, StringComparison comparison = StringComparison.InvariantCultureIgnoreCase)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>url</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The URL that the page should be on.</p>
+</dd>
+    <dt><code>comparison</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.stringcomparison">StringComparison</a></dt>
+    <dd><p>The comparison for validating equality.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<span class="xref">IWebDriver</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+    <dd><p>True if the URL matches; otherwise, false.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Helpers/WaitUntilConditions.cs/#L11" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright (c) MADE Apps
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

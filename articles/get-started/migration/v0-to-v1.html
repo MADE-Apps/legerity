@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Migration guide: v0.x to v1.0 | Legerity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Migration guide: v0.x to v1.0 | Legerity ">
+      
+      
+      <link rel="icon" href="../../../images/Logo.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/MADE-Apps/legerity/blob/main/docs/articles/get-started/migration/v0-to-v1.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../images/Logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="migration-v0-to-v1">
+<h1 id="migrating-from-v0x-to-v10">Migrating from v0.x to v1.0</h1>
+
+<p>Legerity v1.0 upgrades the dependency stack to Appium 9.0.0, Selenium 4.54.0, and .NET 10.0. Update any direct references to older client packages and rebuild custom integrations: Appium 9 uses a strong-named assembly.</p>
+<p>The migration is mechanical. Most changes are find-and-replace operations on type names, and the compiler will catch anything you miss.</p>
+<h2 id="1-update-your-target-framework">1. Update your target framework</h2>
+<p>All Legerity packages now require .NET 10.0. Update your test project's target framework:</p>
+<pre><code class="lang-xml">&lt;!-- Before --&gt;
+&lt;TargetFramework&gt;net6.0&lt;/TargetFramework&gt;
+
+&lt;!-- After --&gt;
+&lt;TargetFramework&gt;net10.0&lt;/TargetFramework&gt;
+</code></pre>
+<h2 id="2-update-nuget-packages">2. Update NuGet packages</h2>
+<p>Update all Legerity packages to v1.0:</p>
+<pre><code class="lang-powershell">dotnet add package Legerity.Core --version 1.0.0
+dotnet add package Legerity.Web --version 1.0.0
+dotnet add package Legerity.Windows --version 1.0.0
+# ... update all Legerity packages you use
+</code></pre>
+<h2 id="3-replace-driver-types">3. Replace driver types</h2>
+<p>Selenium 4 removes <code>RemoteWebDriver</code> and <code>RemoteWebElement</code> in favor of their base types. Update all references:</p>
+<pre><code class="lang-csharp">// Before
+RemoteWebDriver app = AppManager.StartApp(options);
+RemoteWebElement element = app.FindElement(By.Id(&quot;myElement&quot;));
+
+// After
+WebDriver app = AppManager.StartApp(options);
+IWebElement element = app.FindElement(By.Id(&quot;myElement&quot;));
+</code></pre>
+<p>If your test framework invokes async setup, test, and teardown as separate callbacks, retain the returned <code>WebDriver</code> in per-test state. Pass it to page constructors and call <code>StopApp(driver)</code> in teardown; don't rely on an ambient <code>App</code> set by the setup callback. For NUnit fixtures that run tests concurrently, use an instance per test case before storing a driver in a fixture field.</p>
+<p><code>AppManager.BeginAppScope()</code> is for awaited helpers <strong>within the same callback</strong>. Create it in the outer method before awaiting. Passing options to <code>LegerityTestClass.StartApp(options)</code> affects only that launch and does not change the fixture defaults.</p>
+<p>For platform-specific drivers, the generic type parameters are gone:</p>
+<pre><code class="lang-csharp">// Before
+WindowsDriver&lt;WindowsElement&gt; app = ...;
+AndroidDriver&lt;AndroidElement&gt; app = ...;
+IOSDriver&lt;IOSElement&gt; app = ...;
+
+// After
+WindowsDriver app = ...;
+AndroidDriver app = ...;
+IOSDriver app = ...;
+</code></pre>
+<h2 id="4-replace-element-types">4. Replace element types</h2>
+<p>The updated Appium client replaces <code>AppiumWebElement</code> and the platform-specific element types with <code>AppiumElement</code>:</p>
+<pre><code class="lang-csharp">// Before
+WindowsElement element = ...;
+AndroidElement element = ...;
+IOSElement element = ...;
+AppiumWebElement element = ...;
+
+// After (all platforms)
+AppiumElement element = ...;
+</code></pre>
+<h2 id="5-update-custom-element-wrappers">5. Update custom element wrappers</h2>
+<p>If you've created custom element wrappers, update the constructor and implicit operators:</p>
+<pre><code class="lang-csharp">// Before (v0.x)
+public class MyButton : WindowsElementWrapper
+{
+    public MyButton(WindowsElement element) : base(element) { }
+
+    public static implicit operator MyButton(WindowsElement e) =&gt; new(e);
+    public static implicit operator MyButton(AppiumWebElement e) =&gt; new(e as WindowsElement);
+    public static implicit operator MyButton(RemoteWebElement e) =&gt; new(e as WindowsElement);
+}
+
+// After (v1.0)
+public class MyButton : WindowsElementWrapper
+{
+    public MyButton(AppiumElement element) : base(element) { }
+
+    public static implicit operator MyButton(WebElement e) =&gt; new(e as AppiumElement);
+}
+</code></pre>
+<p>The same pattern applies to <code>AndroidElementWrapper</code>, <code>IOSElementWrapper</code>, and <code>WebElementWrapper</code> subclasses. The key changes:</p>
+<ul>
+<li>Constructor takes <code>AppiumElement</code> (or <code>WebElement</code> for web wrappers) instead of platform-specific types.</li>
+<li>A single implicit operator from <code>WebElement</code> replaces the multiple operators from platform-specific types.</li>
+</ul>
+<h2 id="6-update-findelement-calls">6. Update FindElement calls</h2>
+<p>The convenience methods like <code>FindElementByXPath()</code>, <code>FindElementById()</code>, and <code>FindElementByName()</code> were removed in Selenium 4. Replace them with <code>FindElement(By.*)</code>:</p>
+<pre><code class="lang-csharp">// Before
+var element = app.FindElementByXPath(&quot;//button[@name='Submit']&quot;);
+var element = app.FindElementById(&quot;myElement&quot;);
+var element = app.FindElementByName(&quot;username&quot;);
+
+// After
+var element = app.FindElement(By.XPath(&quot;//button[@name='Submit']&quot;));
+var element = app.FindElement(By.Id(&quot;myElement&quot;));
+var element = app.FindElement(By.Name(&quot;username&quot;));
+</code></pre>
+<h2 id="7-update-appium-options">7. Update Appium options</h2>
+<p><code>AddAdditionalCapability</code> and <code>MobileCapabilityType</code> are gone. Use typed properties on <code>AppiumOptions</code>:</p>
+<pre><code class="lang-csharp">// Before
+var options = new AppiumOptions();
+options.AddAdditionalCapability(MobileCapabilityType.PlatformName, &quot;Android&quot;);
+options.AddAdditionalCapability(MobileCapabilityType.DeviceName, &quot;Pixel&quot;);
+options.AddAdditionalCapability(MobileCapabilityType.PlatformVersion, &quot;13&quot;);
+options.AddAdditionalCapability(MobileCapabilityType.App, &quot;/path/to/app.apk&quot;);
+
+// After
+var options = new AppiumOptions();
+options.PlatformName = &quot;Android&quot;;
+options.DeviceName = &quot;Pixel&quot;;
+options.PlatformVersion = &quot;13&quot;;
+options.App = &quot;/path/to/app.apk&quot;;
+</code></pre>
+<p>For vendor-specific capabilities not covered by typed properties, use <code>AddAdditionalAppiumOption()</code>:</p>
+<pre><code class="lang-csharp">options.AddAdditionalAppiumOption(&quot;appium:noReset&quot;, true);
+</code></pre>
+<h2 id="8-update-browser-configuration">8. Update browser configuration</h2>
+<p>If you're using web testing, remove references to dropped browser types:</p>
+<pre><code class="lang-csharp">// Before - remove these
+WebAppDriverType.Opera              // Opera support dropped
+WebAppDriverType.InternetExplorer   // IE is end-of-life
+WebAppDriverType.EdgeChromium       // Redundant
+
+// After - use these
+WebAppDriverType.Chrome
+WebAppDriverType.Firefox
+WebAppDriverType.Safari
+WebAppDriverType.Edge  // Chromium-based by default
+</code></pre>
+<h2 id="9-choose-a-migration-path-for-retired-windows-wrappers">9. Choose a migration path for retired Windows wrappers</h2>
+<p>Legerity v1 does not ship <code>Legerity.MADE</code> (MADE.NET), <code>Legerity.Telerik.Uwp</code> (Telerik UWP), or <code>Legerity.WCT</code> (Windows Community Toolkit). This retires the Legerity wrapper packages, not the controls in your application.</p>
+<p><strong>Stay on v0 for existing tests.</strong> Keep the retired package and the Legerity library versions already known to work in that test project. Pin those versions rather than floating to v1, and retain the compatible test host and driver dependencies. The <a href="https://github.com/MADE-Apps/legerity/releases/tag/v0.14.0">v0.14.0 release</a> is the last stable v0 release. If other suites move to v1 first, keep the v0 suite in a separate test project and run it separately; don't mix the retired v0 wrappers with the v1 libraries in one test project.</p>
+<p><strong>Move the tests to v1.</strong> Remove the retired NuGet reference, add <code>Legerity.Windows</code>, and use the built-in wrappers for standard child controls where they fit. For behaviors specific to a third-party control, implement a wrapper in your test project following the <a class="xref" href="../../core/element-wrappers.html">element wrappers guide</a>. Derive it from <code>WindowsElementWrapper</code>, accept <code>AppiumElement</code> in its constructor, and use the control's automation IDs and exposed attributes rather than relying on its old wrapper's private locators. For example, a test-local wrapper for a MADE.NET drop-down, Telerik numeric input, or Toolkit expander can delegate standard operations to the relevant child wrappers. Re-run the affected tests against your actual control version before switching the suite to v1.</p>
+<p>If you access <code>CalendarDatePicker.CalendarViewFlyout</code> directly, keep the same wrapper for <code>Click()</code> and the flyout lookup. The wrapper identifies the calendar that became visible after that click, so it does not select an unrelated calendar with the same automation ID. Use <code>SetDate()</code> when you only need to choose a date.</p>
+<h2 id="10-verify-your-tests-compile-and-pass">10. Verify your tests compile and pass</h2>
+<p>After making these changes, build and run your tests:</p>
+<pre><code class="lang-powershell">dotnet build
+dotnet test
+</code></pre>
+<p>The compiler will catch any remaining type mismatches. The most common issues at this stage are:</p>
+<ul>
+<li>Missed <code>RemoteWebDriver</code> or <code>RemoteWebElement</code> references in page objects.</li>
+<li>Custom element wrappers still using old constructor signatures.</li>
+<li>Appium options using the old capability API.</li>
+</ul>
+<h2 id="summary-of-type-replacements">Summary of type replacements</h2>
+<table>
+<thead>
+<tr>
+<th>v0.x type</th>
+<th>v1.0 replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RemoteWebDriver</code></td>
+<td><code>WebDriver</code></td>
+</tr>
+<tr>
+<td><code>RemoteWebElement</code></td>
+<td><code>WebElement</code></td>
+</tr>
+<tr>
+<td><code>AppiumWebElement</code></td>
+<td><code>AppiumElement</code></td>
+</tr>
+<tr>
+<td><code>WindowsElement</code></td>
+<td><code>AppiumElement</code></td>
+</tr>
+<tr>
+<td><code>AndroidElement</code></td>
+<td><code>AppiumElement</code></td>
+</tr>
+<tr>
+<td><code>IOSElement</code></td>
+<td><code>AppiumElement</code></td>
+</tr>
+<tr>
+<td><code>WindowsDriver&lt;WindowsElement&gt;</code></td>
+<td><code>WindowsDriver</code></td>
+</tr>
+<tr>
+<td><code>AndroidDriver&lt;AndroidElement&gt;</code></td>
+<td><code>AndroidDriver</code></td>
+</tr>
+<tr>
+<td><code>IOSDriver&lt;IOSElement&gt;</code></td>
+<td><code>IOSDriver</code></td>
+</tr>
+<tr>
+<td><code>MobileCapabilityType.*</code></td>
+<td>Typed <code>AppiumOptions</code> properties</td>
+</tr>
+<tr>
+<td><code>FindElementByXPath()</code></td>
+<td><code>FindElement(By.XPath())</code></td>
+</tr>
+<tr>
+<td><code>FindElementById()</code></td>
+<td><code>FindElement(By.Id())</code></td>
+</tr>
+<tr>
+<td><code>FindElementByName()</code></td>
+<td><code>FindElement(By.Name())</code></td>
+</tr>
+</tbody>
+</table>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/MADE-Apps/legerity/blob/main/docs/articles/get-started/migration/v0-to-v1.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright (c) MADE Apps
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

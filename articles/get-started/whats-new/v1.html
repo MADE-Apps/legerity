@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>What&#39;s new in v1.0 | Legerity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="What&#39;s new in v1.0 | Legerity ">
+      
+      
+      <link rel="icon" href="../../../images/Logo.png">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/MADE-Apps/legerity/blob/main/docs/articles/get-started/whats-new/v1.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../index.html">
+            <img id="logo" class="svg" src="../../../images/Logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="whats-new-v1">
+<h1 id="whats-new-in-v10">What's new in v1.0</h1>
+
+<p>Legerity v1.0 is a ground-up modernization of the framework. It brings the dependency stack current with Selenium 4, Appium 9, and .NET 10, introduces a fluent locator API for composing element queries, and fixes longstanding issues with parallel test execution.</p>
+<p>This is a major release with breaking changes. If you're upgrading from v0.x, see the <a class="xref" href="../migration/v0-to-v1.html">migration guide</a> for step-by-step instructions.</p>
+<h2 id="net-100-target">.NET 10.0 target</h2>
+<p>All Legerity packages now target .NET 10.0 exclusively. The .NET Standard 2.0 target has been removed. If your test projects target .NET Framework or older .NET Core versions, you'll need to upgrade your target framework before adopting v1.0.</p>
+<h2 id="appium-9-and-selenium-4">Appium 9 and Selenium 4</h2>
+<p>The framework has been upgraded from Appium 4.4.5 to Appium 9.0.0 and requires Selenium 4.54.0 or later. This affects the element types and driver references used by the framework. Appium 9 introduces a strong-named assembly, so rebuild integrations that reference earlier Appium clients.</p>
+<p>Key changes:</p>
+<ul>
+<li><strong><code>AppiumElement</code> replaces <code>AppiumWebElement</code></strong> as the base element type across all platform wrappers.</li>
+<li><strong>Platform-specific element types removed.</strong> <code>WindowsElement</code>, <code>AndroidElement</code>, and <code>IOSElement</code> no longer exist. All platform wrappers use <code>AppiumElement</code>.</li>
+<li><strong>Generic driver types removed.</strong> <code>WindowsDriver&lt;WindowsElement&gt;</code> becomes simply <code>WindowsDriver</code>.</li>
+<li><strong><code>WebDriver</code> replaces <code>RemoteWebDriver</code></strong> and <strong><code>WebElement</code> replaces <code>RemoteWebElement</code></strong> throughout the API surface.</li>
+<li><strong><code>FindElementByXPath()</code> and similar convenience methods removed.</strong> Use <code>FindElement(By.XPath(...))</code> instead.</li>
+</ul>
+<h2 id="fluent-selector-chaining">Fluent selector chaining</h2>
+<p>A new fluent API for composing element locator queries, available as extension methods on <code>By</code>. This is the headline developer experience improvement in v1.0.</p>
+<p><strong>Simple shortcuts</strong> extend any <code>By</code> locator:</p>
+<pre><code class="lang-csharp">// Find a button with specific text
+page.FindElement(By.TagName(&quot;button&quot;).WithText(&quot;Accept&quot;));
+
+// Find an element matching multiple criteria
+page.FindElement(By.ClassName(&quot;card&quot;).WithAttribute(&quot;data-id&quot;, &quot;123&quot;));
+
+// Find children within matched elements
+page.FindElements(By.Id(&quot;form&quot;).ThenFind(By.TagName(&quot;input&quot;)));
+</code></pre>
+<p><strong>Builder API</strong> for complex multi-constraint queries:</p>
+<pre><code class="lang-csharp">// Same-element constraints (intersection)
+page.FindElement(By.TagName(&quot;input&quot;)
+    .That(by =&gt; by.HasAttribute(&quot;type&quot;, &quot;email&quot;).HasAttribute(&quot;required&quot;, &quot;true&quot;)));
+
+// Scoped child search (nesting)
+page.FindElement(By.TagName(&quot;form&quot;)
+    .ThenFind(by =&gt; by.TagName(&quot;input&quot;).HasAttribute(&quot;type&quot;, &quot;radio&quot;)));
+</code></pre>
+<p><strong>Platform-specific extensions</strong> integrate with each platform's native locator strategies:</p>
+<ul>
+<li><strong>Windows:</strong> <code>.HasAutomationId()</code>, <code>.WithAutomationId()</code>, <code>.ThenFindByAutomationId()</code></li>
+<li><strong>Android:</strong> <code>.HasContentDescription()</code>, <code>.WithContentDescription()</code></li>
+<li><strong>iOS:</strong> <code>.HasLabel()</code>, <code>.HasValue()</code>, <code>.WithLabel()</code>, <code>.WithValue()</code></li>
+<li><strong>Web:</strong> <code>.HasInputType()</code>, <code>.ThenFindByInputType()</code>, <code>.ThenFindListItems()</code>, <code>.ThenFindOptions()</code>, <code>.ThenFindTableRows()</code></li>
+</ul>
+<p>For full documentation, see <a class="xref" href="../../core/locators.html">Locators</a>.</p>
+<h2 id="thread-safe-parallel-testing">Thread-safe parallel testing</h2>
+<p>The driver lifecycle has been reworked for safe parallel execution:</p>
+<ul>
+<li><strong><code>AppManager.App</code></strong> is scoped to the current execution context. For separate framework callbacks, retain the driver returned by setup and pass it explicitly to pages and teardown. Use <code>AppManager.BeginAppScope()</code> only for awaited helpers inside one callback.</li>
+<li><strong><code>AppManager.Apps</code></strong> tracks running drivers without sharing the current driver between test flows.</li>
+<li><strong><code>AppManager.StopApp()</code></strong> uses <code>TryRemove</code> for idempotent cleanup, preventing <code>ObjectDisposedException</code> when multiple threads attempt teardown.</li>
+<li><strong>Driver disposal</strong> is now resilient. <code>StopApp()</code> and <code>StopApps()</code> catch exceptions during <code>Quit()</code> to handle partially initialized or already-disposed drivers gracefully.</li>
+<li><strong>Windows driver hosting</strong> reuses an automatic host per loopback port. Stopping a session does not stop another active session on that port or another port.</li>
+</ul>
+<h2 id="byall-intersection-fix">ByAll intersection fix</h2>
+<p><code>ByAll.FindElements()</code> now uses <code>Equals()</code>-based element comparison instead of <code>Intersect()</code>. In Selenium 4.x, <code>WebElement.GetHashCode()</code> is not consistent with <code>Equals()</code>, which caused <code>Intersect()</code> to silently return empty results. This was a latent bug that broke all <code>ByAll</code> queries after the Selenium 4 upgrade.</p>
+<h2 id="removed-packages">Removed packages</h2>
+<p>The following third-party control wrapper packages have been removed:</p>
+<ul>
+<li><strong><code>Legerity.MADE</code></strong> - MADE.NET control wrappers (DropDownList, InputValidator)</li>
+<li><strong><code>Legerity.Telerik.Uwp</code></strong> - Telerik UWP control wrappers (RadAutoCompleteBox, RadBulletGraph, RadBusyIndicator, RadNumericBox)</li>
+<li><strong><code>Legerity.WCT</code></strong> - Windows Community Toolkit control wrappers (BladeView, Carousel, Expander, InAppNotification, RadialGauge)</li>
+</ul>
+<p>If your suite depends on a retired package, see the <a class="xref" href="../migration/v0-to-v1.html">migration guide</a> for how to keep that suite on v0 or move its wrappers into a v1 test project.</p>
+<p>If you depend on these wrappers, you can create equivalent custom element wrappers using the <a class="xref" href="../../core/element-wrappers.html">element wrapper guide</a>.</p>
+<h2 id="removed-browser-support">Removed browser support</h2>
+<ul>
+<li><strong>Opera</strong> - dropped in Selenium 4.</li>
+<li><strong>Internet Explorer</strong> - end-of-life.</li>
+<li><strong>Edge Chromium</strong> (<code>WebAppDriverType.EdgeChromium</code>) - redundant, since <code>WebAppDriverType.Edge</code> is Chromium-based by default in Selenium 4.</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/MADE-Apps/legerity/blob/main/docs/articles/get-started/whats-new/v1.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright (c) MADE Apps
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

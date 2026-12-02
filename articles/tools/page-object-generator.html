@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Page object generator | Legerity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Page object generator | Legerity ">
+      
+      
+      <link rel="icon" href="../../images/Logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/MADE-Apps/legerity/blob/main/docs/articles/tools/page-object-generator.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/Logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="tools-page-object-generator">
+<h1 id="page-object-generator">Page object generator</h1>
+
+<p><code>Legerity.PageObjectGenerator</code> (command: <code>legerity-pop</code>) is a CLI tool that generates C# page object classes from your application's layout files. It parses XAML (Windows), AXML (Android), Storyboard/XIB (iOS), and HTML (Web) files, identifies UI elements with automation-friendly identifiers, and produces <code>BasePage</code>-derived classes with typed element properties and constructors.</p>
+<p>This eliminates the tedious manual work of creating page objects for screens with many controls.</p>
+<h2 id="installation">Installation</h2>
+<p>Install as a .NET global tool:</p>
+<pre><code class="lang-powershell">dotnet tool install -g Legerity.PageObjectGenerator
+</code></pre>
+<h2 id="usage">Usage</h2>
+<pre><code class="lang-powershell">legerity-pop -i &lt;input-folder&gt; -o &lt;output-folder&gt; -n &lt;namespace&gt; -p &lt;platform&gt;
+</code></pre>
+<h3 id="options">Options</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-i</code>, <code>--input</code></td>
+<td>Path to the folder containing layout files (<code>.xaml</code>, <code>.axml</code>, <code>.storyboard</code>, <code>.xib</code>, <code>.html</code>, or <code>.htm</code>).</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>-o</code>, <code>--output</code></td>
+<td>Path to the folder where generated <code>.cs</code> files are written.</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>-n</code>, <code>--namespace</code></td>
+<td>The C# namespace for the generated classes.</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>-p</code>, <code>--platform</code></td>
+<td>Target platform: <code>Windows</code>, <code>Android</code>, <code>IOS</code>, or <code>Web</code>.</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="example">Example</h3>
+<p>Generate page objects for a Windows XAML app:</p>
+<pre><code class="lang-powershell">legerity-pop -i ./src/MyApp/Views -o ./tests/MyApp.UITests/Pages -n MyApp.UITests.Pages -p Windows
+</code></pre>
+<p>Generate page objects for an Android app:</p>
+<pre><code class="lang-powershell">legerity-pop -i ./src/MyApp/Resources/layout -o ./tests/MyApp.UITests/Pages -n MyApp.UITests.Pages -p Android
+</code></pre>
+<p>Generate page objects for an iOS app:</p>
+<pre><code class="lang-powershell">legerity-pop -i ./src/MyApp/Base.lproj -o ./tests/MyApp.UITests/Pages -n MyApp.UITests.Pages -p IOS
+</code></pre>
+<p>Generate page objects for a web app:</p>
+<pre><code class="lang-powershell">legerity-pop -i ./src/MyApp/wwwroot -o ./tests/MyApp.UITests/Pages -n MyApp.UITests.Pages -p Web
+</code></pre>
+<h2 id="how-it-works">How it works</h2>
+<h3 id="windows-xaml">Windows (XAML)</h3>
+<p>The generator scans <code>.xaml</code> files for elements that have one of:</p>
+<ul>
+<li><code>AutomationProperties.AutomationId</code></li>
+<li><code>x:Name</code></li>
+<li><code>x:Uid</code></li>
+</ul>
+<p>For each identifiable element, it generates a property using the appropriate Legerity element wrapper and <code>WindowsByExtras.AutomationId()</code> as the locator.</p>
+<p><strong>Input XAML:</strong></p>
+<pre><code class="lang-xml">&lt;Page x:Class=&quot;MyApp.Views.MainPage&quot;&gt;
+    &lt;TextBox AutomationProperties.AutomationId=&quot;NameInput&quot; /&gt;
+    &lt;ComboBox AutomationProperties.AutomationId=&quot;CountrySelector&quot; /&gt;
+    &lt;Button AutomationProperties.AutomationId=&quot;SubmitButton&quot; Content=&quot;Submit&quot; /&gt;
+    &lt;DatePicker AutomationProperties.AutomationId=&quot;BirthDate&quot; /&gt;
+&lt;/Page&gt;
+</code></pre>
+<p><strong>Generated C#:</strong></p>
+<pre><code class="lang-csharp">namespace MyApp.UITests.Pages;
+
+public class MainPage : BasePage
+{
+    public MainPage() { }
+
+    public MainPage(WebDriver app) : base(app) { }
+
+    protected override By Trait =&gt; WindowsByExtras.AutomationId(&quot;NameInput&quot;);
+
+    public TextBox NameInput =&gt;
+        FindElement(WindowsByExtras.AutomationId(&quot;NameInput&quot;));
+
+    public ComboBox CountrySelector =&gt;
+        FindElement(WindowsByExtras.AutomationId(&quot;CountrySelector&quot;));
+
+    public Button SubmitButton =&gt;
+        FindElement(WindowsByExtras.AutomationId(&quot;SubmitButton&quot;));
+
+    public DatePicker BirthDate =&gt;
+        FindElement(WindowsByExtras.AutomationId(&quot;BirthDate&quot;));
+}
+</code></pre>
+<h3 id="android-axml">Android (AXML)</h3>
+<p>The generator scans <code>.axml</code> files for elements with:</p>
+<ul>
+<li><code>android:id</code> (<code>@+id/name</code>)</li>
+<li><code>android:contentDescription</code></li>
+</ul>
+<p>For each identifiable element, it generates a property using the appropriate Legerity Android element wrapper.</p>
+<p><strong>Input AXML:</strong></p>
+<pre><code class="lang-xml">&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;&gt;
+    &lt;EditText android:id=&quot;@+id/nameInput&quot; /&gt;
+    &lt;Spinner android:id=&quot;@+id/categorySpinner&quot; /&gt;
+    &lt;Button android:id=&quot;@+id/submitButton&quot; /&gt;
+    &lt;DatePicker android:id=&quot;@+id/birthDate&quot; /&gt;
+&lt;/LinearLayout&gt;
+</code></pre>
+<p><strong>Generated C#:</strong></p>
+<pre><code class="lang-csharp">namespace MyApp.UITests.Pages;
+
+public class FormInputLayout : BasePage
+{
+    public FormInputLayout() { }
+
+    public FormInputLayout(WebDriver app) : base(app) { }
+
+    protected override By Trait =&gt; By.Id(&quot;nameInput&quot;);
+
+    public EditText NameInput =&gt;
+        FindElement(By.Id(&quot;nameInput&quot;));
+
+    public Spinner CategorySpinner =&gt;
+        FindElement(By.Id(&quot;categorySpinner&quot;));
+
+    public Button SubmitButton =&gt;
+        FindElement(By.Id(&quot;submitButton&quot;));
+
+    public DatePicker BirthDate =&gt;
+        FindElement(By.Id(&quot;birthDate&quot;));
+}
+</code></pre>
+<h2 id="supported-control-mappings">Supported control mappings</h2>
+<p>The generator maps layout element types to Legerity wrappers:</p>
+<h3 id="windows">Windows</h3>
+<table>
+<thead>
+<tr>
+<th>XAML element</th>
+<th>Legerity wrapper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TextBox</code></td>
+<td><code>TextBox</code></td>
+</tr>
+<tr>
+<td><code>PasswordBox</code></td>
+<td><code>PasswordBox</code></td>
+</tr>
+<tr>
+<td><code>ComboBox</code></td>
+<td><code>ComboBox</code></td>
+</tr>
+<tr>
+<td><code>Button</code></td>
+<td><code>Button</code></td>
+</tr>
+<tr>
+<td><code>CheckBox</code></td>
+<td><code>CheckBox</code></td>
+</tr>
+<tr>
+<td><code>RadioButton</code></td>
+<td><code>RadioButton</code></td>
+</tr>
+<tr>
+<td><code>Slider</code></td>
+<td><code>Slider</code></td>
+</tr>
+<tr>
+<td><code>DatePicker</code></td>
+<td><code>DatePicker</code></td>
+</tr>
+<tr>
+<td><code>TimePicker</code></td>
+<td><code>TimePicker</code></td>
+</tr>
+<tr>
+<td><code>ToggleSwitch</code></td>
+<td><code>ToggleSwitch</code></td>
+</tr>
+<tr>
+<td><code>ListView</code></td>
+<td><code>ListView</code></td>
+</tr>
+<tr>
+<td><code>TextBlock</code></td>
+<td><code>TextBlock</code></td>
+</tr>
+<tr>
+<td>Other core controls</td>
+<td><code>WindowsElementWrapper</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="winui-controls">WinUI controls</h4>
+<p>When WinUI controls are detected in a XAML page, the generator automatically maps them to WinUI-specific wrappers and adds the required <code>using Legerity.Windows.Elements.WinUI</code> directive.</p>
+<table>
+<thead>
+<tr>
+<th>XAML element</th>
+<th>Legerity wrapper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>InfoBar</code></td>
+<td><code>InfoBar</code></td>
+</tr>
+<tr>
+<td><code>MenuBar</code></td>
+<td><code>MenuBar</code></td>
+</tr>
+<tr>
+<td><code>MenuBarItem</code></td>
+<td><code>MenuBarItem</code></td>
+</tr>
+<tr>
+<td><code>NavigationView</code></td>
+<td><code>NavigationView</code></td>
+</tr>
+<tr>
+<td><code>NavigationViewItem</code></td>
+<td><code>NavigationViewItem</code></td>
+</tr>
+<tr>
+<td><code>NumberBox</code></td>
+<td><code>NumberBox</code></td>
+</tr>
+<tr>
+<td><code>RatingControl</code></td>
+<td><code>RatingControl</code></td>
+</tr>
+<tr>
+<td><code>TabView</code></td>
+<td><code>TabView</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="android">Android</h3>
+<table>
+<thead>
+<tr>
+<th>AXML element</th>
+<th>Legerity wrapper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EditText</code></td>
+<td><code>EditText</code></td>
+</tr>
+<tr>
+<td><code>Spinner</code></td>
+<td><code>Spinner</code></td>
+</tr>
+<tr>
+<td><code>Button</code></td>
+<td><code>Button</code></td>
+</tr>
+<tr>
+<td><code>CheckBox</code></td>
+<td><code>CheckBox</code></td>
+</tr>
+<tr>
+<td><code>RadioButton</code></td>
+<td><code>RadioButton</code></td>
+</tr>
+<tr>
+<td><code>Switch</code></td>
+<td><code>Switch</code></td>
+</tr>
+<tr>
+<td><code>DatePicker</code></td>
+<td><code>DatePicker</code></td>
+</tr>
+<tr>
+<td><code>ToggleButton</code></td>
+<td><code>ToggleButton</code></td>
+</tr>
+<tr>
+<td><code>TextView</code></td>
+<td><code>TextView</code></td>
+</tr>
+<tr>
+<td><code>View</code></td>
+<td><code>View</code></td>
+</tr>
+<tr>
+<td>Other views</td>
+<td><code>AndroidElementWrapper</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="ios-storyboard--xib">iOS (Storyboard / XIB)</h3>
+<p>The generator scans <code>.storyboard</code> and <code>.xib</code> files for elements with:</p>
+<ul>
+<li><code>accessibilityIdentifier</code></li>
+<li><code>label</code> or <code>text</code> attributes</li>
+</ul>
+<p>For each identifiable element, it generates a property using the appropriate Legerity iOS element wrapper. Accessibility identifiers use <code>By.Name()</code> as the locator (standard Appium mapping), while label/text attributes use <code>IOSByExtras.Label()</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Storyboard element</th>
+<th>Legerity wrapper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>button</code></td>
+<td><code>Button</code></td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td><code>Label</code></td>
+</tr>
+<tr>
+<td><code>textField</code></td>
+<td><code>TextField</code></td>
+</tr>
+<tr>
+<td><code>slider</code></td>
+<td><code>Slider</code></td>
+</tr>
+<tr>
+<td><code>switch</code></td>
+<td><code>Switch</code></td>
+</tr>
+<tr>
+<td><code>progressView</code></td>
+<td><code>ProgressView</code></td>
+</tr>
+<tr>
+<td>Other elements</td>
+<td><code>IOSElementWrapper</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="web-html">Web (HTML)</h3>
+<p>The generator scans <code>.html</code> and <code>.htm</code> files for elements with:</p>
+<ul>
+<li><code>id</code></li>
+<li><code>name</code></li>
+<li><code>data-testid</code></li>
+</ul>
+<p>For each identifiable element, it generates a property using the appropriate Legerity Web element wrapper. The locator strategy follows priority order: <code>id</code> uses <code>By.Id()</code>, <code>name</code> uses <code>By.Name()</code>, and <code>data-testid</code> uses <code>By.CssSelector()</code>.</p>
+<table>
+<thead>
+<tr>
+<th>HTML element</th>
+<th>Legerity wrapper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;button&gt;</code></td>
+<td><code>Button</code></td>
+</tr>
+<tr>
+<td><code>&lt;input type=&quot;text/email/password/search/tel/url&quot;&gt;</code></td>
+<td><code>TextInput</code></td>
+</tr>
+<tr>
+<td><code>&lt;input type=&quot;checkbox&quot;&gt;</code></td>
+<td><code>CheckBox</code></td>
+</tr>
+<tr>
+<td><code>&lt;input type=&quot;radio&quot;&gt;</code></td>
+<td><code>RadioButton</code></td>
+</tr>
+<tr>
+<td><code>&lt;input type=&quot;number&quot;&gt;</code></td>
+<td><code>NumberInput</code></td>
+</tr>
+<tr>
+<td><code>&lt;input type=&quot;range&quot;&gt;</code></td>
+<td><code>RangeInput</code></td>
+</tr>
+<tr>
+<td><code>&lt;input type=&quot;date&quot;&gt;</code></td>
+<td><code>DateInput</code></td>
+</tr>
+<tr>
+<td><code>&lt;input type=&quot;file&quot;&gt;</code></td>
+<td><code>FileInput</code></td>
+</tr>
+<tr>
+<td><code>&lt;select&gt;</code></td>
+<td><code>Select</code></td>
+</tr>
+<tr>
+<td><code>&lt;textarea&gt;</code></td>
+<td><code>TextArea</code></td>
+</tr>
+<tr>
+<td><code>&lt;img&gt;</code></td>
+<td><code>Image</code></td>
+</tr>
+<tr>
+<td><code>&lt;table&gt;</code></td>
+<td><code>Table</code></td>
+</tr>
+<tr>
+<td><code>&lt;form&gt;</code></td>
+<td><code>Form</code></td>
+</tr>
+<tr>
+<td><code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code></td>
+<td><code>List</code></td>
+</tr>
+<tr>
+<td>Other elements</td>
+<td><code>WebElementWrapper</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li><strong>Custom controls</strong> are generated with the platform's base wrapper type (e.g., <code>WindowsElementWrapper</code>, <code>AndroidElementWrapper</code>). You'll need to manually update these to your custom wrapper types.</li>
+<li><strong>Generated code is a starting point.</strong> The generator creates element properties but not interaction methods. Add <code>Login()</code>, <code>Submit()</code>, and other behavioral methods manually.</li>
+<li><strong>Web HTML parsing</strong> identifies elements by <code>id</code>, <code>name</code>, or <code>data-testid</code> attributes. Elements without these attributes are skipped.</li>
+<li><strong>iOS Storyboard/XIB parsing</strong> relies on <code>accessibilityIdentifier</code>, <code>label</code>, or <code>text</code> attributes. Set accessibility identifiers on your iOS controls for best results.</li>
+</ul>
+<h2 id="best-practices">Best practices</h2>
+<ul>
+<li><strong>Run the generator early in your project</strong> to get a head start on page objects, then maintain them manually as your app evolves.</li>
+<li><strong>Set identifiers on every interactive control.</strong> Use <code>AutomationProperties.AutomationId</code> (Windows), <code>android:id</code> (Android), <code>accessibilityIdentifier</code> (iOS), or <code>id</code>/<code>data-testid</code> (Web).</li>
+<li><strong>Review and customize the generated <code>Trait</code> property.</strong> The generator picks the first identifiable element, which may not be the best indicator that the page is loaded.</li>
+<li><strong>Add interaction methods after generation.</strong> The generator creates the element properties; you add the behavioral methods that combine them into meaningful user actions.</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/MADE-Apps/legerity/blob/main/docs/articles/tools/page-object-generator.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright (c) MADE Apps
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

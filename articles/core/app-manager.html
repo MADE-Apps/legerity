@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>App manager | Legerity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="App manager | Legerity ">
+      
+      
+      <link rel="icon" href="../../images/Logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/MADE-Apps/legerity/blob/main/docs/articles/core/app-manager.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/Logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="core-app-manager">
+<h1 id="app-manager">App manager</h1>
+
+<p>The <a class="xref" href="../../api/Legerity.AppManager.html"><code>AppManager</code></a> is the entry point for launching and managing application drivers in Legerity. It handles creating platform-specific Selenium/Appium drivers from a configuration object, tracking active driver instances for parallel test execution, and cleaning up drivers when tests complete.</p>
+<p>Every Legerity test starts with <code>AppManager.StartApp()</code> and ends with <code>AppManager.StopApp()</code>. If you're using <code>LegerityTestClass</code>, this lifecycle is handled automatically.</p>
+<h2 id="configuring-app-manager-options">Configuring app manager options</h2>
+<p>Each platform has its own <code>AppManagerOptions</code> implementation with platform-specific properties. You configure your target application by creating the appropriate options object and passing it to <code>StartApp()</code>.</p>
+<h3 id="web">Web</h3>
+<pre><code class="lang-csharp">var options = new WebAppManagerOptions
+{
+    DriverType = WebAppDriverType.Chrome,
+    Url = &quot;https://myapp.example.com&quot;,
+    ImplicitWait = TimeSpan.FromSeconds(5),
+    Maximize = true,
+};
+</code></pre>
+<p><a class="xref" href="../../api/Legerity.Web.WebAppManagerOptions.html"><code>WebAppManagerOptions</code></a> properties:</p>
+<ul>
+<li><code>DriverType</code> - The browser to launch (<code>Chrome</code>, <code>Firefox</code>, <code>Safari</code>, <code>Edge</code>).</li>
+<li><code>Url</code> - The URL to navigate to on launch.</li>
+<li><code>DesiredSize</code> - Browser window size (defaults to 1280x800).</li>
+<li><code>Maximize</code> - Whether to maximize the browser window.</li>
+</ul>
+<h3 id="windows">Windows</h3>
+<pre><code class="lang-csharp">var options = new WindowsAppManagerOptions
+{
+    AppId = &quot;Microsoft.WindowsCalculator_8wekyb3d8bbwe!App&quot;,
+    DriverUri = &quot;http://localhost:4723&quot;,
+    ImplicitWait = TimeSpan.FromSeconds(5),
+};
+</code></pre>
+<p><a class="xref" href="../../api/Legerity.Windows.WindowsAppManagerOptions.html"><code>WindowsAppManagerOptions</code></a> properties:</p>
+<ul>
+<li><code>AppId</code> - The Application User Model ID (AUMID) or executable path.</li>
+<li><code>LaunchDriver</code> - Whether to auto-launch the Windows Driver server.</li>
+<li><code>Maximize</code> - Whether to maximize the application window.</li>
+</ul>
+<h3 id="android">Android</h3>
+<pre><code class="lang-csharp">var options = new AndroidAppManagerOptions
+{
+    AppId = &quot;com.example.myapp&quot;,
+    AppActivity = &quot;com.example.myapp.MainActivity&quot;,
+    DriverUri = &quot;http://localhost:4723&quot;,
+    DeviceName = &quot;Pixel_6_API_33&quot;,
+    OSVersion = &quot;13&quot;,
+    LaunchAppiumServer = true,
+    ImplicitWait = TimeSpan.FromSeconds(10),
+};
+</code></pre>
+<p><a class="xref" href="../../api/Legerity.Android.AndroidAppManagerOptions.html"><code>AndroidAppManagerOptions</code></a> properties:</p>
+<ul>
+<li><code>AppId</code> - The Android package name.</li>
+<li><code>AppActivity</code> - The main activity to launch.</li>
+<li><code>AppPath</code> - Path to the APK file (alternative to <code>AppId</code>).</li>
+<li><code>DeviceName</code>, <code>DeviceId</code>, <code>OSVersion</code> - Target device configuration.</li>
+<li><code>LaunchAppiumServer</code> - Whether to start an Appium server automatically. Use a localhost IPv4 HTTP URI. Sessions connecting to the same owned endpoint share the server even when this option is <code>false</code>; an ordinary stop request waits for the last session or pending connection.</li>
+</ul>
+<h3 id="ios">iOS</h3>
+<pre><code class="lang-csharp">var options = new IOSAppManagerOptions
+{
+    AppId = &quot;com.example.myapp&quot;,
+    DeviceName = &quot;iPhone 15&quot;,
+    OSVersion = &quot;17.0&quot;,
+    DriverUri = &quot;http://localhost:4723&quot;,
+    LaunchAppiumServer = true,
+    ImplicitWait = TimeSpan.FromSeconds(10),
+};
+</code></pre>
+<p><a class="xref" href="../../api/Legerity.IOS.IOSAppManagerOptions.html"><code>IOSAppManagerOptions</code></a> properties:</p>
+<ul>
+<li><code>AppId</code> - The iOS bundle identifier.</li>
+<li><code>DeviceName</code>, <code>DeviceId</code>, <code>OSVersion</code> - Target device/simulator configuration.</li>
+<li><code>AutomationName</code> - The automation engine (defaults to <code>&quot;XCUITest&quot;</code>).</li>
+<li><code>LaunchAppiumServer</code> - Whether to start an Appium server automatically.</li>
+</ul>
+<h3 id="common-properties">Common properties</h3>
+<p>All options inherit from <a class="xref" href="../../api/Legerity.AppManagerOptions.html"><code>AppManagerOptions</code></a>:</p>
+<ul>
+<li><code>DriverUri</code> - The URI of the driver server (Appium, Legerity Windows Driver, or browser driver).</li>
+<li><code>ImplicitWait</code> - How long the driver waits for elements before throwing (defaults to 2 seconds).</li>
+<li><code>DriverOptions</code> - Additional Selenium <code>DriverOptions</code> for advanced configuration.</li>
+</ul>
+<h2 id="starting-the-app">Starting the app</h2>
+<p>Call <code>AppManager.StartApp()</code> with your options to create a driver and launch the application:</p>
+<pre><code class="lang-csharp">WebDriver app = AppManager.StartApp(options);
+</code></pre>
+<p>The returned <code>WebDriver</code> is your handle for interacting with the application. You can use it to find elements, navigate, and perform assertions.</p>
+<h3 id="waiting-until-the-app-is-ready">Waiting until the app is ready</h3>
+<p>Many applications show a loading screen or splash before the main UI is available. You can pass a wait condition to <code>StartApp()</code> that blocks until your application is ready:</p>
+<pre><code class="lang-csharp">WebDriver app = AppManager.StartApp(
+    options,
+    waitUntil: driver =&gt; driver.FindElement(By.Id(&quot;mainContent&quot;)).Displayed,
+    timeout: TimeSpan.FromSeconds(15),
+    retries: 3);
+</code></pre>
+<p>The <code>waitUntil</code> delegate is evaluated repeatedly until it returns <code>true</code> or the timeout expires. The <code>retries</code> parameter controls how many times to retry the entire wait cycle before accepting failure.</p>
+<h2 id="accessing-the-current-driver">Accessing the current driver</h2>
+<p>After calling <code>StartApp()</code>, the current driver is available via the static <code>AppManager.App</code> property:</p>
+<pre><code class="lang-csharp">AppManager.StartApp(options);
+
+// Later in your test...
+WebElement element = AppManager.App.FindElement(By.Id(&quot;username&quot;));
+</code></pre>
+<p><code>AppManager.App</code> is backed by <code>AsyncLocal&lt;WebDriver&gt;</code>, so each test execution context (thread) gets its own isolated driver reference. This makes parallel test execution safe without any additional synchronization.</p>
+<p>For platform-specific driver access, use the typed properties:</p>
+<pre><code class="lang-csharp">WindowsDriver windowsApp = AppManager.WindowsApp;
+AndroidDriver androidApp = AppManager.AndroidApp;
+IOSDriver iosApp = AppManager.IOSApp;
+WebDriver webApp = AppManager.WebApp;
+</code></pre>
+<h2 id="stopping-the-app">Stopping the app</h2>
+<p>When your test completes, stop the driver to close the application and clean up resources:</p>
+<pre><code class="lang-csharp">// Stop the current test's driver
+AppManager.StopApp();
+
+// Stop a specific driver
+AppManager.StopApp(app);
+
+// Stop all drivers (useful in global teardown)
+AppManager.StopApps();
+</code></pre>
+<p><code>StopApp()</code> is idempotent. Calling it multiple times for the same driver is safe. The method catches exceptions during <code>Quit()</code> to prevent teardown failures from masking real test failures.</p>
+<p>For Appium-based tests, you can also stop the Appium server:</p>
+<pre><code class="lang-csharp">AppManager.StopApp(stopServer: true);
+</code></pre>
+<h2 id="parallel-test-execution">Parallel test execution</h2>
+<p><code>AppManager</code> is designed for parallel testing. Each call to <code>StartApp()</code> creates a new driver instance and registers it in the <code>StartedApps</code> collection (a <code>ConcurrentDictionary</code>). The <code>App</code> property uses <code>AsyncLocal&lt;WebDriver&gt;</code> to isolate the driver per execution context.</p>
+<pre><code class="lang-csharp">// Each parallel test gets its own driver
+[Test]
+public void TestA()
+{
+    var app = AppManager.StartApp(options); // Creates driver A
+    // AppManager.App returns driver A in this context
+}
+
+[Test]
+public void TestB()
+{
+    var app = AppManager.StartApp(options); // Creates driver B
+    // AppManager.App returns driver B in this context
+}
+</code></pre>
+<h2 id="best-practices">Best practices</h2>
+<ul>
+<li><strong>Use <code>LegerityTestClass</code> instead of calling <code>AppManager</code> directly.</strong> The test base class wraps the start/stop lifecycle in test setup and teardown, so you don't need to manage it manually. See <a class="xref" href="test-classes.html">Test classes</a>.</li>
+<li><strong>Set <code>ImplicitWait</code> to a sensible default.</strong> A value of 2-5 seconds handles most network and rendering delays without making tests slow. Increase it for applications with heavy loading times.</li>
+<li><strong>Use <code>waitUntil</code> for applications with splash screens.</strong> This is more reliable than adding arbitrary <code>Thread.Sleep()</code> calls.</li>
+<li><strong>Always call <code>StopApp()</code> in teardown.</strong> Leaked driver processes consume system resources and can cause subsequent tests to fail.</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/MADE-Apps/legerity/blob/main/docs/articles/core/app-manager.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright (c) MADE Apps
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

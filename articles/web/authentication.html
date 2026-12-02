@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Web - Authentication | Legerity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Web - Authentication | Legerity ">
+      
+      
+      <link rel="icon" href="../../images/Logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/MADE-Apps/legerity/blob/main/docs/articles/web/authentication.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/Logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="web-authentication">
+<h1 id="web-authentication">Web authentication</h1>
+
+<p><code>Legerity.Web.Authentication</code> provides pre-built page objects for common third-party login flows. If your application delegates authentication to Azure AD, Google, or Facebook, these page objects handle the login interaction so your tests can get past the authentication wall without writing boilerplate login code for each provider.</p>
+<pre><code class="lang-powershell">dotnet add package Legerity.Web.Authentication
+</code></pre>
+<h2 id="azure-ad-login">Azure AD login</h2>
+<p><a class="xref" href="../../api/Legerity.Web.Authentication.Pages.AzureAdLoginPage.html"><code>AzureAdLoginPage</code></a> handles the Microsoft identity platform login flow:</p>
+<pre><code class="lang-csharp">public class LoginTests : BaseTestClass
+{
+    [SetUp]
+    public void SetUp() =&gt; StartApp();
+
+    [TearDown]
+    public void TearDown() =&gt; StopApp();
+
+    [Test]
+    public void ShouldLoginWithAzureAd()
+    {
+        // Navigate to your app's login page which redirects to Azure AD
+        var loginPage = new AzureAdLoginPage();
+        loginPage.Login(&quot;user@contoso.com&quot;, &quot;password&quot;);
+
+        // After login, you're redirected back to your app
+        var dashboard = new DashboardPage();
+        dashboard.VerifyPageShown();
+    }
+}
+</code></pre>
+<h2 id="google-login">Google login</h2>
+<p><a class="xref" href="../../api/Legerity.Web.Authentication.Pages.GoogleLoginPage.html"><code>GoogleLoginPage</code></a> handles the Google OAuth flow:</p>
+<pre><code class="lang-csharp">var googleLogin = new GoogleLoginPage();
+googleLogin.Login(&quot;user@gmail.com&quot;, &quot;password&quot;);
+</code></pre>
+<h2 id="facebook-login">Facebook login</h2>
+<p><a class="xref" href="../../api/Legerity.Web.Authentication.Pages.FacebookLoginPage.html"><code>FacebookLoginPage</code></a> handles the Facebook OAuth flow:</p>
+<pre><code class="lang-csharp">var fbLogin = new FacebookLoginPage();
+fbLogin.Login(&quot;user@example.com&quot;, &quot;password&quot;);
+</code></pre>
+<h2 id="using-in-your-page-objects">Using in your page objects</h2>
+<p>A common pattern is to incorporate the authentication page into your own page object's login flow:</p>
+<pre><code class="lang-csharp">public class MyAppLoginPage : BasePage
+{
+    protected override By Trait =&gt; By.Id(&quot;loginWithAzureAd&quot;);
+
+    public DashboardPage LoginWithAzureAd(string email, string password)
+    {
+        App.FindElement(By.Id(&quot;loginWithAzureAd&quot;)).Click();
+
+        var azureAdPage = new AzureAdLoginPage();
+        azureAdPage.Login(email, password);
+
+        return new DashboardPage();
+    }
+}
+</code></pre>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>These page objects are built against the standard login flows at the time of release. Provider UI changes may require updates.</li>
+<li>Multi-factor authentication (MFA) prompts are not handled. For MFA-protected accounts in test environments, configure the identity provider to exempt test accounts or use app passwords.</li>
+<li>OAuth consent screens are not handled. Ensure test accounts have pre-consented to the required permissions.</li>
+</ul>
+<h2 id="best-practices">Best practices</h2>
+<ul>
+<li><strong>Use dedicated test accounts.</strong> Don't use real user credentials in automated tests. Create test accounts with pre-consented permissions and disabled MFA.</li>
+<li><strong>Store credentials securely.</strong> Use environment variables, user secrets, or a test configuration file that's excluded from source control. Never hardcode credentials in test code.</li>
+<li><strong>Handle redirect timing.</strong> OAuth flows involve multiple redirects. Use appropriate <code>ImplicitWait</code> and <code>WaitTimeout</code> values to account for network latency.</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/MADE-Apps/legerity/blob/main/docs/articles/web/authentication.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright (c) MADE Apps
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

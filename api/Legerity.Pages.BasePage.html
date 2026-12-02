@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class BasePage | Legerity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class BasePage | Legerity ">
+      
+      <meta name="description" content="Defines a base page for creating tests following the page object pattern.">
+      <link rel="icon" href="../images/Logo.png">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/MADE-Apps/legerity/new/main/apiSpec/new?filename=Legerity_Pages_BasePage.md&amp;value=---%0Auid%3A%20Legerity.Pages.BasePage%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../images/Logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Legerity.Pages.BasePage">
+
+
+
+  <h1 id="Legerity_Pages_BasePage" data-uid="Legerity.Pages.BasePage" class="text-break">
+Class BasePage  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Pages/BasePage.cs/#L17"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="Legerity.html">Legerity</a>.<a class="xref" href="Legerity.Pages.html">Pages</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Legerity.Core.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Defines a base page for creating tests following the page object pattern.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public abstract class BasePage</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">BasePage</span></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist derived">
+    <dt>Derived</dt>
+    <dd>
+      <div><a class="xref" href="Legerity.Web.Authentication.Pages.AzureAdLoginPage.html">AzureAdLoginPage</a></div>
+      <div><a class="xref" href="Legerity.Web.Authentication.Pages.FacebookLoginPage.html">FacebookLoginPage</a></div>
+      <div><a class="xref" href="Legerity.Web.Authentication.Pages.GoogleLoginPage.html">GoogleLoginPage</a></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+  <dl class="typelist extensionMethods">
+    <dt>Extension Methods</dt>
+    <dd>
+  <div>
+      <a class="xref" href="Legerity.Extensions.PageExtensions.html#Legerity_Extensions_PageExtensions_TryWaitUntil__1___0_System_Func___0_System_Boolean__System_Nullable_System_TimeSpan__System_Int32_System_Action_System_Exception__">PageExtensions.TryWaitUntil&lt;TPage&gt;(TPage, Func&lt;TPage, bool&gt;, TimeSpan?, int, Action&lt;Exception&gt;)</a>
+  </div>
+  <div>
+      <a class="xref" href="Legerity.Extensions.PageExtensions.html#Legerity_Extensions_PageExtensions_WaitUntil__2___0_System_Func___0___1__System_Nullable_System_TimeSpan__System_Int32_">PageExtensions.WaitUntil&lt;TPage, TResult&gt;(TPage, Func&lt;TPage, TResult&gt;, TimeSpan?, int)</a>
+  </div>
+  </dd></dl>
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="Legerity_Pages_BasePage__ctor_" data-uid="Legerity.Pages.BasePage.#ctor*"></a>
+
+  <h3 id="Legerity_Pages_BasePage__ctor" data-uid="Legerity.Pages.BasePage.#ctor">
+  BasePage()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Pages/BasePage.cs/#L25"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Initializes a new instance of the <a class="xref" href="Legerity.Pages.BasePage.html">BasePage</a> class using the <a class="xref" href="Legerity.AppManager.html#Legerity_AppManager_App">App</a> instance that verifies the page has loaded within 2 seconds.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected BasePage()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Legerity.Exceptions.DriverNotInitializedException.html">DriverNotInitializedException</a></dt>
+    <dd><p>Thrown when AppManager.StartApp() has not been called.</p>
+</dd>
+    <dt><a class="xref" href="Legerity.Exceptions.PageNotShownException.html">PageNotShownException</a></dt>
+    <dd><p>Thrown when the page is not shown in 2 seconds.</p>
+</dd>
+    <dt><span class="xref">NoSuchElementException</span></dt>
+    <dd><p>Thrown when no element matches the expected locator.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Legerity_Pages_BasePage__ctor_" data-uid="Legerity.Pages.BasePage.#ctor*"></a>
+
+  <h3 id="Legerity_Pages_BasePage__ctor_OpenQA_Selenium_WebDriver_" data-uid="Legerity.Pages.BasePage.#ctor(OpenQA.Selenium.WebDriver)">
+  BasePage(WebDriver)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Pages/BasePage.cs/#L39"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Initializes a new instance of the <a class="xref" href="Legerity.Pages.BasePage.html">BasePage</a> class using a <span class="xref">OpenQA.Selenium.WebDriver</span> instance that verifies the page has loaded within 2 seconds.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected BasePage(WebDriver app)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>app</code> <span class="xref">WebDriver</span></dt>
+    <dd><p>The instance of the started application driver that will be used to drive the page interaction.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Legerity.Exceptions.DriverNotInitializedException.html">DriverNotInitializedException</a></dt>
+    <dd><p>Thrown when AppManager.StartApp() has not been called.</p>
+</dd>
+    <dt><a class="xref" href="Legerity.Exceptions.PageNotShownException.html">PageNotShownException</a></dt>
+    <dd><p>Thrown when the page is not shown in 2 seconds.</p>
+</dd>
+    <dt><span class="xref">NoSuchElementException</span></dt>
+    <dd><p>Thrown when no element matches the expected locator.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Legerity_Pages_BasePage__ctor_" data-uid="Legerity.Pages.BasePage.#ctor*"></a>
+
+  <h3 id="Legerity_Pages_BasePage__ctor_OpenQA_Selenium_WebDriver_System_Nullable_System_TimeSpan__" data-uid="Legerity.Pages.BasePage.#ctor(OpenQA.Selenium.WebDriver,System.Nullable{System.TimeSpan})">
+  BasePage(WebDriver, TimeSpan?)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Pages/BasePage.cs/#L70"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Initializes a new instance of the <a class="xref" href="Legerity.Pages.BasePage.html">BasePage</a> class using a <span class="xref">OpenQA.Selenium.WebDriver</span> instance that verifies the page has loaded within the given timeout.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected BasePage(WebDriver app, TimeSpan? traitTimeout)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>app</code> <span class="xref">WebDriver</span></dt>
+    <dd><p>The instance of the started application driver that will be used to drive the page interaction.</p>
+</dd>
+    <dt><code>traitTimeout</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a>?</dt>
+    <dd><p>The amount of time the driver should wait when searching for the <a class="xref" href="Legerity.Pages.BasePage.html#Legerity_Pages_BasePage_Trait">Trait</a> if it is not immediately present.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Legerity.Exceptions.DriverNotInitializedException.html">DriverNotInitializedException</a></dt>
+    <dd><p>Thrown when AppManager.StartApp() has not been called.</p>
+</dd>
+    <dt><a class="xref" href="Legerity.Exceptions.PageNotShownException.html">PageNotShownException</a></dt>
+    <dd><p>Thrown when the page is not shown in the given timeout.</p>
+</dd>
+    <dt><span class="xref">NoSuchElementException</span></dt>
+    <dd><p>Thrown when no element matches the expected locator.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Legerity_Pages_BasePage__ctor_" data-uid="Legerity.Pages.BasePage.#ctor*"></a>
+
+  <h3 id="Legerity_Pages_BasePage__ctor_System_Nullable_System_TimeSpan__" data-uid="Legerity.Pages.BasePage.#ctor(System.Nullable{System.TimeSpan})">
+  BasePage(TimeSpan?)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Pages/BasePage.cs/#L53"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Initializes a new instance of the <a class="xref" href="Legerity.Pages.BasePage.html">BasePage</a> class using the <a class="xref" href="Legerity.AppManager.html#Legerity_AppManager_App">App</a> instance that verifies the page has loaded within the given timeout.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected BasePage(TimeSpan? traitTimeout)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>traitTimeout</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a>?</dt>
+    <dd><p>The amount of time the driver should wait when searching for the <a class="xref" href="Legerity.Pages.BasePage.html#Legerity_Pages_BasePage_Trait">Trait</a> if it is not immediately present.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Legerity.Exceptions.DriverNotInitializedException.html">DriverNotInitializedException</a></dt>
+    <dd><p>Thrown when AppManager.StartApp() has not been called.</p>
+</dd>
+    <dt><a class="xref" href="Legerity.Exceptions.PageNotShownException.html">PageNotShownException</a></dt>
+    <dd><p>Thrown when the page is not shown in the given timeout.</p>
+</dd>
+    <dt><span class="xref">NoSuchElementException</span></dt>
+    <dd><p>Thrown when no element matches the expected locator.</p>
+</dd>
+  </dl>
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="Legerity_Pages_BasePage_AndroidApp_" data-uid="Legerity.Pages.BasePage.AndroidApp*"></a>
+
+  <h3 id="Legerity_Pages_BasePage_AndroidApp" data-uid="Legerity.Pages.BasePage.AndroidApp">
+  AndroidApp
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Pages/BasePage.cs/#L101"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the instance of the started Android application.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected AndroidDriver AndroidApp { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">AndroidDriver</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Legerity_Pages_BasePage_App_" data-uid="Legerity.Pages.BasePage.App*"></a>
+
+  <h3 id="Legerity_Pages_BasePage_App" data-uid="Legerity.Pages.BasePage.App">
+  App
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Pages/BasePage.cs/#L86"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the instance of the started application.</p>
+<p>
+The <a class="xref" href="Legerity.Pages.BasePage.html#Legerity_Pages_BasePage_App">App</a> instance serves as base for the drivers and can be referenced for basic Selenium functions.
+</p>
+<p>
+This could be a <span class="xref">OpenQA.Selenium.Appium.Windows.WindowsDriver</span>, <span class="xref">OpenQA.Selenium.Appium.Android.AndroidDriver</span>, <span class="xref">OpenQA.Selenium.Appium.iOS.IOSDriver</span>, or web driver.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public WebDriver App { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">WebDriver</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Legerity_Pages_BasePage_IOSApp_" data-uid="Legerity.Pages.BasePage.IOSApp*"></a>
+
+  <h3 id="Legerity_Pages_BasePage_IOSApp" data-uid="Legerity.Pages.BasePage.IOSApp">
+  IOSApp
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Pages/BasePage.cs/#L106"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the instance of the started iOS application.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected IOSDriver IOSApp { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">IOSDriver</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Legerity_Pages_BasePage_Trait_" data-uid="Legerity.Pages.BasePage.Trait*"></a>
+
+  <h3 id="Legerity_Pages_BasePage_Trait" data-uid="Legerity.Pages.BasePage.Trait">
+  Trait
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Pages/BasePage.cs/#L116"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets a given trait of the page to verify that the page is in view.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected abstract By Trait { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">By</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Legerity_Pages_BasePage_WaitTimeout_" data-uid="Legerity.Pages.BasePage.WaitTimeout*"></a>
+
+  <h3 id="Legerity_Pages_BasePage_WaitTimeout" data-uid="Legerity.Pages.BasePage.WaitTimeout">
+  WaitTimeout
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Pages/BasePage.cs/#L91"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the amount of time the driver should wait when searching for elements if they are not immediately present.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TimeSpan WaitTimeout { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Legerity_Pages_BasePage_WebApp_" data-uid="Legerity.Pages.BasePage.WebApp*"></a>
+
+  <h3 id="Legerity_Pages_BasePage_WebApp" data-uid="Legerity.Pages.BasePage.WebApp">
+  WebApp
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Pages/BasePage.cs/#L111"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the instance of the started web application.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected WebDriver WebApp { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">WebDriver</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="Legerity_Pages_BasePage_WindowsApp_" data-uid="Legerity.Pages.BasePage.WindowsApp*"></a>
+
+  <h3 id="Legerity_Pages_BasePage_WindowsApp" data-uid="Legerity.Pages.BasePage.WindowsApp">
+  WindowsApp
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Pages/BasePage.cs/#L96"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the instance of the started Windows application.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected WindowsDriver WindowsApp { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><span class="xref">WindowsDriver</span></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Legerity_Pages_BasePage_FindElement_" data-uid="Legerity.Pages.BasePage.FindElement*"></a>
+
+  <h3 id="Legerity_Pages_BasePage_FindElement_OpenQA_Selenium_By_" data-uid="Legerity.Pages.BasePage.FindElement(OpenQA.Selenium.By)">
+  FindElement(By)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Pages/BasePage.cs/#L124"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Finds the first element in the page that matches the <span class="xref">OpenQA.Selenium.By</span> locator.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public WebElement FindElement(By locator)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>locator</code> <span class="xref">By</span></dt>
+    <dd><p>The locator to find the element.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">WebElement</span></dt>
+    <dd><p>A <span class="xref">OpenQA.Selenium.WebElement</span>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">NoSuchElementException</span></dt>
+    <dd><p>Thrown when no element matches the expected locator.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Legerity_Pages_BasePage_FindElementById_" data-uid="Legerity.Pages.BasePage.FindElementById*"></a>
+
+  <h3 id="Legerity_Pages_BasePage_FindElementById_System_String_" data-uid="Legerity.Pages.BasePage.FindElementById(System.String)">
+  FindElementById(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Pages/BasePage.cs/#L166"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Finds the first element in the page that matches the specified ID.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public WebElement FindElementById(string id)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The ID of the element.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">WebElement</span></dt>
+    <dd><p>A <span class="xref">OpenQA.Selenium.WebElement</span>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">NoSuchElementException</span></dt>
+    <dd><p>Thrown when no element matches the expected locator.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Legerity_Pages_BasePage_FindElementByName_" data-uid="Legerity.Pages.BasePage.FindElementByName*"></a>
+
+  <h3 id="Legerity_Pages_BasePage_FindElementByName_System_String_" data-uid="Legerity.Pages.BasePage.FindElementByName(System.String)">
+  FindElementByName(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Pages/BasePage.cs/#L177"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Finds the first of element in the page that matches the specified name.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public WebElement FindElementByName(string name)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The name of the element.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">WebElement</span></dt>
+    <dd><p>A <span class="xref">OpenQA.Selenium.WebElement</span>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">NoSuchElementException</span></dt>
+    <dd><p>Thrown when no element matches the expected locator.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Legerity_Pages_BasePage_FindElementByXPath_" data-uid="Legerity.Pages.BasePage.FindElementByXPath*"></a>
+
+  <h3 id="Legerity_Pages_BasePage_FindElementByXPath_System_String_" data-uid="Legerity.Pages.BasePage.FindElementByXPath(System.String)">
+  FindElementByXPath(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Pages/BasePage.cs/#L145"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Finds the first element in the page that matches the specified XPath.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public WebElement FindElementByXPath(string xpath)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>xpath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The XPath to find the element.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">WebElement</span></dt>
+    <dd><p>A <span class="xref">OpenQA.Selenium.WebElement</span>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><span class="xref">NoSuchElementException</span></dt>
+    <dd><p>Thrown when no element matches the expected locator.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Legerity_Pages_BasePage_FindElements_" data-uid="Legerity.Pages.BasePage.FindElements*"></a>
+
+  <h3 id="Legerity_Pages_BasePage_FindElements_OpenQA_Selenium_By_" data-uid="Legerity.Pages.BasePage.FindElements(OpenQA.Selenium.By)">
+  FindElements(By)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Pages/BasePage.cs/#L134"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Finds all the elements in the page that matches the <span class="xref">OpenQA.Selenium.By</span> locator.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ReadOnlyCollection&lt;WebElement&gt; FindElements(By locator)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>locator</code> <span class="xref">By</span></dt>
+    <dd><p>The locator to find the elements.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.readonlycollection-1">ReadOnlyCollection</a>&lt;<span class="xref">WebElement</span>&gt;</dt>
+    <dd><p>A readonly collection of <span class="xref">OpenQA.Selenium.WebElement</span>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Legerity_Pages_BasePage_FindElementsByXPath_" data-uid="Legerity.Pages.BasePage.FindElementsByXPath*"></a>
+
+  <h3 id="Legerity_Pages_BasePage_FindElementsByXPath_System_String_" data-uid="Legerity.Pages.BasePage.FindElementsByXPath(System.String)">
+  FindElementsByXPath(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Pages/BasePage.cs/#L155"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Finds all the elements in the page that matches the specified XPath.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ReadOnlyCollection&lt;WebElement&gt; FindElementsByXPath(string xpath)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>xpath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The XPath to find the elements.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.readonlycollection-1">ReadOnlyCollection</a>&lt;<span class="xref">WebElement</span>&gt;</dt>
+    <dd><p>A readonly collection of <span class="xref">OpenQA.Selenium.WebElement</span>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="Legerity_Pages_BasePage_VerifyElementNotShown_" data-uid="Legerity.Pages.BasePage.VerifyElementNotShown*"></a>
+
+  <h3 id="Legerity_Pages_BasePage_VerifyElementNotShown_OpenQA_Selenium_By_" data-uid="Legerity.Pages.BasePage.VerifyElementNotShown(OpenQA.Selenium.By)">
+  VerifyElementNotShown(By)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Pages/BasePage.cs/#L283"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Determines whether the given element is not shown.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void VerifyElementNotShown(By locator)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>locator</code> <span class="xref">By</span></dt>
+    <dd><p>The locator for the element to locate.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Legerity.Exceptions.DriverNotInitializedException.html">DriverNotInitializedException</a></dt>
+    <dd><p>Thrown when AppManager.StartApp() has not been called.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Legerity_Pages_BasePage_VerifyElementShown_" data-uid="Legerity.Pages.BasePage.VerifyElementShown*"></a>
+
+  <h3 id="Legerity_Pages_BasePage_VerifyElementShown_OpenQA_Selenium_By_" data-uid="Legerity.Pages.BasePage.VerifyElementShown(OpenQA.Selenium.By)">
+  VerifyElementShown(By)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Pages/BasePage.cs/#L235"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Determines whether the given element is shown.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void VerifyElementShown(By locator)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>locator</code> <span class="xref">By</span></dt>
+    <dd><p>The locator for the element to find.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Legerity.Exceptions.DriverNotInitializedException.html">DriverNotInitializedException</a></dt>
+    <dd><p>Thrown when AppManager.StartApp() has not been called.</p>
+</dd>
+    <dt><a class="xref" href="Legerity.Exceptions.ElementNotShownException.html">ElementNotShownException</a></dt>
+    <dd><p>Thrown when the element is not shown.</p>
+</dd>
+    <dt><span class="xref">NoSuchElementException</span></dt>
+    <dd><p>Thrown when no element matches the expected locator.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Legerity_Pages_BasePage_VerifyElementShown_" data-uid="Legerity.Pages.BasePage.VerifyElementShown*"></a>
+
+  <h3 id="Legerity_Pages_BasePage_VerifyElementShown_OpenQA_Selenium_By_System_Nullable_System_TimeSpan__" data-uid="Legerity.Pages.BasePage.VerifyElementShown(OpenQA.Selenium.By,System.Nullable{System.TimeSpan})">
+  VerifyElementShown(By, TimeSpan?)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Pages/BasePage.cs/#L252"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Determines whether the given element is shown with the specified timeout.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void VerifyElementShown(By locator, TimeSpan? timeout)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>locator</code> <span class="xref">By</span></dt>
+    <dd><p>The locator for the element to find.</p>
+</dd>
+    <dt><code>timeout</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a>?</dt>
+    <dd><p>The amount of time the driver should wait when searching for the <code class="paramref">locator</code> element if it is not immediately present.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Legerity.Exceptions.DriverNotInitializedException.html">DriverNotInitializedException</a></dt>
+    <dd><p>Thrown when AppManager.StartApp() has not been called.</p>
+</dd>
+    <dt><a class="xref" href="Legerity.Exceptions.ElementNotShownException.html">ElementNotShownException</a></dt>
+    <dd><p>Thrown when the element is not shown.</p>
+</dd>
+    <dt><span class="xref">NoSuchElementException</span></dt>
+    <dd><p>Thrown when no element matches the expected locator.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Legerity_Pages_BasePage_VerifyPageShown_" data-uid="Legerity.Pages.BasePage.VerifyPageShown*"></a>
+
+  <h3 id="Legerity_Pages_BasePage_VerifyPageShown" data-uid="Legerity.Pages.BasePage.VerifyPageShown">
+  VerifyPageShown()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Pages/BasePage.cs/#L188"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Determines whether the current page is shown immediately.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void VerifyPageShown()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Legerity.Exceptions.DriverNotInitializedException.html">DriverNotInitializedException</a></dt>
+    <dd><p>Thrown when AppManager.StartApp() has not been called.</p>
+</dd>
+    <dt><a class="xref" href="Legerity.Exceptions.PageNotShownException.html">PageNotShownException</a></dt>
+    <dd><p>Thrown when the page is not shown.</p>
+</dd>
+    <dt><span class="xref">NoSuchElementException</span></dt>
+    <dd><p>Thrown when no element matches the expected locator.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Legerity_Pages_BasePage_VerifyPageShown_" data-uid="Legerity.Pages.BasePage.VerifyPageShown*"></a>
+
+  <h3 id="Legerity_Pages_BasePage_VerifyPageShown_System_Nullable_System_TimeSpan__" data-uid="Legerity.Pages.BasePage.VerifyPageShown(System.Nullable{System.TimeSpan})">
+  VerifyPageShown(TimeSpan?)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Pages/BasePage.cs/#L202"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Determines whether the current page is shown with the specified timeout.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void VerifyPageShown(TimeSpan? timeout)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>timeout</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a>?</dt>
+    <dd><p>The amount of time the driver should wait when searching for the <a class="xref" href="Legerity.Pages.BasePage.html#Legerity_Pages_BasePage_Trait">Trait</a> if it is not immediately present.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="Legerity.Exceptions.DriverNotInitializedException.html">DriverNotInitializedException</a></dt>
+    <dd><p>Thrown when AppManager.StartApp() has not been called.</p>
+</dd>
+    <dt><a class="xref" href="Legerity.Exceptions.PageNotShownException.html">PageNotShownException</a></dt>
+    <dd><p>Thrown when the page is not shown.</p>
+</dd>
+    <dt><span class="xref">NoSuchElementException</span></dt>
+    <dd><p>Thrown when no element matches the expected locator.</p>
+</dd>
+  </dl>
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/MADE-Apps/legerity/blob/main/src/Legerity.Core/Pages/BasePage.cs/#L17" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright (c) MADE Apps
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

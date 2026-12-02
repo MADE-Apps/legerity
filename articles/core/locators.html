@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Locators | Legerity </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Locators | Legerity ">
+      
+      
+      <link rel="icon" href="../../images/Logo.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/MADE-Apps/legerity/blob/main/docs/articles/core/locators.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/Logo.png" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="core-locators">
+<h1 id="locators">Locators</h1>
+
+<p>Locators are how you find elements in your application's UI tree. Selenium provides the standard set (<code>By.Id</code>, <code>By.ClassName</code>, <code>By.XPath</code>, <code>By.CssSelector</code>, etc.), and Legerity extends these with additional locator types and a fluent chaining API that makes complex queries readable.</p>
+<h2 id="standard-selenium-locators">Standard Selenium locators</h2>
+<p>These work everywhere and are your starting point:</p>
+<pre><code class="lang-csharp">app.FindElement(By.Id(&quot;submitButton&quot;));
+app.FindElement(By.ClassName(&quot;menu-item&quot;));
+app.FindElement(By.TagName(&quot;button&quot;));
+app.FindElement(By.CssSelector(&quot;input[type='email']&quot;));
+app.FindElement(By.XPath(&quot;//div[@role='dialog']//button&quot;));
+app.FindElement(By.Name(&quot;username&quot;));
+</code></pre>
+<h2 id="byextras-cross-platform-locators">ByExtras: cross-platform locators</h2>
+<p><a class="xref" href="../../api/Legerity.ByExtras.html"><code>ByExtras</code></a> provides locators that work across all platforms:</p>
+<h3 id="text-matching">Text matching</h3>
+<p>Find elements by their visible text content:</p>
+<pre><code class="lang-csharp">// Exact text match
+var heading = app.FindElement(ByExtras.Text(&quot;Welcome back&quot;));
+
+// Partial text match
+var link = app.FindElement(ByExtras.PartialText(&quot;Learn more&quot;));
+</code></pre>
+<div class="NOTE">
+<h5>Note</h5>
+<p>Text-based locators search all elements on the page. If multiple elements share the same text, you may get unexpected results. Combine with other locators for precision.</p>
+</div>
+<h2 id="byall-intersection-matching">ByAll: intersection matching</h2>
+<p><a class="xref" href="../../api/Legerity.ByAll.html"><code>ByAll</code></a> finds elements that match <strong>all</strong> of the provided locators. This is useful when a single locator isn't specific enough:</p>
+<pre><code class="lang-csharp">// Find a button that has the text &quot;Submit&quot;
+var submit = app.FindElement(new ByAll(By.TagName(&quot;button&quot;), ByExtras.Text(&quot;Submit&quot;)));
+
+// Find an input with a specific class
+var emailInput = app.FindElement(new ByAll(By.TagName(&quot;input&quot;), By.ClassName(&quot;email-field&quot;)));
+</code></pre>
+<p><code>ByAll</code> finds all elements matching the first locator, then filters to only those that also match every subsequent locator. The result is the intersection.</p>
+<h2 id="bynested-sequential-nesting">ByNested: sequential nesting</h2>
+<p><a class="xref" href="../../api/Legerity.ByNested.html"><code>ByNested</code></a> finds elements by navigating a sequence of parent-child relationships:</p>
+<pre><code class="lang-csharp">// Find a button inside a form inside a specific container
+var button = app.FindElement(new ByNested(
+    By.Id(&quot;PersonContainer&quot;),
+    By.TagName(&quot;form&quot;),
+    By.TagName(&quot;button&quot;)));
+</code></pre>
+<p>Each locator in the sequence scopes the search to children of the previous match. The nesting doesn't need to be direct; intermediate elements are fine. You could also find the same button with:</p>
+<pre><code class="lang-csharp">var button = app.FindElement(new ByNested(By.Id(&quot;PersonContainer&quot;), By.TagName(&quot;button&quot;)));
+</code></pre>
+<h2 id="fluent-chaining-api">Fluent chaining API</h2>
+<p>The fluent API is the recommended way to compose locator queries in v1.0. It provides extension methods on <code>By</code> that read naturally and eliminate the need to construct <code>ByAll</code> and <code>ByNested</code> instances manually.</p>
+<h3 id="simple-shortcuts">Simple shortcuts</h3>
+<p>These extend any <code>By</code> locator with filtering and scoping:</p>
+<pre><code class="lang-csharp">// Filter by text (equivalent to ByAll with ByExtras.Text)
+app.FindElement(By.TagName(&quot;button&quot;).WithText(&quot;Accept&quot;));
+app.FindElement(By.TagName(&quot;span&quot;).WithPartialText(&quot;error&quot;));
+
+// Filter by attribute
+app.FindElement(By.TagName(&quot;input&quot;).WithAttribute(&quot;type&quot;, &quot;email&quot;));
+app.FindElement(By.ClassName(&quot;card&quot;).WithPartialAttribute(&quot;data-id&quot;, &quot;user-&quot;));
+
+// Combine locators (equivalent to ByAll)
+app.FindElement(By.TagName(&quot;button&quot;).And(By.ClassName(&quot;primary&quot;)));
+
+// Scope into children (equivalent to ByNested)
+app.FindElements(By.Id(&quot;results&quot;).ThenFind(By.ClassName(&quot;result-item&quot;)));
+</code></pre>
+<h3 id="builder-api">Builder API</h3>
+<p>For complex queries with multiple constraints, the builder API provides a structured approach:</p>
+<p><strong>Same-element constraints</strong> with <code>.That()</code>:</p>
+<pre><code class="lang-csharp">// Find an input that is both type=&quot;email&quot; and required
+app.FindElement(By.TagName(&quot;input&quot;)
+    .That(by =&gt; by
+        .HasAttribute(&quot;type&quot;, &quot;email&quot;)
+        .HasAttribute(&quot;required&quot;, &quot;true&quot;)));
+</code></pre>
+<p><strong>Scoped child search</strong> with <code>.ThenFind()</code>:</p>
+<pre><code class="lang-csharp">// Find radio inputs inside a form
+app.FindElements(By.TagName(&quot;form&quot;)
+    .ThenFind(by =&gt; by
+        .TagName(&quot;input&quot;)
+        .HasAttribute(&quot;type&quot;, &quot;radio&quot;)));
+</code></pre>
+<p>Builder methods available inside <code>.That()</code> and <code>.ThenFind()</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.TagName(tag)</code></td>
+<td>Match by HTML/UI tag name.</td>
+</tr>
+<tr>
+<td><code>.Id(id)</code></td>
+<td>Match by element ID.</td>
+</tr>
+<tr>
+<td><code>.ClassName(name)</code></td>
+<td>Match by CSS class or UI class name.</td>
+</tr>
+<tr>
+<td><code>.CssSelector(selector)</code></td>
+<td>Match by CSS selector.</td>
+</tr>
+<tr>
+<td><code>.XPath(xpath)</code></td>
+<td>Match by XPath expression.</td>
+</tr>
+<tr>
+<td><code>.Name(name)</code></td>
+<td>Match by name attribute.</td>
+</tr>
+<tr>
+<td><code>.HasText(text)</code></td>
+<td>Filter by exact text content.</td>
+</tr>
+<tr>
+<td><code>.HasPartialText(text)</code></td>
+<td>Filter by partial text content.</td>
+</tr>
+<tr>
+<td><code>.HasAttribute(name, value)</code></td>
+<td>Filter by exact attribute value.</td>
+</tr>
+<tr>
+<td><code>.HasPartialAttribute(name, value)</code></td>
+<td>Filter by partial attribute value.</td>
+</tr>
+<tr>
+<td><code>.Matching(By)</code></td>
+<td>Filter by an arbitrary <code>By</code> locator.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="comparison-with-manual-construction">Comparison with manual construction</h3>
+<p>The fluent API is syntactic sugar over <code>ByAll</code> and <code>ByNested</code>. These are equivalent:</p>
+<pre><code class="lang-csharp">// Manual construction
+page.FindElement(new ByAll(By.TagName(&quot;button&quot;), ByExtras.Text(&quot;Accept&quot;)));
+page.FindElements(new ByNested(By.TagName(&quot;form&quot;), By.XPath(&quot;.//input[@type='radio']&quot;)));
+
+// Fluent shortcuts
+page.FindElement(By.TagName(&quot;button&quot;).WithText(&quot;Accept&quot;));
+page.FindElements(By.TagName(&quot;form&quot;).ThenFind(By.XPath(&quot;.//input[@type='radio']&quot;)));
+
+// Fluent builder
+page.FindElement(By.TagName(&quot;form&quot;)
+    .ThenFind(by =&gt; by.TagName(&quot;input&quot;).HasAttribute(&quot;type&quot;, &quot;radio&quot;)));
+</code></pre>
+<p>Use whichever style is clearest for your query. The fluent API shines for multi-constraint queries that would be verbose with manual construction.</p>
+<p>Use <code>.//</code> for descendant XPath within a parent element. Legerity passes caller-supplied XPath through; a leading <code>//</code> is document-wide in Selenium and is not constrained by <code>ThenFind</code>.</p>
+<h2 id="platform-specific-locators">Platform-specific locators</h2>
+<p>Each platform package adds locators for platform-native identification strategies.</p>
+<h3 id="windows">Windows</h3>
+<p><a class="xref" href="../../api/Legerity.Windows.WindowsByExtras.html"><code>WindowsByExtras</code></a> provides:</p>
+<pre><code class="lang-csharp">// Find by AutomationId (the primary Windows element identifier)
+app.FindElement(WindowsByExtras.AutomationId(&quot;SubmitButton&quot;));
+</code></pre>
+<p>Fluent extensions:</p>
+<pre><code class="lang-csharp">app.FindElement(By.ClassName(&quot;Button&quot;).WithAutomationId(&quot;Submit&quot;));
+app.FindElement(By.Id(&quot;form&quot;).ThenFindByAutomationId(&quot;SubmitButton&quot;));
+app.FindElement(By.TagName(&quot;input&quot;).That(by =&gt; by.HasAutomationId(&quot;EmailField&quot;)));
+</code></pre>
+<h3 id="android">Android</h3>
+<p><a class="xref" href="../../api/Legerity.Android.AndroidByExtras.html"><code>AndroidByExtras</code></a> provides:</p>
+<pre><code class="lang-csharp">// Find by content description (accessibility label)
+app.FindElement(AndroidByExtras.ContentDescription(&quot;Submit button&quot;));
+app.FindElement(AndroidByExtras.PartialContentDescription(&quot;Submit&quot;));
+</code></pre>
+<p>Fluent extensions:</p>
+<pre><code class="lang-csharp">app.FindElement(By.ClassName(&quot;Button&quot;).WithContentDescription(&quot;Submit&quot;));
+app.FindElement(By.TagName(&quot;EditText&quot;)
+    .That(by =&gt; by.HasContentDescription(&quot;Email field&quot;)));
+</code></pre>
+<h3 id="ios">iOS</h3>
+<p><a class="xref" href="../../api/Legerity.IOS.IOSByExtras.html"><code>IOSByExtras</code></a> provides:</p>
+<pre><code class="lang-csharp">// Find by accessibility label
+app.FindElement(IOSByExtras.Label(&quot;Submit&quot;));
+app.FindElement(IOSByExtras.PartialLabel(&quot;Sub&quot;));
+
+// Find by value
+app.FindElement(IOSByExtras.Value(&quot;50&quot;));
+app.FindElement(IOSByExtras.PartialValue(&quot;%&quot;));
+</code></pre>
+<p>Fluent extensions:</p>
+<pre><code class="lang-csharp">app.FindElement(By.ClassName(&quot;XCUIElementTypeButton&quot;).WithLabel(&quot;Submit&quot;));
+app.FindElement(By.ClassName(&quot;XCUIElementTypeSlider&quot;)
+    .That(by =&gt; by.HasValue(&quot;75&quot;)));
+</code></pre>
+<h3 id="web">Web</h3>
+<p><a class="xref" href="../../api/Legerity.Web.WebByExtras.html"><code>WebByExtras</code></a> provides:</p>
+<pre><code class="lang-csharp">// Find input elements by type
+app.FindElement(WebByExtras.InputType(&quot;email&quot;));
+app.FindElement(WebByExtras.InputType(&quot;password&quot;));
+</code></pre>
+<p>Fluent extensions:</p>
+<pre><code class="lang-csharp">app.FindElement(By.TagName(&quot;form&quot;).ThenFindByInputType(&quot;email&quot;));
+app.FindElements(By.Id(&quot;dropdown&quot;).ThenFindOptions());
+app.FindElements(By.TagName(&quot;ul&quot;).ThenFindListItems());
+app.FindElements(By.TagName(&quot;table&quot;).ThenFindTableRows());
+</code></pre>
+<h2 id="best-practices">Best practices</h2>
+<ul>
+<li><strong>Prefer stable identifiers over positional locators.</strong> <code>By.Id</code>, <code>AutomationId</code>, and <code>data-testid</code> attributes are resilient to layout changes. XPath with positional indexes (<code>div[3]/span[2]</code>) breaks when the DOM structure changes.</li>
+<li><strong>Use the fluent API for multi-constraint queries.</strong> It's more readable than nested <code>ByAll</code>/<code>ByNested</code> constructors.</li>
+<li><strong>Scope searches with <code>ThenFind</code>.</strong> Instead of a global XPath, find the parent container first and then search within it. This is faster and less fragile.</li>
+<li><strong>Use platform-specific locators where available.</strong> <code>AutomationId</code> on Windows and <code>contentDescription</code> on Android are designed for test automation and are more reliable than generic locators.</li>
+<li><strong>Text-based locators are a last resort.</strong> They're fragile across locales and break when copy changes. Use them only when no structural identifier is available.</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/MADE-Apps/legerity/blob/main/docs/articles/core/locators.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright (c) MADE Apps
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
