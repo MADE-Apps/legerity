@@ -1,4 +1,4 @@
-name: Publish Windows Driver to winget
+name: Prepare Windows Driver winget manifests
 
 on:
   workflow_call:
@@ -21,9 +21,8 @@ permissions:
   contents: read
 
 jobs:
-  publish:
+  prepare:
     runs-on: windows-latest
-    environment: winget-release
     env:
       RELEASE_TAG: ${{ inputs.tag }}
 
@@ -38,13 +37,13 @@ jobs:
       shell: pwsh
       run: |
         if ($env:RELEASE_TAG -cnotmatch '^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$') {
-          throw 'winget publishing requires a stable vMAJOR.MINOR.PATCH tag.'
+          throw 'winget manifest generation requires a stable vMAJOR.MINOR.PATCH tag.'
         }
         $releaseJson = gh release view $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY --json isDraft,isPrerelease,tagName
         if ($LASTEXITCODE -ne 0) { throw 'Could not read the GitHub release.' }
         $release = $releaseJson | ConvertFrom-Json
         if ($release.isDraft -or $release.isPrerelease -or $release.tagName -cne $env:RELEASE_TAG) {
-          throw 'Only published stable releases can be submitted to winget.'
+          throw 'Only published stable releases can be used to prepare winget manifests.'
         }
         $version = $env:RELEASE_TAG.Substring(1)
         gh release download $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY --dir archives `
@@ -104,24 +103,3 @@ jobs:
         name: windows-driver-winget-${{ env.PACKAGE_VERSION }}
         path: manifests/**/*.yaml
         if-no-files-found: error
-
-    - name: Install manifest submission tool
-      shell: pwsh
-      run: |
-        Invoke-WebRequest https://github.com/microsoft/winget-create/releases/download/v1.12.8.0/wingetcreate.exe -OutFile "$env:RUNNER_TEMP/wingetcreate.exe"
-        $signature = Get-AuthenticodeSignature "$env:RUNNER_TEMP/wingetcreate.exe"
-        if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation,') {
-          throw 'wingetcreate must have a valid Microsoft Authenticode signature.'
-        }
-
-    - name: Submit to the winget community catalog
-      env:
-        WINGET_CREATE_GITHUB_TOKEN: ${{ secrets.WINGET_TOKEN }}
-      shell: pwsh
-      run: |
-        if ([string]::IsNullOrWhiteSpace($env:WINGET_CREATE_GITHUB_TOKEN)) {
-          throw 'Configure WINGET_TOKEN in the winget-release environment before publishing.'
-        }
-        & "$env:RUNNER_TEMP/wingetcreate.exe" submit --no-open `
-          --prtitle "New version: MADE-Apps.LegerityWindowsDriver version $env:PACKAGE_VERSION" $env:MANIFEST_DIRECTORY
-        if ($LASTEXITCODE -ne 0) { throw 'winget catalog submission failed.' }

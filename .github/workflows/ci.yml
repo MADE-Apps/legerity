@@ -180,9 +180,9 @@ jobs:
         fail_on_unmatched_files: true
 
   winget:
-    name: CI - Submit Windows driver to winget
+    name: CI - Prepare Windows driver winget manifests
     needs: [release-metadata, release]
-    if: needs.release-metadata.outputs.prerelease == 'false' && vars.WINGET_PUBLISH_ENABLED == 'true'
+    if: needs.release-metadata.outputs.prerelease == 'false'
     uses: ./.github/workflows/winget.yml
     with:
       tag: ${{ github.ref_name }}

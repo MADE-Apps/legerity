@@ -45,16 +45,18 @@ The changelog parser can be tested locally without a tag or any publishing crede
 
 ### Publishing the Windows Driver to winget
 
-The **Publish Windows Driver to winget** workflow generates multi-file manifests for `MADE-Apps.LegerityWindowsDriver` from the published x64 and ARM64 ZIPs, checks their root executable and SHA256 hashes, validates them with `winget validate`, smoke-tests portable installation, PATH discovery, server readiness and uninstallation on Windows x64, uploads the manifests as a workflow artifact, and opens a submission in `microsoft/winget-pkgs`. It uses portable installation, so no MSI or separate .NET runtime is required. Microsoft must approve and merge the submission before `winget install` can find the version.
+The **Prepare Windows Driver winget manifests** workflow generates multi-file manifests for `MADE-Apps.LegerityWindowsDriver` from the published x64 and ARM64 ZIPs, checks their root executable and SHA256 hashes, validates them with `winget validate`, smoke-tests portable installation, PATH discovery, server readiness and uninstallation on Windows x64, and uploads the manifests as a workflow artifact. It uses portable installation, so no MSI or separate .NET runtime is required.
 
-To enable publishing:
+Manifest preparation runs automatically after each stable GitHub release is published. For an existing release, run the workflow manually from `main` with its stable tag, such as `v1.0.0`. Preview releases are excluded. The workflow uses only the repository's built-in `GITHUB_TOKEN` to read release assets; no personal access token, protected environment or opt-in variable is needed. It never submits to an external repository.
 
-1. Create a `winget-release` GitHub environment with appropriate deployment protection rules.
-2. Add its `WINGET_TOKEN` secret: a maintainer's classic GitHub personal access token with `public_repo` access, authorized for any required SSO, able to fork `microsoft/winget-pkgs` and push to that fork. The repository's default `GITHUB_TOKEN` cannot submit to an external repository. The token is passed only through `WINGET_CREATE_GITHUB_TOKEN`, never as a command-line argument.
-3. Run the workflow manually from `main` with an existing stable release tag, such as `v1.0.0`, for the initial catalog submission. Review the external submission and wait for approval.
-4. Set the repository variable `WINGET_PUBLISH_ENABLED` to `true` to submit subsequent stable versions automatically after the GitHub release is published. Preview releases are never submitted. Submission failures do not undo an already-published GitHub or NuGet release.
+To submit a version manually using your own GitHub account:
 
-For a failed submission, download the manifest artifact and review the workflow logs before retrying the manual workflow with the same tag. Do not retry a successful submission: first check for an existing catalog version or open submission to avoid duplicates. No external submission runs on pull requests.
+1. Download and extract the `windows-driver-winget-{version}` artifact from the successful workflow run.
+2. Check `microsoft/winget-pkgs` for an existing catalog version or open submission to avoid duplicates.
+3. Fork `microsoft/winget-pkgs` and create a branch in your fork. Copy the three generated YAML files into `manifests/m/MADE-Apps/LegerityWindowsDriver/{version}/`.
+4. Commit the files and open a pull request targeting `microsoft/winget-pkgs`'s default branch, following its contribution guidelines. Resolve any validation feedback and wait for Microsoft to approve and merge the submission.
+
+Catalog approval is required before `winget install` can find the version. If manifest preparation fails, inspect the workflow logs and rerun it with the same tag after fixing the cause. This does not undo an already-published GitHub or NuGet release.
 
 Test manifest generation locally with `Invoke-Pester .\build\NewWindowsDriverWingetManifest.Tests.ps1` (PowerShell 7 with Pester 5). To generate manifests manually, download both release ZIPs to `archives` and run:
 
