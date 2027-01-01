@@ -13,6 +13,16 @@ A WebDriver server for Windows desktop UI testing with Legerity or Appium's `Win
 
 ## Installation
 
+Once the package is approved in the winget community catalog, install it with:
+
+```powershell
+winget install --id MADE-Apps.LegerityWindowsDriver --exact --source winget
+```
+
+winget selects the native x64 or ARM64 build and exposes `Legerity.WindowsDriver.exe` on your user `PATH`. Open a new terminal after installation. Upgrade with `winget upgrade --id MADE-Apps.LegerityWindowsDriver --exact --source winget` or uninstall with `winget uninstall --id MADE-Apps.LegerityWindowsDriver --exact`.
+
+### Manual download
+
 Download the latest release from [GitHub Releases](https://github.com/MADE-Apps/legerity/releases) for your platform:
 
 - **win-x64** - 64-bit Intel/AMD Windows

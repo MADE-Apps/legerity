@@ -42,3 +42,25 @@ Legerity releases are triggered by version tags such as `v1.0.0` or `v1.0.1-prev
 After CI validation and NuGet publishing succeed, the GitHub release includes the validated x64 and ARM64 Windows Driver ZIPs.
 
 The changelog parser can be tested locally without a tag or any publishing credentials: `Invoke-Pester .\build\GetReleaseMetadata.Tests.ps1` (PowerShell 7 with Pester 5).
+
+### Publishing the Windows Driver to winget
+
+The **Prepare Windows Driver winget manifests** workflow generates multi-file manifests for `MADE-Apps.LegerityWindowsDriver` from the published x64 and ARM64 ZIPs, checks their root executable and SHA256 hashes, validates them with `winget validate`, smoke-tests portable installation, PATH discovery, server readiness and uninstallation on Windows x64, and uploads the manifests as a workflow artifact. It uses portable installation, so no MSI or separate .NET runtime is required.
+
+Manifest preparation runs automatically after each stable GitHub release is published. For an existing release, run the workflow manually from `main` with its stable tag, such as `v1.0.0`. Preview releases are excluded. The workflow uses only the repository's built-in `GITHUB_TOKEN` to read release assets; no personal access token, protected environment or opt-in variable is needed. It never submits to an external repository.
+
+To submit a version manually using your own GitHub account:
+
+1. Download and extract the `windows-driver-winget-{version}` artifact from the successful workflow run.
+2. Check `microsoft/winget-pkgs` for an existing catalog version or open submission to avoid duplicates.
+3. Fork `microsoft/winget-pkgs` and create a branch in your fork. Copy the three generated YAML files into `manifests/m/MADE-Apps/LegerityWindowsDriver/{version}/`.
+4. Commit the files and open a pull request targeting `microsoft/winget-pkgs`'s default branch, following its contribution guidelines. Resolve any validation feedback and wait for Microsoft to approve and merge the submission.
+
+Catalog approval is required before `winget install` can find the version. If manifest preparation fails, inspect the workflow logs and rerun it with the same tag after fixing the cause. This does not undo an already-published GitHub or NuGet release.
+
+Test manifest generation locally with `Invoke-Pester .\build\NewWindowsDriverWingetManifest.Tests.ps1` (PowerShell 7 with Pester 5). To generate manifests manually, download both release ZIPs to `archives` and run:
+
+```powershell
+$manifest = ./build/NewWindowsDriverWingetManifest.ps1 -Version 1.0.0 -ArchiveDirectory archives -OutputDirectory manifests
+winget validate --manifest $manifest
+```
