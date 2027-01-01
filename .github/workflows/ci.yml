@@ -178,3 +178,11 @@ jobs:
           artifacts/Legerity.WindowsDriver-${{ needs.release-metadata.outputs.version }}-win-x64.zip
           artifacts/Legerity.WindowsDriver-${{ needs.release-metadata.outputs.version }}-win-arm64.zip
         fail_on_unmatched_files: true
+
+  winget:
+    name: CI - Submit Windows driver to winget
+    needs: [release-metadata, release]
+    if: needs.release-metadata.outputs.prerelease == 'false' && vars.WINGET_PUBLISH_ENABLED == 'true'
+    uses: ./.github/workflows/winget.yml
+    with:
+      tag: ${{ github.ref_name }}

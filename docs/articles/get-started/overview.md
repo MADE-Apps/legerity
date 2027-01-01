@@ -42,7 +42,7 @@ There are also three developer tools:
 |------|-------------|
 | `Legerity.Templates` | `dotnet new` project templates for scaffolding test projects on each platform. |
 | `Legerity.PageObjectGenerator` | CLI tool that generates page object classes from XAML and AXML layout files. |
-| `Legerity.WindowsDriver` | A W3C WebDriver server for Windows UI Automation. Distributed as a standalone executable via NuGet. |
+| `Legerity.WindowsDriver` | A W3C WebDriver server for Windows UI Automation. Distributed as standalone executables via GitHub Releases, with winget installation available after catalog approval. |
 
 ## Supported platforms
 

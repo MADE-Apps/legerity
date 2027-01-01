@@ -58,6 +58,29 @@ jobs:
         name: windows-driver
         path: publish/*.zip
 
+    - name: Test winget manifest generation
+      shell: pwsh
+      run: |
+        Install-Module Pester -RequiredVersion 5.7.1 -Force -Scope CurrentUser
+        Import-Module Pester -RequiredVersion 5.7.1 -Force
+        Invoke-Pester ./build/NewWindowsDriverWingetManifest.Tests.ps1 -CI
+
+    - name: Set up winget
+      shell: pwsh
+      run: |
+        Install-Module Microsoft.WinGet.Client -Force -Repository PSGallery -Scope CurrentUser
+        Import-Module Microsoft.WinGet.Client
+        Repair-WinGetPackageManager -AllUsers
+        winget --version
+        if ($LASTEXITCODE -ne 0) { throw 'winget setup failed.' }
+
+    - name: Generate and validate winget manifests
+      shell: pwsh
+      run: |
+        $manifest = ./build/NewWindowsDriverWingetManifest.ps1 -Version $env:BUILD_VERSION -ArchiveDirectory publish -OutputDirectory manifests
+        winget validate --manifest $manifest
+        if ($LASTEXITCODE -ne 0) { throw 'winget manifest validation failed.' }
+
   smoke:
     name: Windows Driver - Smoke (${{ matrix.rid }})
     needs: build

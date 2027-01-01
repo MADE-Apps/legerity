@@ -42,3 +42,23 @@ Legerity releases are triggered by version tags such as `v1.0.0` or `v1.0.1-prev
 After CI validation and NuGet publishing succeed, the GitHub release includes the validated x64 and ARM64 Windows Driver ZIPs.
 
 The changelog parser can be tested locally without a tag or any publishing credentials: `Invoke-Pester .\build\GetReleaseMetadata.Tests.ps1` (PowerShell 7 with Pester 5).
+
+### Publishing the Windows Driver to winget
+
+The **Publish Windows Driver to winget** workflow generates multi-file manifests for `MADE-Apps.LegerityWindowsDriver` from the published x64 and ARM64 ZIPs, checks their root executable and SHA256 hashes, validates them with `winget validate`, smoke-tests portable installation, PATH discovery, server readiness and uninstallation on Windows x64, uploads the manifests as a workflow artifact, and opens a submission in `microsoft/winget-pkgs`. It uses portable installation, so no MSI or separate .NET runtime is required. Microsoft must approve and merge the submission before `winget install` can find the version.
+
+To enable publishing:
+
+1. Create a `winget-release` GitHub environment with appropriate deployment protection rules.
+2. Add its `WINGET_TOKEN` secret: a maintainer's classic GitHub personal access token with `public_repo` access, authorized for any required SSO, able to fork `microsoft/winget-pkgs` and push to that fork. The repository's default `GITHUB_TOKEN` cannot submit to an external repository. The token is passed only through `WINGET_CREATE_GITHUB_TOKEN`, never as a command-line argument.
+3. Run the workflow manually from `main` with an existing stable release tag, such as `v1.0.0`, for the initial catalog submission. Review the external submission and wait for approval.
+4. Set the repository variable `WINGET_PUBLISH_ENABLED` to `true` to submit subsequent stable versions automatically after the GitHub release is published. Preview releases are never submitted. Submission failures do not undo an already-published GitHub or NuGet release.
+
+For a failed submission, download the manifest artifact and review the workflow logs before retrying the manual workflow with the same tag. Do not retry a successful submission: first check for an existing catalog version or open submission to avoid duplicates. No external submission runs on pull requests.
+
+Test manifest generation locally with `Invoke-Pester .\build\NewWindowsDriverWingetManifest.Tests.ps1` (PowerShell 7 with Pester 5). To generate manifests manually, download both release ZIPs to `archives` and run:
+
+```powershell
+$manifest = ./build/NewWindowsDriverWingetManifest.ps1 -Version 1.0.0 -ArchiveDirectory archives -OutputDirectory manifests
+winget validate --manifest $manifest
+```

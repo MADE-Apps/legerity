@@ -1,0 +1,127 @@
+name: Publish Windows Driver to winget
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing stable release tag (for example v1.0.0)
+        required: true
+        type: string
+
+concurrency:
+  group: winget-${{ inputs.tag }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    environment: winget-release
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+
+    - name: Download stable release archives
+      env:
+        GH_TOKEN: ${{ github.token }}
+      shell: pwsh
+      run: |
+        if ($env:RELEASE_TAG -cnotmatch '^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$') {
+          throw 'winget publishing requires a stable vMAJOR.MINOR.PATCH tag.'
+        }
+        $releaseJson = gh release view $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY --json isDraft,isPrerelease,tagName
+        if ($LASTEXITCODE -ne 0) { throw 'Could not read the GitHub release.' }
+        $release = $releaseJson | ConvertFrom-Json
+        if ($release.isDraft -or $release.isPrerelease -or $release.tagName -cne $env:RELEASE_TAG) {
+          throw 'Only published stable releases can be submitted to winget.'
+        }
+        $version = $env:RELEASE_TAG.Substring(1)
+        gh release download $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY --dir archives `
+          --pattern "Legerity.WindowsDriver-$version-win-x64.zip" `
+          --pattern "Legerity.WindowsDriver-$version-win-arm64.zip"
+        if ($LASTEXITCODE -ne 0) { throw 'Could not download both driver archives.' }
+        $manifest = ./build/NewWindowsDriverWingetManifest.ps1 -Version $version -ArchiveDirectory archives -OutputDirectory manifests
+        "MANIFEST_DIRECTORY=$manifest" >> $env:GITHUB_ENV
+        "PACKAGE_VERSION=$version" >> $env:GITHUB_ENV
+
+    - name: Set up winget
+      shell: pwsh
+      run: |
+        Install-Module Microsoft.WinGet.Client -Force -Repository PSGallery -Scope CurrentUser
+        Import-Module Microsoft.WinGet.Client
+        Repair-WinGetPackageManager -AllUsers
+        winget --version
+        if ($LASTEXITCODE -ne 0) { throw 'winget setup failed.' }
+
+    - name: Validate manifests
+      run: winget validate --manifest $env:MANIFEST_DIRECTORY
+
+    - name: Smoke test portable installation and PATH discovery
+      shell: pwsh
+      run: |
+        winget settings --enable LocalManifestFiles
+        if ($LASTEXITCODE -ne 0) { throw 'Could not enable local manifest installation.' }
+        winget install --manifest $env:MANIFEST_DIRECTORY --accept-package-agreements --accept-source-agreements --disable-interactivity
+        if ($LASTEXITCODE -ne 0) { throw 'Portable driver installation failed.' }
+        $driver = $null
+        try {
+          $env:PATH = [Environment]::GetEnvironmentVariable('PATH', 'User') + ';' + $env:PATH
+          $command = Get-Command Legerity.WindowsDriver.exe -CommandType Application -ErrorAction Stop
+          $driver = Start-Process -FilePath $command.Source -ArgumentList '--port', '4723' -PassThru
+          $ready = $false
+          for ($attempt = 0; $attempt -lt 30; $attempt++) {
+            if ($driver.HasExited) { throw 'The installed driver exited before becoming ready.' }
+            curl.exe --fail --silent http://localhost:4723/status -o "$env:RUNNER_TEMP/driver-status.json"
+            if ($LASTEXITCODE -eq 0) {
+              $status = Get-Content "$env:RUNNER_TEMP/driver-status.json" -Raw | ConvertFrom-Json
+              if ($status.value.ready -ne $true) { throw 'The installed driver did not report ready.' }
+              $ready = $true
+              break
+            }
+            Start-Sleep -Milliseconds 500
+          }
+          if (-not $ready) { throw 'The installed driver did not become responsive.' }
+        } finally {
+          if ($null -ne $driver -and -not $driver.HasExited) { Stop-Process -Id $driver.Id }
+          winget uninstall --id MADE-Apps.LegerityWindowsDriver --exact --disable-interactivity
+          if ($LASTEXITCODE -ne 0) { throw 'Portable driver uninstallation failed.' }
+        }
+
+    - name: Upload manifests
+      uses: actions/upload-artifact@v7
+      with:
+        name: windows-driver-winget-${{ env.PACKAGE_VERSION }}
+        path: manifests/**/*.yaml
+        if-no-files-found: error
+
+    - name: Install manifest submission tool
+      shell: pwsh
+      run: |
+        Invoke-WebRequest https://github.com/microsoft/winget-create/releases/download/v1.12.8.0/wingetcreate.exe -OutFile "$env:RUNNER_TEMP/wingetcreate.exe"
+        $signature = Get-AuthenticodeSignature "$env:RUNNER_TEMP/wingetcreate.exe"
+        if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation,') {
+          throw 'wingetcreate must have a valid Microsoft Authenticode signature.'
+        }
+
+    - name: Submit to the winget community catalog
+      env:
+        WINGET_CREATE_GITHUB_TOKEN: ${{ secrets.WINGET_TOKEN }}
+      shell: pwsh
+      run: |
+        if ([string]::IsNullOrWhiteSpace($env:WINGET_CREATE_GITHUB_TOKEN)) {
+          throw 'Configure WINGET_TOKEN in the winget-release environment before publishing.'
+        }
+        & "$env:RUNNER_TEMP/wingetcreate.exe" submit --no-open `
+          --prtitle "New version: MADE-Apps.LegerityWindowsDriver version $env:PACKAGE_VERSION" $env:MANIFEST_DIRECTORY
+        if ($LASTEXITCODE -ne 0) { throw 'winget catalog submission failed.' }

@@ -11,6 +11,16 @@ Use Legerity or Appium's `WindowsDriver` for native controls. Browser-only featu
 
 ## Installation
 
+Once approved in the winget community catalog, install the native x64 or ARM64 driver with:
+
+```powershell
+winget install --id MADE-Apps.LegerityWindowsDriver --exact --source winget
+```
+
+Open a new terminal after installation so the portable executable is available on your user `PATH`. Legerity discovers `Legerity.WindowsDriver.exe` automatically. Use `winget upgrade --id MADE-Apps.LegerityWindowsDriver --exact --source winget` to update it, or `winget uninstall --id MADE-Apps.LegerityWindowsDriver --exact` to remove it.
+
+### Manual download
+
 Download the latest release from the [GitHub Releases page](https://github.com/MADE-Apps/legerity/releases) for your platform:
 
 | Platform | Download |
