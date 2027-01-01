@@ -23,6 +23,7 @@ permissions:
 jobs:
   prepare:
     runs-on: windows-latest
+    timeout-minutes: 15
     env:
       RELEASE_TAG: ${{ inputs.tag }}
 
@@ -66,22 +67,32 @@ jobs:
     - name: Validate manifests
       run: winget validate --manifest $env:MANIFEST_DIRECTORY
 
-    - name: Smoke test portable installation and PATH discovery
+    - name: Install portable driver
+      id: install
+      timeout-minutes: 3
       shell: pwsh
       run: |
         winget settings --enable LocalManifestFiles
         if ($LASTEXITCODE -ne 0) { throw 'Could not enable local manifest installation.' }
         winget install --manifest $env:MANIFEST_DIRECTORY --accept-package-agreements --accept-source-agreements --disable-interactivity
         if ($LASTEXITCODE -ne 0) { throw 'Portable driver installation failed.' }
+
+    - name: Smoke test PATH discovery and driver readiness
+      timeout-minutes: 2
+      shell: pwsh
+      run: |
         $driver = $null
         try {
           $env:PATH = [Environment]::GetEnvironmentVariable('PATH', 'User') + ';' + $env:PATH
           $command = Get-Command Legerity.WindowsDriver.exe -CommandType Application -ErrorAction Stop
-          $driver = Start-Process -FilePath $command.Source -ArgumentList '--port', '4723' -PassThru
+          Write-Host "Launching installed driver: $($command.Source)"
+          $driver = Start-Process -FilePath $command.Source -ArgumentList '--port', '4723' -PassThru -NoNewWindow `
+            -RedirectStandardOutput "$env:RUNNER_TEMP/driver-stdout.log" -RedirectStandardError "$env:RUNNER_TEMP/driver-stderr.log"
+          Write-Host "Driver process started: $($driver.Id)"
           $ready = $false
           for ($attempt = 0; $attempt -lt 30; $attempt++) {
             if ($driver.HasExited) { throw 'The installed driver exited before becoming ready.' }
-            curl.exe --fail --silent http://localhost:4723/status -o "$env:RUNNER_TEMP/driver-status.json"
+            curl.exe --fail --silent --connect-timeout 1 --max-time 2 --noproxy "*" http://localhost:4723/status -o "$env:RUNNER_TEMP/driver-status.json"
             if ($LASTEXITCODE -eq 0) {
               $status = Get-Content "$env:RUNNER_TEMP/driver-status.json" -Raw | ConvertFrom-Json
               if ($status.value.ready -ne $true) { throw 'The installed driver did not report ready.' }
@@ -96,9 +107,15 @@ jobs:
             Stop-Process -Id $driver.Id -ErrorAction Stop
             if (-not $driver.WaitForExit(10000)) { throw 'The installed driver did not exit before uninstallation.' }
           }
-          winget uninstall --manifest $env:MANIFEST_DIRECTORY --accept-source-agreements --disable-interactivity
-          if ($LASTEXITCODE -ne 0) { throw 'Portable driver uninstallation failed.' }
+          Get-Content "$env:RUNNER_TEMP/driver-stdout.log", "$env:RUNNER_TEMP/driver-stderr.log" -ErrorAction Continue
         }
+
+    - name: Uninstall portable driver
+      if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+      timeout-minutes: 3
+      run: |
+        winget uninstall --manifest $env:MANIFEST_DIRECTORY --accept-source-agreements --disable-interactivity
+        if ($LASTEXITCODE -ne 0) { throw 'Portable driver uninstallation failed.' }
 
     - name: Upload manifests
       uses: actions/upload-artifact@v7

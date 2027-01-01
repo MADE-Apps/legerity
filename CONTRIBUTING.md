@@ -58,6 +58,8 @@ To submit a version manually using your own GitHub account:
 
 Catalog approval is required before `winget install` can find the version. If manifest preparation fails, inspect the workflow logs and rerun it with the same tag after fixing the cause. This does not undo an already-published GitHub or NuGet release.
 
+Installation, driver readiness and uninstallation run as separate timed steps. If readiness fails, its log includes the resolved executable path and captured driver output. The complete preparation job has a 15-minute timeout.
+
 Test manifest generation locally with `Invoke-Pester .\build\NewWindowsDriverWingetManifest.Tests.ps1` (PowerShell 7 with Pester 5). To generate manifests manually, download both release ZIPs to `archives` and run:
 
 ```powershell
