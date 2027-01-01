@@ -59,7 +59,7 @@ jobs:
       run: |
         Install-Module Microsoft.WinGet.Client -Force -Repository PSGallery -Scope CurrentUser
         Import-Module Microsoft.WinGet.Client
-        Repair-WinGetPackageManager -AllUsers
+        Repair-WinGetPackageManager -AllUsers -Latest
         winget --version
         if ($LASTEXITCODE -ne 0) { throw 'winget setup failed.' }
 
