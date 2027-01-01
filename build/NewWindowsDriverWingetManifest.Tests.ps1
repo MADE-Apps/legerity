@@ -27,6 +27,7 @@ Describe 'Windows driver winget manifests' {
         $installer | Should -Match '(?m)^NestedInstallerType: portable\r?$'
         $installer | Should -Match '(?m)^- RelativeFilePath: Legerity.WindowsDriver.exe\r?$'
         $installer | Should -Match '(?m)^  PortableCommandAlias: Legerity.WindowsDriver\r?$'
+        $installer | Should -Not -Match '(?m)^\s*Scope:'
         foreach ($architecture in 'x64', 'arm64') {
             $archiveName = "Legerity.WindowsDriver-1.2.3-win-$architecture.zip"
             $hash = (Get-FileHash (Join-Path $archives $archiveName) -Algorithm SHA256).Hash

@@ -14,7 +14,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $packageId = 'MADE-Apps.LegerityWindowsDriver'
 $repositoryUrl = 'https://github.com/MADE-Apps/legerity'
-$schemaVersion = '1.10.0'
+$schemaVersion = '1.12.0'
 $installers = foreach ($architecture in 'x64', 'arm64') {
     $archiveName = "Legerity.WindowsDriver-$Version-win-$architecture.zip"
     $archivePath = Join-Path $ArchiveDirectory $archiveName
@@ -56,7 +56,6 @@ NestedInstallerType: portable
 NestedInstallerFiles:
 - RelativeFilePath: Legerity.WindowsDriver.exe
   PortableCommandAlias: Legerity.WindowsDriver
-Scope: user
 Commands:
 - Legerity.WindowsDriver
 Installers:

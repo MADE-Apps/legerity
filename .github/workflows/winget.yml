@@ -92,8 +92,11 @@ jobs:
           }
           if (-not $ready) { throw 'The installed driver did not become responsive.' }
         } finally {
-          if ($null -ne $driver -and -not $driver.HasExited) { Stop-Process -Id $driver.Id }
-          winget uninstall --id MADE-Apps.LegerityWindowsDriver --exact --disable-interactivity
+          if ($null -ne $driver -and -not $driver.HasExited) {
+            Stop-Process -Id $driver.Id -ErrorAction Stop
+            if (-not $driver.WaitForExit(10000)) { throw 'The installed driver did not exit before uninstallation.' }
+          }
+          winget uninstall --manifest $env:MANIFEST_DIRECTORY --accept-source-agreements --disable-interactivity
           if ($LASTEXITCODE -ne 0) { throw 'Portable driver uninstallation failed.' }
         }
 
